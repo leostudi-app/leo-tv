@@ -1,7 +1,7 @@
 /* POST /api/lost-code {email} → emails the codes for every paid order made with that email.
    Always answers the same way, so it can't be used to find out who has bought. Needs RESEND_API_KEY and MAIL_FROM. */
 const { stripe, sendJson, siteUrl } = require('./_stripe');
-const { codeFor } = require('./_licence');
+const { orderFromSession } = require('./_order');
 const { FROM } = require('./_mail');
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,7 +16,12 @@ module.exports = async (req, res) => {
   if (!process.env.RESEND_API_KEY) return sendJson(res, 503, { ok: false, error: 'Email is not set up yet' });
   try {
     const list = await stripe('checkout/sessions', { query: { 'customer_details[email]': email, limit: 20 } });
-    const codes = (list.data || []).filter((s) => s.payment_status === 'paid').map((s) => codeFor(s.id, process.env.LICENCE_SECRET));
+    const paid = (list.data || []).filter((s) => s.payment_status === 'paid');
+    const codes = [];
+    for (const s of paid) {
+      const o = await orderFromSession(s);
+      codes.push(`${o.code} (${o.kind === 'addon' ? `adds ${o.children} more ${o.children === 1 ? 'child' : 'children'}` : `${o.children} ${o.children === 1 ? 'child' : 'children'}`})`);
+    }
     if (codes.length) {
       const site = siteUrl(req);
       const r = await fetch('https://api.resend.com/emails', {

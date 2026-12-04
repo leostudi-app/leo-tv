@@ -38,7 +38,26 @@
     const born = /^\d{4}-\d{2}-\d{2}$/.test(p.born || '') && !Number.isNaN(Date.parse(p.born)) ? p.born : null;
     const level = [1, 2, 3].includes(Number(p.level)) ? Number(p.level) : 1;
     const pronoun = ['he', 'she', 'they'].includes(p.pronoun) ? p.pronoun : 'they';
-    return { name: name[0].toUpperCase() + name.slice(1), host: HOSTS.includes(p.host) ? p.host : 'lion', born, level, pronoun };
+    const id = /^[a-z0-9]{1,8}$/.test(p.id || '') ? p.id : '';
+    return { id, name: name[0].toUpperCase() + name.slice(1), host: HOSTS.includes(p.host) ? p.host : 'lion', born, level, pronoun };
+  }
+
+  /** The children set up on a device: { kids: [profile…], current: id }. Accepts the older single-child form. */
+  function family(raw) {
+    const list = raw && Array.isArray(raw.kids) ? raw.kids : raw && raw.name ? [raw] : [];
+    const kids = [], seen = new Set();
+    for (const k of list) {
+      const p = cleanProfile(k);
+      if (p && !seen.has(p.id) && kids.length < 8) { seen.add(p.id); kids.push(p); }
+    }
+    const current = kids.some((k) => k.id === (raw && raw.current)) ? raw.current : kids.length ? kids[0].id : '';
+    return { kids, current };
+  }
+  /** A new id for another child on this device ('' is the first child, which keeps progress saved before profiles existed). */
+  function newKidId(kids, rng = Math.random) {
+    let id;
+    do id = Math.floor(rng() * 36 ** 6).toString(36).padStart(6, '0'); while (kids.some((k) => k.id === id));
+    return id;
   }
   const DEFAULT_KID = 'leo';
   const LEVELS = [
@@ -62,7 +81,7 @@
   function kid(slug, profile = null) {
     let k = KIDS[slug] || KIDS[DEFAULT_KID];
     const p = k.shop ? cleanProfile(profile) : null;
-    if (k.shop) k = { ...k, ...(p || {}), needsSetup: !p };
+    if (k.shop) k = { ...k, ...(p || {}), needsSetup: !p, storageKey: k.storageKey + (p && p.id ? `.${p.id}` : '') };
     return { slug: KIDS[slug] ? slug : DEFAULT_KID, ...k, NAME: k.name.toUpperCase() };
   }
 
@@ -80,5 +99,5 @@
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
   }
 
-  return { KIDS, DEFAULT_KID, LEVELS, HOSTS, PROFILE_KEY, cleanProfile, pickKid, kid, birthdayAge, ordinal };
+  return { KIDS, DEFAULT_KID, LEVELS, HOSTS, PROFILE_KEY, cleanProfile, family, newKidId, pickKid, kid, birthdayAge, ordinal };
 });

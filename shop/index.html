@@ -121,21 +121,27 @@
     <p class="alert" id="payDown" hidden>Payments aren't switched on yet. Please try again soon, or try the free version meanwhile.</p>
     <div class="price">
       <div class="card">
-        <div class="amount">£19.99 <small>one-off</small></div>
+        <div class="amount" id="priceNow">£19.99 <small>one-off</small></div>
+        <div class="kidcount" role="group" aria-label="How many children?">
+          <span>How many children?</span>
+          <button type="button" data-kids="1" aria-pressed="true">1</button><button type="button" data-kids="2" aria-pressed="false">2</button><button type="button" data-kids="3" aria-pressed="false">3</button><button type="button" data-kids="4" aria-pressed="false">4</button>
+        </div>
+        <p class="small-print" style="margin:6px 0 0">£19.99 for the first child, £4.99 for each brother or sister. Each gets their own name, host and progress.</p>
         <ul class="ticks" style="margin:18px 0">
           <li>All 18 games, every level from 3 to 9</li>
+          <li>Brothers and sisters £4.99 each, now or later</li>
           <li>Their name, their host, their birthday party</li>
           <li>The prize wheel and every reward</li>
           <li>TV, tablet, phone and computer</li>
           <li>No subscription, no adverts, no YouTube, no chat</li>
         </ul>
-        <a class="btn" href="/api/checkout">Buy now: £19.99</a>
+        <a class="btn" id="buyBtn" href="/api/checkout?children=1">Buy now: £19.99</a>
         <p class="small-print">Secure payment by Stripe. Your unlock code appears straight after paying, and we email it to you too.</p>
       </div>
       <div class="gift">
         <h3>Giving it as a present? &#127873;</h3>
         <p>Buy it as a gift and you'll get a printable gift card with the unlock code, to pop in a stocking or a birthday card. On the day, a grown-up opens My Play Star, types the child's name and enters the code.</p>
-        <a class="btn gold" href="/api/checkout?gift=1">Buy as a gift: £19.99</a>
+        <a class="btn gold" id="giftBtn" href="/api/checkout?children=1&gift=1">Buy as a gift: £19.99</a>
         <p class="small-print">You don't need the child's details to buy it.</p>
       </div>
     </div>
@@ -161,7 +167,7 @@
     <details><summary>What ages is it for?</summary><p>3 to 9. Pick Little (3 to 5), Middle (5 to 7) or Big (7 to 9) when you set it up, and change it any time in the grown-ups area.</p></details>
     <details><summary>Will the host say my child's name?</summary><p>Yes, out loud. Nearly a thousand names are ready to go. If yours is new to us, the host learns it within a couple of minutes of setting up, and says "superstar" until then.</p></details>
     <details><summary>Can I use it on more than one device?</summary><p>Yes. Type the same unlock code on your TV, tablet and phone. Each device keeps its own progress.</p></details>
-    <details><summary>What about brothers and sisters?</summary><p>Each device is set up for one child at a time, and you can switch child in the grown-ups area. Separate profiles for siblings on one device are coming soon.</p></details>
+    <details><summary>What about brothers and sisters?</summary><p>Each child gets their own name, host, level and progress, and picks themselves on a "Who's playing?" screen. The first child is £19.99 and each brother or sister is £4.99. Choose how many when you buy, or add one later from the grown-ups area.</p></details>
     <details><summary>Does it need the internet?</summary><p>To open it and to unlock it, yes. Once it's loaded it plays happily even if the connection is patchy.</p></details>
     <details><summary>Can I get a refund?</summary><p>Because it's digital and starts straight away, the usual 14-day cancellation right ends once you use the unlock code. If something doesn't work on your device, email us and we'll put it right or refund you.</p></details>
     <details id="lost"><summary>I've lost my unlock code</summary>
@@ -189,6 +195,14 @@ nameIn.addEventListener('input', () => { document.getElementById('heroName').tex
 document.querySelectorAll('.hostpicks button').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('.hostpicks button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   document.getElementById('heroHost').setAttribute('href', `/shop/hosts.svg#host-${b.dataset.host}`);
+}));
+// How many children: price and checkout links follow the choice.
+document.querySelectorAll('.kidcount button').forEach((b) => b.addEventListener('click', () => {
+  const n = Number(b.dataset.kids), total = (19.99 + 4.99 * (n - 1)).toFixed(2);
+  document.querySelectorAll('.kidcount button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.getElementById('priceNow').innerHTML = `£${total} <small>one-off${n > 1 ? `, ${n} children` : ''}</small>`;
+  document.getElementById('buyBtn').textContent = `Buy now: £${total}`; document.getElementById('buyBtn').href = `/api/checkout?children=${n}`;
+  document.getElementById('giftBtn').textContent = `Buy as a gift: £${total}`; document.getElementById('giftBtn').href = `/api/checkout?children=${n}&gift=1`;
 }));
 // Checkout not switched on yet (the API sends people back here).
 if (/[?&]checkout=unavailable/.test(location.search)) document.getElementById('payDown').hidden = false;

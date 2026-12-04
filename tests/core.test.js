@@ -495,3 +495,24 @@ test('names sent for recording: real names pass, rude or odd ones are refused', 
   for (const n of ['Shit', 'Fuckface', 'x', 'aaaa', 'Big Willy', '<script>', 'A1ice', 'Averyveryverylongnamehere']) assert.equal(recordableName(n), null, n);
   assert.equal(recordableName('claire'), 'Claire');
 });
+
+test('codes carry how many children; extra-child codes are their own kind', () => {
+  const L = require('../api/_licence.js');
+  const main = L.codeFor('cs_a', 'k', 'main', 3), more = L.codeFor('cs_b', 'k', 'addon', 1);
+  assert.deepEqual(L.check(main, 'k'), { code: main, kind: 'main', children: 3 });
+  assert.deepEqual(L.check(more.toLowerCase(), 'k'), { code: more, kind: 'addon', children: 1 });
+  assert.equal(L.check(main.replace('STAR', 'MORE'), 'k'), null); // can't turn one kind into the other
+  assert.match(main, /^STAR-4/); // 3 children
+});
+
+test('family profiles: old single child carried over, each child keeps their own progress', () => {
+  const K = require('../kids.js');
+  const old = K.family({ name: 'Ava', host: 'dino' });
+  assert.equal(old.kids.length, 1); assert.equal(old.current, '');
+  assert.equal(K.kid('shop', old.kids[0]).storageKey, 'myplaystar.v1'); // progress saved before profiles still found
+  const fam = K.family({ kids: [{ id: '', name: 'Ava' }, { id: 'x1y2z3', name: 'Sam' }, { id: 'x1y2z3', name: 'Dup' }], current: 'x1y2z3' });
+  assert.equal(fam.kids.length, 2); assert.equal(fam.current, 'x1y2z3');
+  assert.equal(K.kid('shop', fam.kids[1]).storageKey, 'myplaystar.v1.x1y2z3');
+  assert.equal(K.family({ kids: [{ id: '', name: 'Ava' }], current: 'gone' }).current, '');
+  assert.ok(!fam.kids.some((k) => k.id === K.newKidId(fam.kids)));
+});

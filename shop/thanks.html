@@ -15,7 +15,7 @@
   <div id="loading"><h1>Just a moment…</h1><p class="muted">Getting your unlock code.</p></div>
   <div id="done" hidden>
     <h1>Thank you! &#11088;</h1>
-    <p>Here's your unlock code. <b>Keep it safe.</b> It works on every TV, tablet and phone in your home.</p>
+    <p id="intro">Here's your unlock code. <b>Keep it safe.</b> It works on every TV, tablet and phone in your home.</p>
     <p class="muted" id="emailed" hidden>We've also emailed it to you.</p>
     <div class="codebox" id="code"></div>
     <div class="ctas">
@@ -23,12 +23,13 @@
       <a class="btn" id="playHere" href="/play">Play now on this device</a>
       <a class="btn gold" id="giftLink" href="/gift" hidden>Print the gift card</a>
     </div>
-    <h2 style="margin-top:36px">Putting it on the TV</h2>
+    <div id="tvSteps"><h2 style="margin-top:36px">Putting it on the TV</h2>
     <ol>
       <li>On a Fire TV, open the <b>Silk</b> browser (or your TV's web browser) and go to <b>myplaystar.com/play</b>.</li>
       <li>Set your child up: name, host and level.</li>
       <li>Choose <b>&#11088; Unlock all games</b> at the top of the menu, then <b>I have a code</b>, and type the code above.</li>
     </ol>
+    <p class="muted">Brothers and sisters: in the grown-ups area choose <b>Add a child</b> and set each one up.</p></div>
     <p class="muted">Lost the code later? Go to myplaystar.com, then Questions, then "I've lost my unlock code", and we'll email it to the address you paid with.</p>
   </div>
   <div id="fail" hidden>
@@ -49,6 +50,10 @@
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.code) {
         document.getElementById('code').textContent = d.code;
+        if (d.kind === 'addon') {
+          document.getElementById('intro').innerHTML = `Here's your code to add <b>${d.children} more ${d.children === 1 ? 'child' : 'children'}</b>. Open My Play Star, go to the grown-ups area (the gear), choose <b>Add a child</b>, then <b>I have a code</b>.`;
+          document.getElementById('playHere').hidden = true; document.getElementById('tvSteps').hidden = true;
+        } else if (d.children > 1) document.getElementById('intro').innerHTML = `Here's your unlock code for <b>${d.children} children</b>. <b>Keep it safe.</b> It works on every TV, tablet and phone in your home.`;
         document.getElementById('playHere').href = `/play?code=${encodeURIComponent(d.code)}`;
         if (d.emailed) document.getElementById('emailed').hidden = false;
         if (d.gift) { const g = document.getElementById('giftLink'); g.hidden = false; g.href = `/gift?code=${encodeURIComponent(d.code)}`; }
