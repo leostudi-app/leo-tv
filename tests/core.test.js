@@ -488,3 +488,10 @@ test('unlock codes: genuine codes pass, typos are tidied, forgeries fail', () =>
   assert.ok(!L.isValid(code.slice(0, -1) + (code.endsWith('Z') ? 'Y' : 'Z'), 's3cret'));
   assert.equal(L.normalise('rubbish'), null);
 });
+
+test('names sent for recording: real names pass, rude or odd ones are refused', () => {
+  const { recordableName } = require('../api/_names.js');
+  for (const n of ['Aurelio', 'claire', 'Jean-Luc', "O'Brien", 'Zoë', 'Dickon', 'Hellen', 'Cassius']) assert.ok(recordableName(n), n);
+  for (const n of ['Shit', 'Fuckface', 'x', 'aaaa', 'Big Willy', '<script>', 'A1ice', 'Averyveryverylongnamehere']) assert.equal(recordableName(n), null, n);
+  assert.equal(recordableName('claire'), 'Claire');
+});

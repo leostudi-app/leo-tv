@@ -103,7 +103,8 @@ for (const fn of NAMED) {
     }
   }
 }
-for (const n of [...new Set(require('./names.js').concat('superstar'))]) add(n); // the plain name joins smoothly onto any sentence piece
+const requested = require('fs').readFileSync(require('path').join(__dirname, 'names-requested.txt'), 'utf8').split('\n').map((t) => t.trim()).filter(Boolean); // added by families at setup
+for (const n of [...new Set(require('./names.js').concat(requested, 'superstar'))]) add(n); // the plain name joins smoothly onto any sentence piece
 add('That was a taste! Ask a grown-up to unlock all the games.', 'Hooray! All the games are unlocked!', 'Give it a big flick!');
 
 const seen = new Map();

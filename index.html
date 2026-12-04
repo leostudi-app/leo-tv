@@ -680,7 +680,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
     <div><h3>Pick their host</h3><div class="row hosts" id="suHosts"></div></div>
     <div><h3>Level</h3><div class="row levels" id="suLevels"></div><span class="note" id="suLevelHelp"></span></div>
     <label>Birthday (optional: a party on the day) <input type="date" id="suBorn" data-nav></label>
-    <p class="note">Everything stays on this device. Nothing about your child is sent to us.</p>
+    <p class="note">Everything stays on this device. The only thing ever sent to us is a first name we haven't recorded yet, so your host can learn to say it.</p>
     <div class="row"><button class="big" type="submit" data-nav data-start>Start playing!</button><button class="big blue" type="button" id="suBack" data-nav hidden>Back</button></div>
   </form>
 </section>
@@ -832,8 +832,9 @@ function stopSpeech() {
    Any sentence without a clip falls back to the device's own voice. */
 let clipSet = null, clipToken = 0, clipSource = null;
 const joinKeys = new Set(); // clips used as pieces of a sentence (see partKeys)
+const extraClips = new Map(); // key → address, for a child's name recorded since this version went live
 const clipCache = new Map();
-fetch('voice/manifest.json').then((r) => (r.ok ? r.json() : [])).then((keys) => { clipSet = new Set(keys); })
+fetch('voice/manifest.json').then((r) => (r.ok ? r.json() : [])).then((keys) => { clipSet = new Set(keys); extraClips.forEach((u, k) => clipSet.add(k)); })
   .catch((e) => console.warn('[LEO] no recorded voice', e));
 /** Clip keys for one sentence. My Play Star children's names are spoken from shared pieces:
  *  "Well done," + "Ava!" (or "superstar!" for a name not recorded yet). */
@@ -855,7 +856,7 @@ function hasClips(text) {
 }
 function loadClip(key) {
   if (!clipCache.has(key)) {
-    clipCache.set(key, fetch(`voice/clips/${key}.mp3`).then((r) => { if (!r.ok) throw new Error(`clip ${r.status}`); return r.arrayBuffer(); })
+    clipCache.set(key, fetch(extraClips.get(key) || `voice/clips/${key}.mp3`).then((r) => { if (!r.ok) throw new Error(`clip ${r.status}`); return r.arrayBuffer(); })
       .then((buf) => new Promise((ok, fail) => audio().decodeAudioData(buf, ok, fail)))
       .catch((e) => { clipCache.delete(key); throw e; }));
   }
@@ -2813,7 +2814,7 @@ function updateNameNote() {
   const p = LeoKids.cleanProfile({ name: $('suName').value });
   $('suNameNote').textContent = !p ? '' : !clipSet ? '' : nameIsRecorded(p.name)
     ? `Your host will say "${p.name}" out loud.`
-    : `We haven't recorded "${p.name}" yet, so your host will say "superstar" instead (the name still shows on screen). Email hello@myplaystar.com and we'll add it.`;
+    : `We'll record "${p.name}" for your host as soon as you start. It takes a couple of minutes; until then they'll say "superstar".`;
 }
 function renderSetup() {
   $('suName').value = K.needsSetup ? '' : N;
@@ -2838,10 +2839,42 @@ $('setupForm').addEventListener('submit', (e) => {
   const p = LeoKids.cleanProfile({ name: $('suName').value, host: suHost, level: suLevel, born: $('suBorn').value || null });
   if (!p) { $('suNameNote').textContent = "Please type your child's first name."; $('suName').focus(); return; }
   writeJson(LeoKids.PROFILE_KEY, p);
+  if (!nameIsRecorded(p.name)) requestName(p.name);
   // The new child gets their own level setting; progress and friends carry on.
   state.settings.level = p.level; save();
   location.replace(location.pathname + location.search.replace(/[?&]code=[^&]*/, "")); // reload so every screen uses the new name and host
 });
+
+/* A name we hadn't recorded: ask for it to be recorded (only the first name is sent), then pick up the clip when it's ready.
+   New clips are served straight from the voice store until the next version of the site includes them. */
+const NAME_STORE = 'https://raw.githubusercontent.com/leostudi-app/leo-tv/web/voice/clips/';
+const PENDING_KEY = 'myplaystar.pendingName';
+function requestName(name) {
+  writeJson(PENDING_KEY, { name, since: Date.now() });
+  fetch('/api/name', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ name }) })
+    .catch((e) => console.warn('[star] name request failed', e));
+}
+function watchForName() {
+  const pend = readJson(PENDING_KEY, null);
+  if (!SHOP || !pend || pend.name !== N) return;
+  const key = C.clipKey(N), url = NAME_STORE + key + '.mp3';
+  const tryNow = async () => {
+    if (clipSet && clipSet.has(key)) return true;
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) return false;
+      extraClips.set(key, url);
+      if (clipSet) clipSet.add(key);
+      return true;
+    } catch (e) { return false; }
+  };
+  let tries = 0;
+  const loop = async () => {
+    if (await tryNow()) return;
+    if (++tries < 40) setTimeout(loop, 30000); // keep checking for up to 20 minutes
+  };
+  setTimeout(loop, 2000);
+}
 
 function renderShopBits() {
   $('homeUnlock').hidden = !inTrial();
@@ -2859,6 +2892,7 @@ if (SHOP) {
   const q = /[?&]code=([A-Za-z0-9-]+)/.exec(location.search); // "Play now" link from the thanks page
   if (q && !unlocked()) { history.replaceState(null, '', location.pathname); show('unlock'); $('codeForm').hidden = false; $('codeInput').value = q[1]; redeem(q[1]); }
   else if (K.needsSetup) { renderSetup(); show('setup'); }
+  watchForName();
 }
 
 /* ---------- Wiring ---------- */
