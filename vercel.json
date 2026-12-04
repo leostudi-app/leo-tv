@@ -1,159 +1,172 @@
 {
-  "redirects": [
+  "routes": [
     {
-      "source": "/tv",
+      "src": "/api/(.*)",
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "continue": true
+    },
+    {
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "/#tv"
+      },
       "has": [
         {
           "type": "host",
           "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
-      ],
-      "destination": "/#tv",
-      "permanent": false
+      ]
     },
     {
-      "source": "/tv",
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk"
+      },
       "has": [
         {
           "type": "host",
           "value": "play.leostudi.app"
         }
-      ],
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk",
-      "permanent": false
+      ]
     },
     {
-      "source": "/tv",
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk"
+      },
       "has": [
         {
           "type": "host",
           "value": "leo-play-learn.vercel.app"
         }
-      ],
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk",
-      "permanent": false
+      ]
     },
     {
-      "source": "/tv",
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/leostudi-app/leo-tv/releases/download/arthur-latest/arthur-tv.apk"
+      },
       "has": [
         {
           "type": "host",
           "value": "arthur-play-learn.vercel.app"
         }
-      ],
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/arthur-latest/arthur-tv.apk",
-      "permanent": false
+      ]
     },
     {
-      "source": "/tv",
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/leostudi-app/leo-tv/releases/download/oliver-latest/oliver-tv.apk"
+      },
       "has": [
         {
           "type": "host",
           "value": "oliver-play-learn.vercel.app"
         }
-      ],
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/oliver-latest/oliver-tv.apk",
-      "permanent": false
+      ]
     },
     {
-      "source": "/tv",
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/leostudi-app/leo-tv/releases/download/seraphina-latest/seraphina-tv.apk"
+      },
       "has": [
         {
           "type": "host",
           "value": "seraphina-play-learn.vercel.app"
         }
-      ],
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/seraphina-latest/seraphina-tv.apk",
-      "permanent": false
+      ]
     },
     {
-      "source": "/tv",
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/leostudi-app/leo-tv/releases/download/charlie-latest/charlie-tv.apk"
+      },
       "has": [
         {
           "type": "host",
           "value": "charlie-play-learn.vercel.app"
         }
-      ],
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/charlie-latest/charlie-tv.apk",
-      "permanent": false
-    },
-    {
-      "source": "/tv",
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/shop/index.html"
-    },
-    {
-      "source": "/play",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/index.html"
-    },
-    {
-      "source": "/thanks",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/shop/thanks.html"
-    },
-    {
-      "source": "/privacy",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/shop/privacy.html"
-    },
-    {
-      "source": "/terms",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/shop/terms.html"
-    },
-    {
-      "source": "/gift",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/shop/gift.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/api/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        }
       ]
+    },
+    {
+      "src": "/tv",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk"
+      }
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/shop/index.html"
+    },
+    {
+      "src": "/play",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/index.html"
+    },
+    {
+      "src": "/thanks",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/shop/thanks.html"
+    },
+    {
+      "src": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/shop/privacy.html"
+    },
+    {
+      "src": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/shop/terms.html"
+    },
+    {
+      "src": "/gift",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/shop/gift.html"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
