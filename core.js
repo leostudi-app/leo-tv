@@ -106,15 +106,24 @@
   // LEO makes each noise himself; art for every animal lives in index.html.
   const ANIMALS = {
     dog: 'Woof! Woof!', cat: 'Meow!', pig: 'Oink! Oink!', cow: 'Moooo!',
-    sheep: 'Baa! Baa!', duck: 'Quack! Quack!', frog: 'Ribbit! Ribbit!', lion: 'Roar!'
+    sheep: 'Baa! Baa!', duck: 'Quack! Quack!', frog: 'Ribbit! Ribbit!', lion: 'Roar!',
+    hen: 'Cluck! Cluck!', horse: 'Neigh!', mouse: 'Squeak! Squeak!', monkey: 'Ooh ooh! Aah aah!',
+    bird: 'Tweet! Tweet!', bee: 'Buzz! Buzz!', snake: 'Hiss! Hiss!', goat: 'Maa! Maa!'
   };
   const ORDER_LENGTHS = LEVEL_SPEC[1].order.lengths;
 
   // Letter games: every word has a picture in index.html (WORD_ART).
   const SPELL_WORDS = {
-    1: ['cat', 'dog', 'pig', 'cow', 'sun', 'hat', 'bus', 'egg', 'cup', 'bed', 'car', 'key'],
-    2: ['duck', 'frog', 'fish', 'moon', 'star', 'cake', 'tree', 'ball', 'boat', 'kite', 'lion', 'bus', 'cup', 'hat'],
-    3: ['apple', 'sheep', 'train', 'house', 'robot', 'rocket', 'banana', 'flower', 'rainbow', 'castle', 'pencil', 'planet']
+    1: ['cat', 'dog', 'pig', 'cow', 'sun', 'hat', 'bus', 'egg', 'cup', 'bed', 'car', 'key', 'hen', 'fox', 'bat', 'ant',
+      'bee', 'owl', 'bug', 'web', 'net', 'map', 'pan', 'pot', 'jam', 'box', 'bag', 'van', 'jet', 'log', 'nut', 'pen',
+      'fan', 'bun', 'zip', 'leg', 'ear', 'eye', 'mop', 'tap', 'six'],
+    2: ['duck', 'frog', 'fish', 'moon', 'star', 'cake', 'tree', 'ball', 'boat', 'kite', 'lion', 'bear', 'goat', 'crab',
+      'seal', 'deer', 'worm', 'bird', 'ship', 'sock', 'shoe', 'hand', 'foot', 'bell', 'drum', 'coat', 'gift', 'lamp',
+      'milk', 'nest', 'ring', 'tent', 'leaf', 'corn', 'pear', 'book', 'bone', 'door', 'wolf', 'fork'],
+    3: ['apple', 'sheep', 'train', 'house', 'robot', 'rocket', 'banana', 'flower', 'rainbow', 'castle', 'pencil', 'planet',
+      'tiger', 'zebra', 'snake', 'horse', 'mouse', 'panda', 'rabbit', 'monkey', 'turtle', 'spider', 'penguin', 'giraffe',
+      'octopus', 'whale', 'carrot', 'cheese', 'orange', 'lemon', 'pizza', 'teddy', 'guitar', 'clock', 'chair', 'window',
+      'balloon', 'candle', 'snowman', 'umbrella']
   };
   const LETTER_WORDS = [...new Set(SPELL_WORDS[1].concat(SPELL_WORDS[2], SPELL_WORDS[3]))];
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');

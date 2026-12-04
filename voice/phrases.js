@@ -60,7 +60,7 @@ for (const b of C.BUILDS) {
 for (const colour of Object.keys(C.COLOURS)) for (const shape of C.BUILD_SHAPES) add(`That's ${an(colour)} ${colour} ${shape}.`);
 // Memory pairs
 add('Find the matching pairs! Turn over two cards.', 'Here are more cards!', 'Not a match. Try again!', 'You found all the pairs!');
-for (const p of ['dogs', 'cats', 'pigs', 'cows', 'sheep', 'ducks', 'frogs', 'lions']) add(`Two ${p}!`);
+for (const p of ['dogs', 'cats', 'pigs', 'cows', 'sheep', 'ducks', 'frogs', 'lions', 'hens', 'horses', 'mice', 'monkeys', 'birds', 'bees', 'snakes', 'goats']) add(`Two ${p}!`);
 // Hide & Seek
 for (const h of C.HIDERS) add(`Hide and seek! Can you find ${h}?`, `Can you find ${h}?`, `Boo! You found ${h}!`);
 add('Not there! Keep looking!', "Here's a clue! Look carefully!");

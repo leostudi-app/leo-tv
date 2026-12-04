@@ -516,3 +516,19 @@ test('family profiles: old single child carried over, each child keeps their own
   assert.equal(K.family({ kids: [{ id: '', name: 'Ava' }], current: 'gone' }).current, '');
   assert.ok(!fam.kids.some((k) => k.id === K.newKidId(fam.kids)));
 });
+
+test('word games have at least 40 different words per level, and the animals all make a noise', () => {
+  for (const lv of [1, 2, 3]) {
+    const words = C.SPELL_WORDS[lv];
+    assert.ok(words.length >= 40, `level ${lv} has ${words.length} words`);
+    assert.equal(new Set(words).size, words.length, `level ${lv} repeats a word`);
+    for (const w of words) assert.match(w, /^[a-z]+$/);
+  }
+  assert.ok(Object.keys(C.ANIMALS).length >= 16);
+  // a whole game (5 words) never repeats a word, at any level
+  for (const lv of [1, 2, 3]) {
+    const used = [];
+    for (let i = 0; i < 5; i++) used.push(C.spellRound(lv, Math.random, used).word);
+    assert.equal(new Set(used).size, 5);
+  }
+});
