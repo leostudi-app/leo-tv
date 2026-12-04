@@ -16,6 +16,7 @@
   <div id="done" hidden>
     <h1>Thank you! &#11088;</h1>
     <p>Here's your unlock code. <b>Keep it safe.</b> It works on every TV, tablet and phone in your home.</p>
+    <p class="muted" id="emailed" hidden>We've also emailed it to you.</p>
     <div class="codebox" id="code"></div>
     <div class="ctas">
       <button class="btn blue small" type="button" id="copy">Copy code</button>
@@ -49,6 +50,7 @@
       if (r.ok && d.code) {
         document.getElementById('code').textContent = d.code;
         document.getElementById('playHere').href = `/play?code=${encodeURIComponent(d.code)}`;
+        if (d.emailed) document.getElementById('emailed').hidden = false;
         if (d.gift) { const g = document.getElementById('giftLink'); g.hidden = false; g.href = `/gift?code=${encodeURIComponent(d.code)}`; }
         document.getElementById('copy').addEventListener('click', async (e) => {
           try { await navigator.clipboard.writeText(d.code); e.target.textContent = 'Copied!'; } catch (err) { e.target.textContent = 'Select and copy the code above'; }

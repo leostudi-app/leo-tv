@@ -2,6 +2,7 @@
    Always answers the same way, so it can't be used to find out who has bought. Needs RESEND_API_KEY and MAIL_FROM. */
 const { stripe, sendJson, siteUrl } = require('./_stripe');
 const { codeFor } = require('./_licence');
+const { FROM } = require('./_mail');
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -12,7 +13,7 @@ module.exports = async (req, res) => {
   const email = String((body && body.email) || '').trim().toLowerCase();
   const reply = { ok: true, message: 'If we have an order for that email, the code is on its way.' };
   if (!/^[^@\s]{1,64}@[^@\s]{1,255}\.[a-z]{2,}$/i.test(email)) return sendJson(res, 400, { ok: false, error: 'Please enter a valid email' });
-  if (!process.env.RESEND_API_KEY || !process.env.MAIL_FROM) return sendJson(res, 503, { ok: false, error: 'Email is not set up yet' });
+  if (!process.env.RESEND_API_KEY) return sendJson(res, 503, { ok: false, error: 'Email is not set up yet' });
   try {
     const list = await stripe('checkout/sessions', { query: { 'customer_details[email]': email, limit: 20 } });
     const codes = (list.data || []).filter((s) => s.payment_status === 'paid').map((s) => codeFor(s.id, process.env.LICENCE_SECRET));
@@ -22,7 +23,7 @@ module.exports = async (req, res) => {
         method: 'POST',
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: process.env.MAIL_FROM, to: email, subject: 'Your My Play Star unlock code',
+          from: FROM(), to: email, subject: 'Your My Play Star unlock code',
           html: `<p>Here ${codes.length > 1 ? 'are your codes' : 'is your code'} for My Play Star:</p>${codes.map((c) => `<p style="font-size:22px;font-weight:bold;letter-spacing:2px">${esc(c)}</p>`).join('')}<p>Open <a href="${esc(site)}/play">${esc(site.replace('https://', ''))}/play</a>, then Grown-ups → Unlock, and type the code in.</p>`
         })
       });
