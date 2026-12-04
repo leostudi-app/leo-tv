@@ -419,7 +419,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 <body>
 
 <!-- Reusable art: LEO, star -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="leo" viewBox="0 -16 200 246"></symbol>
     <symbol id="host-lion" viewBox="0 -16 200 246">
@@ -901,8 +901,13 @@ async function sayClips(text, queue) {
     await playClip(key, token);
   }
 }
+/** Numbers written as words in the speech bubble when they're the answer ("Find number three"), so the
+ *  bubble never shows the digit the child is looking for. LEO still says it the same way. */
+function bubbleText(text) {
+  return text.replace(/\bnumber (\d+)/gi, (m, n) => `number ${C.numberWord(Number(n))}`);
+}
 function say(text) {
-  $('bubble').textContent = text;
+  $('bubble').textContent = bubbleText(text);
   if (hasClips(text)) { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ } return sayClips(text, false); }
   stopClip();
   if (nativeVoice) return nativeSpeak(text, false);
@@ -971,9 +976,13 @@ const SHAPE = {
   heart: '<path d="M50 88C18 64 6 46 8 30 10 14 30 8 42 18 46 22 48 25 50 28 52 25 54 22 58 18 70 8 90 14 92 30 94 46 82 64 50 88Z"/>',
   rectangle: '<rect x="4" y="26" width="92" height="48" rx="4"/>',
   diamond: '<polygon points="50,6 90,50 50,94 10,50" stroke-linejoin="round"/>',
-  oval: '<ellipse cx="50" cy="50" rx="44" ry="28"/>'
+  oval: '<ellipse cx="50" cy="50" rx="44" ry="28"/>',
+  hexagon: '<polygon points="94,50 72,88 28,88 6,50 28,12 72,12" stroke-linejoin="round"/>',
+  pentagon: '<polygon points="50,8 94,40 77,91 23,91 6,40" stroke-linejoin="round"/>',
+  semicircle: '<path d="M6 72A44 44 0 0 1 94 72Z" stroke-linejoin="round"/>'
 };
-const SHAPE_FILL = { circle: '#e63946', square: '#2a7de1', triangle: '#2fbf71', star: '#ffc93c', heart: '#ff7eb6', rectangle: '#8a5cf6', diamond: '#ff9a3c', oval: '#3fd4c4' };
+const SHAPE_FILL = { circle: '#e63946', square: '#2a7de1', triangle: '#2fbf71', star: '#ffc93c', heart: '#ff7eb6', rectangle: '#8a5cf6', diamond: '#ff9a3c', oval: '#3fd4c4',
+  hexagon: '#a3c93a', pentagon: '#c86bfa', semicircle: '#ff6f4f' };
 function shapeSvg(name, mode = 'fill', colour) {
   const attrs = mode === 'hole'
     ? 'fill="#00000022" stroke="#fff" stroke-width="5" stroke-dasharray="10 8"'
@@ -1189,6 +1198,46 @@ const spaceName = (id) => C.SPACE.find((p) => p.id === id).name;
 GAME_ICON.letters = '<svg viewBox="0 0 120 100"><rect x="6" y="18" width="50" height="64" rx="12" fill="#e63946"/><rect x="64" y="18" width="50" height="64" rx="12" fill="#2a7de1"/><g font-size="50" font-weight="800" text-anchor="middle" fill="#fff" font-family="inherit"><text x="31" y="68">A</text><text x="89" y="68">b</text></g></svg>';
 GAME_ICON.spell = '<svg viewBox="0 0 120 100"><g font-size="34" font-weight="800" text-anchor="middle" fill="#fff" font-family="inherit"><rect x="4" y="30" width="34" height="40" rx="8" fill="#2fbf71"/><text x="21" y="62">c</text><rect x="43" y="30" width="34" height="40" rx="8" fill="#ff9a3c"/><text x="60" y="62">a</text><rect x="82" y="30" width="34" height="40" rx="8" fill="#8a5cf6"/><text x="99" y="62">t</text></g></svg>';
 GAME_ICON.planets = SPACE_ART.saturn;
+
+/* More jigsaw pictures (#pic4 onwards), built from the word pictures. Each 100px square of the 500x200
+   picture has something different in it, so every piece can be matched to its place. */
+const put = (art, x, y, w, h = w) => art.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+const CLOUD = (x, y, s = 1) => `<g fill="#fff" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="13"/><ellipse cx="22" cy="-8" rx="20" ry="13"/><ellipse cx="-18" cy="-6" rx="16" ry="10"/></g>`;
+const PINE = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="56" width="12" height="18" fill="#8d5a2b"/><path d="M0 0 30 34H-30zM0 18 36 60H-36z" fill="#1f8f53"/><path d="M0 0 12 14H-12zM0 18 14 34H-14z" fill="#fff"/></g>`;
+const SNOWFLAKES = [[30, 20], [140, 40], [120, 90], [210, 16], [250, 70], [330, 24], [300, 100], [470, 120], [380, 60], [60, 100], [190, 120], [440, 170]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('');
+const MORE_PICS = [
+  // 4: a farm
+  `<rect width="500" height="200" fill="#9be0ff"/>${CLOUD(150, 30)}${CLOUD(330, 40, .9)}<rect y="118" width="500" height="82" fill="#7ccf62"/>
+   <path d="M0 132h500M0 150h500" stroke="#c8945a" stroke-width="4"/><g stroke="#c8945a" stroke-width="5">${[20, 160, 300, 460].map((x) => `<path d="M${x} 124v34"/>`).join('')}</g>
+   <rect x="22" y="70" width="116" height="92" fill="#e63946"/><path d="M12 74 80 24l68 50z" fill="#b72f3a"/><rect x="58" y="112" width="44" height="50" fill="#fff"/><path d="M58 112l44 50M102 112l-44 50" stroke="#e63946" stroke-width="5"/><circle cx="80" cy="56" r="9" fill="#fff"/>
+   ${put(WORD_ART.tree, 232, 20, 80)}${put(WORD_ART.sun, 416, 6, 70)}
+   ${put(ANIMAL_ART.cow, 160, 104, 80)}${put(ANIMAL_ART.sheep, 252, 112, 72)}${put(ANIMAL_ART.pig, 336, 118, 66)}${put(ANIMAL_ART.hen, 414, 108, 76)}`,
+  // 5: a snowy day
+  `<rect width="500" height="200" fill="#36508f"/>${put(WORD_ART.moon, 420, 8, 62)}${SNOWFLAKES}
+   <path d="M0 140q120-26 250 0t250 0V200H0z" fill="#fff"/>
+   ${put(WORD_ART.house, 8, 46, 116)}<path d="M17 104 66 62l49 42" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   ${put(WORD_ART.snowman, 148, 62, 118)}${PINE(310, 64, 1.1)}${PINE(362, 96, .8)}
+   <svg x="400" y="86" width="88" height="108" viewBox="0 0 200 246"><use href="#host-penguin" width="200" height="246"/></svg>`,
+  // 6: the jungle
+  `<rect width="500" height="200" fill="#2e7d32"/><rect y="150" width="500" height="50" fill="#5d4037"/><path d="M0 172q60-10 120 0t130 0 130 0 120 0" fill="none" stroke="#4fc3f7" stroke-width="10"/>
+   <g fill="#43a047"><path d="M0 0q60 30 40 90Q10 50 0 0zM500 0q-60 30-40 90 30-40 40-90zM230 200q-20-60 30-90-10 50-30 90z"/></g>
+   <path d="M60 0q10 40-4 70M380 0q-6 30 6 60" stroke="#8bc34a" stroke-width="5" fill="none"/>
+   ${put(ANIMAL_ART.monkey, 18, 56, 80)}${put(ANIMAL_ART.snake, 120, 10, 84)}${put(WORD_ART.giraffe, 214, 6, 104, 120)}
+   ${put(WORD_ART.tiger, 326, 98, 92)}${put(ANIMAL_ART.bird, 404, 16, 76)}${put(ANIMAL_ART.frog, 112, 120, 72)}${put(WORD_ART.banana, 16, 136, 56)}${put(WORD_ART.flower, 430, 116, 64)}`,
+  // 7: a fire engine
+  `<rect width="500" height="200" fill="#bfe6ff"/>${CLOUD(60, 30)}${CLOUD(210, 22, .8)}<rect y="160" width="500" height="40" fill="#5d5d66"/><path d="M10 182h40M90 182h40M170 182h40M250 182h40M330 182h40M410 182h40" stroke="#fff" stroke-width="5"/>
+   <rect x="318" y="20" width="168" height="140" fill="#c8945a"/><g fill="#bfe6ff">${[[336, 36], [386, 36], [436, 36], [336, 86], [436, 86]].map(([x, y]) => `<rect x="${x}" y="${y}" width="34" height="34" rx="3"/>`).join('')}</g>
+   <rect x="386" y="86" width="34" height="34" rx="3" fill="#ffe082"/><path d="M403 82q-16-20 0-40 4 14 10 4 12 18-2 36z" fill="#ff9a3c"/><path d="M403 84q-8-12 0-22 6 10 6 22z" fill="#ffc93c"/>
+   <rect x="386" y="126" width="34" height="34" fill="#8d5a2b"/>
+   <g><rect x="20" y="96" width="176" height="58" rx="8" fill="#e63946"/><path d="M196 104h40q14 0 20 16l10 26v8h-70z" fill="#e63946"/><path d="M204 110h30q8 0 12 10l6 16h-48z" fill="#bfe6ff"/>
+   <path d="M30 88h180M30 74h180" stroke="#cfd8dc" stroke-width="5"/><path d="M40 74v14M70 74v14M100 74v14M130 74v14M160 74v14M190 74v14" stroke="#cfd8dc" stroke-width="4"/>
+   <rect x="214" y="90" width="20" height="10" rx="3" fill="#2a7de1"/><path d="M20 126h176" stroke="#ffc93c" stroke-width="5"/>
+   ${[60, 222].map((x) => `<circle cx="${x}" cy="156" r="18" fill="#2b2118"/><circle cx="${x}" cy="156" r="7" fill="#ccc"/>`).join('')}</g>
+   <path d="M212 72Q300 4 382 64" fill="none" stroke="#5fb0ff" stroke-width="6" stroke-dasharray="2 9" stroke-linecap="round"/><g transform="translate(284 132)"><rect x="-8" y="0" width="16" height="28" rx="4" fill="#e63946"/><rect x="-11" y="8" width="22" height="6" rx="3" fill="#c62828"/><circle cy="0" r="8" fill="#e63946"/></g>`
+];
+try {
+  document.getElementById('sprite').insertAdjacentHTML('beforeend', MORE_PICS.map((body, i) => `<symbol id="pic${4 + i}" viewBox="0 0 500 200">${body}</symbol>`).join(''));
+} catch (e) { console.warn('[LEO] jigsaw pictures', e); }
 
 /* Letter round art: the picture, and the word with the asked letter boxed */
 function letterShow(r) {

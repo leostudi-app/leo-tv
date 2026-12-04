@@ -20,7 +20,7 @@
   const MASTERY = 0.8; // 80% first-try accuracy unlocks the next level
 
   const BASIC_SHAPES = ['circle', 'square', 'triangle', 'star'];
-  const EXTRA_SHAPES = ['heart', 'rectangle', 'diamond', 'oval'];
+  const EXTRA_SHAPES = ['heart', 'rectangle', 'diamond', 'oval', 'hexagon', 'pentagon', 'semicircle'];
   const ROUND_TYPES = ['findNumber', 'countIt', 'findShape', 'shapeFit', 'drumCount', 'goal'];
 
   // The games on the menu; each cycles through its round types.
@@ -73,7 +73,34 @@
       { shape: 'rectangle', colour: 'red', boxes: [[10, 92, 84, 58], [106, 92, 84, 58]] },
       { shape: 'square', colour: 'yellow', boxes: [[30, 102, 26, 26], [126, 102, 26, 26]] },
       { shape: 'rectangle', colour: 'black', boxes: [[150, 60, 16, 32]] },
-      { shape: 'circle', colour: 'black', boxes: [[18, 138, 30, 30], [56, 138, 30, 30], [114, 138, 30, 30], [152, 138, 30, 30]] }] }
+      { shape: 'circle', colour: 'black', boxes: [[18, 138, 30, 30], [56, 138, 30, 30], [114, 138, 30, 30], [152, 138, 30, 30]] }] },
+    { name: 'boat', layers: [
+      { shape: 'rectangle', colour: 'brown', boxes: [[26, 132, 148, 40]] },
+      { shape: 'rectangle', colour: 'black', boxes: [[96, 26, 8, 106]] },
+      { shape: 'triangle', colour: 'red', boxes: [[106, 34, 62, 92]] },
+      { shape: 'triangle', colour: 'yellow', boxes: [[38, 58, 54, 68]] }] },
+    { name: 'castle', layers: [
+      { shape: 'rectangle', colour: 'purple', boxes: [[50, 92, 100, 98]] },
+      { shape: 'rectangle', colour: 'pink', boxes: [[18, 64, 40, 126], [142, 64, 40, 126]] },
+      { shape: 'triangle', colour: 'blue', boxes: [[12, 18, 52, 46], [136, 18, 52, 46]] },
+      { shape: 'rectangle', colour: 'brown', boxes: [[84, 142, 32, 48]] },
+      { shape: 'star', colour: 'yellow', boxes: [[86, 52, 28, 28]] }] },
+    { name: 'flower', layers: [
+      { shape: 'rectangle', colour: 'green', boxes: [[96, 104, 8, 88]] },
+      { shape: 'heart', colour: 'green', boxes: [[106, 136, 30, 26], [64, 150, 30, 26]] },
+      { shape: 'circle', colour: 'pink', boxes: [[80, 8, 40, 40], [118, 36, 40, 40], [104, 76, 40, 40], [56, 76, 40, 40], [42, 36, 40, 40]] },
+      { shape: 'circle', colour: 'yellow', boxes: [[78, 42, 44, 44]] }] },
+    { name: 'robot', layers: [
+      { shape: 'rectangle', colour: 'red', boxes: [[56, 76, 88, 70]] },
+      { shape: 'square', colour: 'blue', boxes: [[68, 18, 64, 56]] },
+      { shape: 'circle', colour: 'yellow', boxes: [[80, 32, 16, 16], [104, 32, 16, 16]] },
+      { shape: 'rectangle', colour: 'black', boxes: [[68, 148, 22, 42], [110, 148, 22, 42]] },
+      { shape: 'heart', colour: 'pink', boxes: [[86, 96, 28, 24]] }] },
+    { name: 'bus', layers: [
+      { shape: 'rectangle', colour: 'yellow', boxes: [[14, 70, 172, 82]] },
+      { shape: 'square', colour: 'blue', boxes: [[28, 82, 28, 28], [66, 82, 28, 28], [104, 82, 28, 28]] },
+      { shape: 'rectangle', colour: 'red', boxes: [[146, 82, 26, 60]] },
+      { shape: 'circle', colour: 'black', boxes: [[34, 134, 36, 36], [126, 134, 36, 36]] }] }
   ];
   const BUILD_SHAPES = ['square', 'rectangle', 'triangle', 'circle', 'star', 'heart'];
 
@@ -222,7 +249,11 @@
     { name: '{name} playing football', done: '{name} is playing football!' }, // {name}: the child's name
     { name: 'a birthday party', done: "It's a birthday party!" },
     { name: 'the bottom of the sea', done: "It's under the sea!" },
-    { name: 'a rocket in space', done: "It's a rocket in space!" }
+    { name: 'a rocket in space', done: "It's a rocket in space!" },
+    { name: 'a farm', done: "It's a farm!" },
+    { name: 'a snowy day', done: "It's a snowy day!" },
+    { name: 'the jungle', done: "It's the jungle!" },
+    { name: 'a fire engine', done: "It's a fire engine!" }
   ];
 
   // Prize videos chosen by Leo's dad; editable in the grown-ups area.
@@ -251,6 +282,16 @@
   ];
 
   /** Difficulty: 1 Little (3-5), 2 Middle (5-7), 3 Big (7-9). */
+  /** 0–100 as words: 3 → 'three', 47 → 'forty-seven'. Anything else stays as digits. */
+  const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+    'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  function numberWord(n) {
+    if (!Number.isInteger(n) || n < 0 || n > 100) return String(n);
+    if (n === 100) return 'one hundred';
+    if (n < 20) return ONES[n];
+    return TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : '');
+  }
   function clampLevel(level) {
     const n = Number(level);
     return n === 2 || n === 3 ? n : 1;
@@ -811,7 +852,7 @@
   }
 
   return {
-    STORAGE_KEY, FRIENDS, clampLevel, puzzleText, BASIC_SHAPES, EXTRA_SHAPES, ROUND_TYPES, GAMES, DEFAULT_VIDEOS, roundTypeFor,
+    STORAGE_KEY, FRIENDS, numberWord, clampLevel, puzzleText, BASIC_SHAPES, EXTRA_SHAPES, ROUND_TYPES, GAMES, DEFAULT_VIDEOS, roundTypeFor,
     defaultState, normaliseState, loadState, saveState,
     extractYouTubeId, parseVideoList, clampInt, accuracy, isMastered, numberMax, shapePool,
     recordAnswer, pickWeighted, makeOptions, makeRound, nextRoundType,

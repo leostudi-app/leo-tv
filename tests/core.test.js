@@ -163,8 +163,10 @@ test('placing pieces: only the matching slot, no duplicates, done at ten', () =>
 test('puzzles rotate and survive older saves without the field', () => {
   let s = C.loadState({ getItem: () => JSON.stringify({ stars: 1 }) });
   const seen = [];
-  for (let i = 0; i < 5; i++) { const r = C.takeNextPuzzle(s); seen.push(r.puzzle); s = r.state; }
-  assert.deepEqual(seen, [0, 1, 2, 3, 0]);
+  const n = C.PUZZLES.length;
+  for (let i = 0; i <= n; i++) { const r = C.takeNextPuzzle(s); seen.push(r.puzzle); s = r.state; }
+  assert.deepEqual(seen, [...Array(n).keys(), 0]);
+  assert.ok(n >= 8);
 });
 
 test('copy my tune: sequences, lengths and checking', () => {
@@ -531,4 +533,11 @@ test('word games have at least 40 different words per level, and the animals all
     for (let i = 0; i < 5; i++) used.push(C.spellRound(lv, Math.random, used).word);
     assert.equal(new Set(used).size, 5);
   }
+});
+
+test('bubble numbers as words, and more pictures to build', () => {
+  assert.equal(C.numberWord(3), 'three'); assert.equal(C.numberWord(47), 'forty-seven'); assert.equal(C.numberWord(100), 'one hundred');
+  assert.ok(C.BUILDS.length >= 10);
+  for (const b of C.BUILDS) for (const l of b.layers) { assert.ok(C.BUILD_SHAPES.includes(l.shape)); assert.ok(C.COLOURS[l.colour]); }
+  assert.ok(C.BASIC_SHAPES.concat(C.EXTRA_SHAPES).length >= 11);
 });
