@@ -103,7 +103,7 @@ for (const fn of NAMED) {
     }
   }
 }
-for (const n of [...new Set(require('./names.js').concat('superstar'))]) add(n, `${n}!`, `${n},`);
+for (const n of [...new Set(require('./names.js').concat('superstar'))]) add(n); // the plain name joins smoothly onto any sentence piece
 add('That was a taste! Ask a grown-up to unlock all the games.', 'Hooray! All the games are unlocked!', 'Give it a big flick!');
 
 const seen = new Map();
