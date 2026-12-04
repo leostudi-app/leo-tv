@@ -5,40 +5,7 @@
       "has": [
         {
           "type": "host",
-          "value": "myplaystar.com"
-        }
-      ],
-      "destination": "/#tv",
-      "permanent": false
-    },
-    {
-      "source": "/tv",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.myplaystar.com"
-        }
-      ],
-      "destination": "/#tv",
-      "permanent": false
-    },
-    {
-      "source": "/tv",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.co.uk"
-        }
-      ],
-      "destination": "/#tv",
-      "permanent": false
-    },
-    {
-      "source": "/tv",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.vercel.app"
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
       ],
       "destination": "/#tv",
@@ -122,7 +89,7 @@
       "has": [
         {
           "type": "host",
-          "value": "myplaystar.com"
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
       ],
       "destination": "/shop/index.html"
@@ -132,7 +99,7 @@
       "has": [
         {
           "type": "host",
-          "value": "myplaystar.com"
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
       ],
       "destination": "/index.html"
@@ -142,7 +109,7 @@
       "has": [
         {
           "type": "host",
-          "value": "myplaystar.com"
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
       ],
       "destination": "/shop/thanks.html"
@@ -152,7 +119,7 @@
       "has": [
         {
           "type": "host",
-          "value": "myplaystar.com"
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
       ],
       "destination": "/shop/privacy.html"
@@ -162,7 +129,7 @@
       "has": [
         {
           "type": "host",
-          "value": "myplaystar.com"
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
       ],
       "destination": "/shop/terms.html"
@@ -172,187 +139,7 @@
       "has": [
         {
           "type": "host",
-          "value": "myplaystar.com"
-        }
-      ],
-      "destination": "/shop/gift.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.myplaystar.com"
-        }
-      ],
-      "destination": "/shop/index.html"
-    },
-    {
-      "source": "/play",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.myplaystar.com"
-        }
-      ],
-      "destination": "/index.html"
-    },
-    {
-      "source": "/thanks",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.myplaystar.com"
-        }
-      ],
-      "destination": "/shop/thanks.html"
-    },
-    {
-      "source": "/privacy",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.myplaystar.com"
-        }
-      ],
-      "destination": "/shop/privacy.html"
-    },
-    {
-      "source": "/terms",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.myplaystar.com"
-        }
-      ],
-      "destination": "/shop/terms.html"
-    },
-    {
-      "source": "/gift",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.myplaystar.com"
-        }
-      ],
-      "destination": "/shop/gift.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.co.uk"
-        }
-      ],
-      "destination": "/shop/index.html"
-    },
-    {
-      "source": "/play",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.co.uk"
-        }
-      ],
-      "destination": "/index.html"
-    },
-    {
-      "source": "/thanks",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.co.uk"
-        }
-      ],
-      "destination": "/shop/thanks.html"
-    },
-    {
-      "source": "/privacy",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.co.uk"
-        }
-      ],
-      "destination": "/shop/privacy.html"
-    },
-    {
-      "source": "/terms",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.co.uk"
-        }
-      ],
-      "destination": "/shop/terms.html"
-    },
-    {
-      "source": "/gift",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.co.uk"
-        }
-      ],
-      "destination": "/shop/gift.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.vercel.app"
-        }
-      ],
-      "destination": "/shop/index.html"
-    },
-    {
-      "source": "/play",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.vercel.app"
-        }
-      ],
-      "destination": "/index.html"
-    },
-    {
-      "source": "/thanks",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.vercel.app"
-        }
-      ],
-      "destination": "/shop/thanks.html"
-    },
-    {
-      "source": "/privacy",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.vercel.app"
-        }
-      ],
-      "destination": "/shop/privacy.html"
-    },
-    {
-      "source": "/terms",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.vercel.app"
-        }
-      ],
-      "destination": "/shop/terms.html"
-    },
-    {
-      "source": "/gift",
-      "has": [
-        {
-          "type": "host",
-          "value": "myplaystar.vercel.app"
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
         }
       ],
       "destination": "/shop/gift.html"

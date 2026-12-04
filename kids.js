@@ -53,6 +53,7 @@
     if (q && KIDS[q[1].toLowerCase()]) return q[1].toLowerCase();
     const host = String(hostname || '').toLowerCase();
     for (const [slug, k] of Object.entries(KIDS)) if (k.domains.includes(host)) return slug;
+    if (/^myplaystar[.-]/.test(host)) return 'shop'; // private preview links of the shop
     const prefix = host.split('.')[0].replace(/-play-learn$/, '').replace(/-.*$/, '');
     return KIDS[prefix] ? prefix : DEFAULT_KID;
   }
