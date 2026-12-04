@@ -1320,6 +1320,42 @@
   "text": "The oval fits!"
  },
  {
+  "key": "can-you-find-the-hexagon-13ovuvv",
+  "text": "Can you find the hexagon?"
+ },
+ {
+  "key": "that-s-a-hexagon-11wflc5",
+  "text": "That's a hexagon."
+ },
+ {
+  "key": "the-hexagon-fits-ggx77r",
+  "text": "The hexagon fits!"
+ },
+ {
+  "key": "can-you-find-the-pentagon-1c4dkqp",
+  "text": "Can you find the pentagon?"
+ },
+ {
+  "key": "that-s-a-pentagon-mrmxkv",
+  "text": "That's a pentagon."
+ },
+ {
+  "key": "the-pentagon-fits-robly5",
+  "text": "The pentagon fits!"
+ },
+ {
+  "key": "can-you-find-the-semicircle-n2cuy1",
+  "text": "Can you find the semicircle?"
+ },
+ {
+  "key": "that-s-a-semicircle-17gxfyv",
+  "text": "That's a semicircle."
+ },
+ {
+  "key": "the-semicircle-fits-1u4sv3p",
+  "text": "The semicircle fits!"
+ },
+ {
   "key": "which-shape-fits-in-the-hole-1sum5bk",
   "text": "Which shape fits in the hole?"
  },
@@ -1626,6 +1662,38 @@
  {
   "key": "it-s-a-rocket-in-space-y2vb0r",
   "text": "It's a rocket in space!"
+ },
+ {
+  "key": "let-s-make-a-picture-of-a-farm-1c6b8b6",
+  "text": "Let's make a picture of a farm!"
+ },
+ {
+  "key": "it-s-a-farm-jtj2no",
+  "text": "It's a farm!"
+ },
+ {
+  "key": "let-s-make-a-picture-of-a-snowy-day-cqevre",
+  "text": "Let's make a picture of a snowy day!"
+ },
+ {
+  "key": "it-s-a-snowy-day-9yv63w",
+  "text": "It's a snowy day!"
+ },
+ {
+  "key": "let-s-make-a-picture-of-the-jungle-1k4woml",
+  "text": "Let's make a picture of the jungle!"
+ },
+ {
+  "key": "it-s-the-jungle-1s2534b",
+  "text": "It's the jungle!"
+ },
+ {
+  "key": "let-s-make-a-picture-of-a-fire-engine-197itb0",
+  "text": "Let's make a picture of a fire engine!"
+ },
+ {
+  "key": "it-s-a-fire-engine-19chjcq",
+  "text": "It's a fire engine!"
  },
  {
   "key": "where-does-this-piece-go-5xygse",
@@ -4586,6 +4654,118 @@
  {
   "key": "now-find-the-black-rectangle-mg1c08",
   "text": "Now find the black rectangle!"
+ },
+ {
+  "key": "let-s-build-a-boat-5glyqq",
+  "text": "Let's build a boat!"
+ },
+ {
+  "key": "you-built-a-boat-169j36g",
+  "text": "You built a boat!"
+ },
+ {
+  "key": "find-the-yellow-triangle-xci7rm",
+  "text": "Find the yellow triangle!"
+ },
+ {
+  "key": "now-find-the-yellow-triangle-e6b42s",
+  "text": "Now find the yellow triangle!"
+ },
+ {
+  "key": "let-s-build-a-castle-39g9w6",
+  "text": "Let's build a castle!"
+ },
+ {
+  "key": "you-built-a-castle-1ot478s",
+  "text": "You built a castle!"
+ },
+ {
+  "key": "find-the-purple-rectangle-r1kat3",
+  "text": "Find the purple rectangle!"
+ },
+ {
+  "key": "now-find-the-purple-rectangle-z1f8w1",
+  "text": "Now find the purple rectangle!"
+ },
+ {
+  "key": "find-the-pink-rectangle-pxccpx",
+  "text": "Find the pink rectangle!"
+ },
+ {
+  "key": "now-find-the-pink-rectangle-13bpogj",
+  "text": "Now find the pink rectangle!"
+ },
+ {
+  "key": "find-the-yellow-star-1ld8alk",
+  "text": "Find the yellow star!"
+ },
+ {
+  "key": "now-find-the-yellow-star-xbpavy",
+  "text": "Now find the yellow star!"
+ },
+ {
+  "key": "let-s-build-a-flower-1kxr70f",
+  "text": "Let's build a flower!"
+ },
+ {
+  "key": "you-built-a-flower-aj3gp1",
+  "text": "You built a flower!"
+ },
+ {
+  "key": "find-the-green-rectangle-17rls82",
+  "text": "Find the green rectangle!"
+ },
+ {
+  "key": "now-find-the-green-rectangle-1v6ar10",
+  "text": "Now find the green rectangle!"
+ },
+ {
+  "key": "find-the-green-heart-12i7jt5",
+  "text": "Find the green heart!"
+ },
+ {
+  "key": "now-find-the-green-heart-cs97pb",
+  "text": "Now find the green heart!"
+ },
+ {
+  "key": "find-the-pink-circle-mtio2e",
+  "text": "Find the pink circle!"
+ },
+ {
+  "key": "now-find-the-pink-circle-1qxcme8",
+  "text": "Now find the pink circle!"
+ },
+ {
+  "key": "let-s-build-a-robot-rt0kim",
+  "text": "Let's build a robot!"
+ },
+ {
+  "key": "you-built-a-robot-1ji4h2c",
+  "text": "You built a robot!"
+ },
+ {
+  "key": "find-the-blue-square-1obstyf",
+  "text": "Find the blue square!"
+ },
+ {
+  "key": "now-find-the-blue-square-1mgfyhd",
+  "text": "Now find the blue square!"
+ },
+ {
+  "key": "find-the-pink-heart-14k6u4u",
+  "text": "Find the pink heart!"
+ },
+ {
+  "key": "now-find-the-pink-heart-15o3su0",
+  "text": "Now find the pink heart!"
+ },
+ {
+  "key": "let-s-build-a-bus-4gxbum",
+  "text": "Let's build a bus!"
+ },
+ {
+  "key": "you-built-a-bus-5l3bd0",
+  "text": "You built a bus!"
  },
  {
   "key": "that-s-a-red-square-1z5e79",
