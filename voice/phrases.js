@@ -104,7 +104,7 @@ for (const fn of NAMED) {
   }
 }
 for (const n of [...new Set(require('./names.js').concat('superstar'))]) add(n, `${n}!`, `${n},`);
-add('That was a taste! Ask a grown-up to unlock all the games.', 'Hooray! All the games are unlocked!');
+add('That was a taste! Ask a grown-up to unlock all the games.', 'Hooray! All the games are unlocked!', 'Give it a big flick!');
 
 const seen = new Map();
 for (const t of texts) for (const part of C.speechParts(t)) seen.set(C.clipKey(part), part);

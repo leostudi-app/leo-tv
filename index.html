@@ -1946,6 +1946,7 @@ $('rewardBtn').addEventListener('click', async () => {
   } else if (rewardStage === 'friend') showWheel();
   else spinWheel();
 });
+// The Spin button stays for TV remotes and anyone who prefers a button.
 $('skipBtn').addEventListener('click', goHome);
 
 /* ---------- Prize video: each game has its own; watch it all or skip ---------- */
@@ -2068,24 +2069,69 @@ function wheelSvg(slices) {
 }
 function showWheel() {
   const slices = C.wheelSlices({ hasClips: clipList.length > 0, hasVideo: !SHOP && !!C.videoForGame(state, currentGame) });
-  wheel = { slices, spun: false };
+  wheel = { slices, spun: false, rot: 0 };
   rewardStage = 'wheel';
   $('rewardTitle').textContent = 'Spin the wheel!';
   $('rewardArt').innerHTML = wheelSvg(slices);
   $('rewardBtn').textContent = 'Spin! ↻'; $('skipBtn').hidden = false;
   if (usingPad) $('rewardBtn').focus();
+  dragWheel(wheel);
   say('Spin the wheel!');
 }
-async function spinWheel() {
+/* Spin it by hand: drag the wheel round with a finger (or mouse) and let go with a flick. A slow push just turns it. */
+function dragWheel(w) {
+  const svg = $('rewardArt').querySelector('.wheel'), g = $('wheelSpin');
+  if (!svg || !g) return;
+  svg.style.touchAction = 'none'; svg.style.cursor = 'grab';
+  const seg = 360 / w.slices.length;
+  let drag = null;
+  const angleAt = (e) => {
+    const r = svg.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * (175 / 340); // wheel centre (viewBox -160 -175 320 340)
+    return (Math.atan2(e.clientX - cx, cy - e.clientY) * 180) / Math.PI;
+  };
+  const unwrap = (d) => ((d + 540) % 360) - 180; // smallest step between two angles
+  svg.addEventListener('pointerdown', (e) => {
+    if (w.spun || wheel !== w) return;
+    e.preventDefault();
+    try { svg.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
+    drag = { last: angleAt(e), samples: [{ t: performance.now(), rot: w.rot }] };
+    g.style.transition = 'none'; svg.style.cursor = 'grabbing';
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag || w.spun) return;
+    const a = angleAt(e), before = Math.floor(w.rot / seg);
+    w.rot += unwrap(a - drag.last); drag.last = a;
+    g.style.transform = `rotate(${w.rot}deg)`;
+    if (Math.floor(w.rot / seg) !== before) tone(900, 0, 0.03, 'square', 0.04); // click past each peg
+    drag.samples.push({ t: performance.now(), rot: w.rot });
+    if (drag.samples.length > 6) drag.samples.shift();
+  });
+  const release = () => {
+    if (!drag) return;
+    const s = drag.samples, a = s[0], b = s[s.length - 1];
+    drag = null; svg.style.cursor = 'grab';
+    const dt = (b.t - a.t) / 1000, speed = dt > 0 ? (b.rot - a.rot) / dt : 0; // degrees per second
+    if (Math.abs(speed) > 150 && performance.now() - b.t < 120) spinWheel(Math.sign(speed), Math.min(9, Math.max(3, Math.abs(speed) / 220)));
+    else if (!w.spun) say('Give it a big flick!');
+  };
+  svg.addEventListener('pointerup', release);
+  svg.addEventListener('pointercancel', release);
+}
+async function spinWheel(dir = 1, turns = 5) {
   if (!wheel || wheel.spun) return;
   wheel.spun = true;
   const w = wheel, n = w.slices.length, pick = C.pickTreat(w.slices, state.lastTreat), seg = 360 / n;
-  const land = 360 * 5 + (360 - (pick + 0.5) * seg) + (Math.random() - 0.5) * seg * 0.6; // five turns, then stop on the slice
+  // Land with the picked slice under the pointer, after `turns` turns in the direction it was flicked.
+  const base = -(pick + 0.5) * seg + (Math.random() - 0.5) * seg * 0.6;
+  const land = dir > 0 ? base + 360 * Math.ceil((w.rot + turns * 360 - base) / 360) : base + 360 * Math.floor((w.rot - turns * 360 - base) / 360);
+  const ms = Math.round(3200 + turns * 160);
   const g = $('wheelSpin');
-  g.style.transition = 'transform 4s cubic-bezier(.15,.85,.25,1)'; g.style.transform = `rotate(${land}deg)`;
+  g.style.transition = `transform ${ms}ms cubic-bezier(.15,.85,.25,1)`; g.style.transform = `rotate(${land}deg)`;
+  w.rot = land;
   $('rewardBtn').textContent = 'Spinning…';
-  for (let t = 0; t < 22; t++) setTimeout(() => tone(900, 0, 0.04, 'square', 0.05), 4000 * (1 - Math.pow(1 - t / 22, 2.2)));
-  await wait(4200);
+  const ticks = Math.round(turns * 4.5);
+  for (let t = 0; t < ticks; t++) setTimeout(() => tone(900, 0, 0.04, 'square', 0.05), ms * (1 - Math.pow(1 - t / ticks, 2.2)));
+  await wait(ms + 200);
   if (wheel !== w || current !== 'reward') return;
   const treat = w.slices[pick];
   state = { ...state, lastTreat: treat.id }; save();
