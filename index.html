@@ -206,6 +206,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .setup h3{margin:0 0 6px}
 .setup input{font-size:22px!important}
 .hosts{gap:12px;flex-wrap:wrap;justify-content:flex-start}
+.setup .note,#levelHelp{display:block;margin-top:14px}
 .hostpick{background:#fff;border-radius:22px;padding:10px 12px 6px;display:grid;justify-items:center;gap:2px;box-shadow:0 6px 0 #0002;border:4px solid transparent;font-weight:800}
 .hostpick svg{width:clamp(70px,12vh,110px);height:auto}
 .hostpick.on{border-color:var(--red);background:#fff3c4}
@@ -830,6 +831,7 @@ function stopSpeech() {
    Clips play through Web Audio (the same path as the music, so phones and TVs allow it).
    Any sentence without a clip falls back to the device's own voice. */
 let clipSet = null, clipToken = 0, clipSource = null;
+const joinKeys = new Set(); // clips used as pieces of a sentence (see partKeys)
 const clipCache = new Map();
 fetch('voice/manifest.json').then((r) => (r.ok ? r.json() : [])).then((keys) => { clipSet = new Set(keys); })
   .catch((e) => console.warn('[LEO] no recorded voice', e));
@@ -841,9 +843,12 @@ function partKeys(part) {
   if (!K.shop) return null;
   const sp = C.nameSplit(part, N);
   if (!sp) return null;
-  const name = [N, 'superstar'].map((n) => C.clipKey(n + sp.punct)).find((k) => clipSet.has(k));
+  // The plain name ("Liam") sounds most natural; "Liam!" on its own comes out drawn-out.
+  const name = [N, 'superstar'].map((n) => C.clipKey(n)).find((k) => clipSet.has(k));
   const keys = [sp.before && C.clipKey(sp.before), name, sp.after && C.clipKey(sp.after)].filter(Boolean);
-  return name && keys.every((k) => clipSet.has(k)) ? keys : null;
+  if (!name || !keys.every((k) => clipSet.has(k))) return null;
+  keys.forEach((k) => joinKeys.add(k)); // pieces are played back to back with their silences trimmed
+  return keys;
 }
 function hasClips(text) {
   return !!(clipSet && clipSet.size) && C.speechParts(text).every((p) => partKeys(p));
@@ -857,16 +862,26 @@ function loadClip(key) {
   return clipCache.get(key);
 }
 function stopClip() { if (clipSource) { try { clipSource.stop(); } catch (e) { /* already stopped */ } clipSource = null; } }
+/** Start and length of the sound in a clip, without the quiet at either end (for joining pieces smoothly). */
+function soundSpan(buf) {
+  const d = buf.getChannelData(0), rate = buf.sampleRate, quiet = 0.02;
+  let a = 0, b = d.length - 1;
+  while (a < b && Math.abs(d[a]) < quiet) a++;
+  while (b > a && Math.abs(d[b]) < quiet) b--;
+  const start = Math.max(0, a / rate - 0.02), end = Math.min(buf.duration, b / rate + 0.1);
+  return end > start ? [start, end - start] : [0, buf.duration];
+}
 async function playClip(key, token) {
   try {
     const buf = await loadClip(key);
     if (token !== clipToken) return;
     const a = audio();
+    const [offset, length] = joinKeys.has(key) ? soundSpan(buf) : [0, buf.duration];
     await new Promise((resolve) => {
       const src = a.createBufferSource(); src.buffer = buf; src.connect(a.destination);
-      const t = setTimeout(resolve, buf.duration * 1000 + 1500); // never get stuck on a clip
+      const t = setTimeout(resolve, length * 1000 + 1500); // never get stuck on a clip
       src.onended = () => { clearTimeout(t); resolve(); };
-      clipSource = src; src.start();
+      clipSource = src; src.start(0, offset, length);
     });
   } catch (e) { console.warn('[LEO] clip failed', key, e); }
 }
@@ -2792,7 +2807,7 @@ $('homeUnlock').addEventListener('click', () => showUnlock(null));
 const HOST_LABEL = { lion: 'Lion', dino: 'Dinosaur', princess: 'Princess', penguin: 'Penguin' };
 let suHost = K.host, suLevel = K.level;
 function nameIsRecorded(name) {
-  return !!(clipSet && clipSet.has(C.clipKey(`${name}!`)));
+  return !!(clipSet && clipSet.has(C.clipKey(name)));
 }
 function updateNameNote() {
   const p = LeoKids.cleanProfile({ name: $('suName').value });
