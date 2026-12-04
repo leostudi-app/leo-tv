@@ -782,6 +782,17 @@
     return `${slug}-${h.toString(36)}`;
   }
 
+  /** Splits a sentence around a child's name so it can be spoken from shared clips:
+   *  "Well done, Ava!" → { before: 'Well done,', name: 'Ava!', after: '' }. The name keeps the punctuation after it. */
+  function nameSplit(sentence, name) {
+    const t = String(sentence), i = name ? t.indexOf(name) : -1;
+    if (i < 0) return null;
+    let after = t.slice(i + name.length), punct = '';
+    const m = /^[,!.?]/.exec(after);
+    if (m) { punct = m[0]; after = after.slice(1); }
+    return { before: t.slice(0, i).trim(), punct, after: after.trim() };
+  }
+
   function isValidPin(pin) {
     return typeof pin === 'string' && /^\d{4}$/.test(pin);
   }
@@ -799,7 +810,7 @@
     ANIMALS, orderRound, nextInOrder, COLOURS, BUILDS, BUILD_SHAPES, buildOptions, PAIRS_SIZES, memoryDeck, isPair,
     SIMON_PADS, simonSequence, simonLength, checkSimon, keeperDive,
     LEVEL_SPEC, levelSpec, pairsSize: (roundIndex, level = 1) => atRound(levelSpec(level).pairs, roundIndex), jigGuide: (level = 1) => levelSpec(level).jigGuide,
-    speechParts, clipKey, ORDER_LENGTHS, HIDERS, HIDE_SPOTS, HIDE_PEEK, hideRound,
+    speechParts, clipKey, nameSplit, ORDER_LENGTHS, HIDERS, HIDE_SPOTS, HIDE_PEEK, hideRound,
     FIRE_COLS, FIRE_FLOORS, FIRE_ROUNDS, fireRoundPlan, nextFire, RACE_LENGTH, RACE_ROUNDS, raceRoundPlan, raceObstacles,
     TREATS, wheelSlices, pickTreat, WARDROBE, nextWardrobeItem, toggleWear, ZONES, WORLD_SIZE, worldProgress,
     SPELL_WORDS, LETTER_WORDS, ALPHABET, letterRound, spellRound, nextSpellLetter, SPACE, PLANETS, SPACE_QUIZ, planetRound, capital,

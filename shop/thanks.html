@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank you – My Play Star</title>
+<link rel="icon" href="/kids/shop/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 6 30-27-15-27 15 6-30L7 37l30-4z" fill="#ffc93c" stroke="#e0a400" stroke-width="4" stroke-linejoin="round"/></svg>My Play Star</a></div></header>
+<main class="page">
+  <div id="loading"><h1>Just a moment…</h1><p class="muted">Getting your unlock code.</p></div>
+  <div id="done" hidden>
+    <h1>Thank you! &#11088;</h1>
+    <p>Here's your unlock code. <b>Keep it safe.</b> It works on every TV, tablet and phone in your home.</p>
+    <div class="codebox" id="code"></div>
+    <div class="ctas">
+      <button class="btn blue small" type="button" id="copy">Copy code</button>
+      <a class="btn" id="playHere" href="/play">Play now on this device</a>
+      <a class="btn gold" id="giftLink" href="/gift" hidden>Print the gift card</a>
+    </div>
+    <h2 style="margin-top:36px">Putting it on the TV</h2>
+    <ol>
+      <li>On a Fire TV, open the <b>Silk</b> browser (or your TV's web browser) and go to <b>myplaystar.com/play</b>.</li>
+      <li>Set your child up: name, host and level.</li>
+      <li>Choose <b>&#11088; Unlock all games</b> at the top of the menu, then <b>I have a code</b>, and type the code above.</li>
+    </ol>
+    <p class="muted">Lost the code later? Go to myplaystar.com, then Questions, then "I've lost my unlock code", and we'll email it to the address you paid with.</p>
+  </div>
+  <div id="fail" hidden>
+    <h1>We couldn't find that order yet</h1>
+    <p id="failMsg">If you've just paid, wait a few seconds and refresh this page.</p>
+    <p>Still stuck? Email <a href="mailto:hello@myplaystar.com">hello@myplaystar.com</a> and we'll sort it out quickly.</p>
+  </div>
+</main>
+<script>
+'use strict';
+(async () => {
+  const show = (id) => ['loading', 'done', 'fail'].forEach((x) => { document.getElementById(x).hidden = x !== id; });
+  const sid = new URLSearchParams(location.search).get('session_id') || '';
+  if (!/^cs_[A-Za-z0-9_]+$/.test(sid)) return show('fail');
+  for (let tries = 0; tries < 5; tries++) {
+    try {
+      const r = await fetch(`/api/order?session_id=${encodeURIComponent(sid)}`);
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.code) {
+        document.getElementById('code').textContent = d.code;
+        document.getElementById('playHere').href = `/play?code=${encodeURIComponent(d.code)}`;
+        if (d.gift) { const g = document.getElementById('giftLink'); g.hidden = false; g.href = `/gift?code=${encodeURIComponent(d.code)}`; }
+        document.getElementById('copy').addEventListener('click', async (e) => {
+          try { await navigator.clipboard.writeText(d.code); e.target.textContent = 'Copied!'; } catch (err) { e.target.textContent = 'Select and copy the code above'; }
+        });
+        return show('done');
+      }
+      if (r.status !== 402) { document.getElementById('failMsg').textContent = d.error || 'Something went wrong looking up your order.'; break; }
+    } catch (err) { console.warn('[order]', err); }
+    await new Promise((ok) => setTimeout(ok, 2000)); // payment still settling
+  }
+  show('fail');
+})();
+</script>
+</body>
+</html>

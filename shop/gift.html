@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gift card – My Play Star</title>
+<link rel="icon" href="/kids/shop/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop/site.css">
+<style>
+  .giftcard{width:min(100%,680px);aspect-ratio:1.5;margin:24px auto;border-radius:28px;background:radial-gradient(circle at 80% 20%,#ffe58f,#ffc93c 55%,#f6a623);position:relative;overflow:hidden;padding:5% 6%;display:grid;grid-template-columns:1fr 34%;gap:4%;align-items:center;box-shadow:0 14px 30px #0003;color:#2b2118}
+  .giftcard h1{font-size:clamp(28px,6vw,52px);margin:0}
+  .giftcard .to{font:800 clamp(18px,3.2vw,26px)/1.2 "Baloo 2",sans-serif;margin:6px 0 10px}
+  .giftcard .to input{font:inherit;border:0;border-bottom:3px dotted #2b211866;background:transparent;width:9em;color:inherit;padding:0 4px}
+  .giftcard p{margin:.3em 0;font-size:clamp(13px,2vw,16px)}
+  .giftcard .gcode{font:800 clamp(16px,3.2vw,26px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:1px;background:#fff;border-radius:14px;padding:8px 12px;display:inline-block;margin:8px 0}
+  .giftcard .hosts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .giftcard .hosts svg{width:100%;height:auto}
+  .giftcard .ribbon{position:absolute;inset:0 auto 0 62%;width:7%;background:#e63946;opacity:.9}
+  .giftcard .ribbon::after{content:"";position:absolute;left:-60%;top:8%;width:220%;aspect-ratio:1;border-radius:50%;background:#e63946;box-shadow:inset 0 0 0 6px #c62828}
+  .noprint{text-align:center}
+  @media print{ @page{size:A4 landscape;margin:12mm} body{background:#fff} .top,.noprint{display:none!important} .giftcard{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact} .giftcard .to input{border-bottom-style:solid} }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 6 30-27-15-27 15 6-30L7 37l30-4z" fill="#ffc93c" stroke="#e0a400" stroke-width="4" stroke-linejoin="round"/></svg>My Play Star</a></div></header>
+<main class="page" style="max-width:900px">
+  <div class="noprint"><h2>Your gift card</h2><p class="muted">Type the names if you like, then print it. It fits an A4 page.</p></div>
+  <div class="giftcard">
+    <div>
+      <h1>My Play Star</h1>
+      <div class="to">For <input aria-label="Child's name" placeholder="name" maxlength="20"></div>
+      <p>Your very own learning game, starring <b>you</b>! On the TV, tablet or phone.</p>
+      <div class="gcode" id="gcode">STAR-XXXXXX-XXXXXX</div>
+      <p><b>How to play:</b> go to <b>myplaystar.com/play</b>, set up your name and host, then a grown-up chooses &#11088; Unlock all games, then I have a code, and types the code.</p>
+      <div class="to" style="font-size:clamp(14px,2.4vw,18px)">With love from <input aria-label="From" placeholder="name" maxlength="30"></div>
+    </div>
+    <div class="hosts">
+      <svg viewBox="0 -16 200 246" aria-hidden="true"><use href="/shop/hosts.svg#host-lion"/></svg>
+      <svg viewBox="0 -16 200 246" aria-hidden="true"><use href="/shop/hosts.svg#host-princess"/></svg>
+      <svg viewBox="0 -16 200 246" aria-hidden="true"><use href="/shop/hosts.svg#host-dino"/></svg>
+      <svg viewBox="0 -16 200 246" aria-hidden="true"><use href="/shop/hosts.svg#host-penguin"/></svg>
+    </div>
+  </div>
+  <div class="noprint"><button class="btn" type="button" onclick="window.print()">Print the gift card</button></div>
+</main>
+<script>
+  const code = new URLSearchParams(location.search).get('code') || '';
+  if (/^STAR-[A-Z0-9]{6}-[A-Z0-9]{6}$/.test(code)) document.getElementById('gcode').textContent = code;
+</script>
+</body>
+</html>

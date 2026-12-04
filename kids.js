@@ -13,7 +13,7 @@
   // storageKey keeps each child's progress separate (and keeps progress saved before this change).
   const KIDS = {
     leo: { name: 'Leo', host: 'lion', born: '2022-11-25', level: 1, pronoun: 'he', storageKey: 'leo.v1', tvApk: 'latest/leo-tv.apk',
-      domains: ['play.leostudi.app', 'leo-play-learn.vercel.app', 'leostudi.app'] },
+      domains: ['play.leostudi.app', 'leo-play-learn.vercel.app'] },
     arthur: { name: 'Arthur', host: 'dino', born: null, level: 1, pronoun: 'he', storageKey: 'arthur.v1', tvApk: 'arthur-latest/arthur-tv.apk',
       domains: ['arthur-play-learn.vercel.app'] },
     oliver: { name: 'Oliver', host: 'dino', born: null, level: 1, pronoun: 'he', storageKey: 'oliver.v1', tvApk: 'oliver-latest/oliver-tv.apk',
@@ -21,8 +21,25 @@
     seraphina: { name: 'Seraphina', host: 'princess', born: null, level: 1, pronoun: 'she', storageKey: 'seraphina.v1', tvApk: 'seraphina-latest/seraphina-tv.apk',
       domains: ['seraphina-play-learn.vercel.app'] },
     charlie: { name: 'Charlie', host: 'penguin', born: null, level: 3, pronoun: 'he', storageKey: 'charlie.v1', tvApk: 'charlie-latest/charlie-tv.apk',
-      domains: ['charlie-play-learn.vercel.app'] }
+      domains: ['charlie-play-learn.vercel.app'] },
+    // My Play Star: the version sold on myplaystar.com: the grown-up sets the child up on the device, and it's a free trial until unlocked.
+    shop: { name: 'Superstar', host: 'lion', born: null, level: 1, pronoun: 'they', storageKey: 'myplaystar.v1', tvApk: null, shop: true,
+      domains: ['myplaystar.com', 'www.myplaystar.com', 'myplaystar.co.uk', 'myplaystar.vercel.app'] }
   };
+  const HOSTS = ['lion', 'dino', 'princess', 'penguin'];
+  const PROFILE_KEY = 'myplaystar.profile';
+
+  /** A shop child's details as typed by a grown-up, made safe: a first name (letters, spaces, - and ' only), a known host,
+   *  a birthday as YYYY-MM-DD or null, and a level 1-3. Returns null when there's no usable name. */
+  function cleanProfile(p) {
+    if (!p || typeof p !== 'object') return null;
+    const name = String(p.name || '').normalize('NFC').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!name) return null;
+    const born = /^\d{4}-\d{2}-\d{2}$/.test(p.born || '') && !Number.isNaN(Date.parse(p.born)) ? p.born : null;
+    const level = [1, 2, 3].includes(Number(p.level)) ? Number(p.level) : 1;
+    const pronoun = ['he', 'she', 'they'].includes(p.pronoun) ? p.pronoun : 'they';
+    return { name: name[0].toUpperCase() + name.slice(1), host: HOSTS.includes(p.host) ? p.host : 'lion', born, level, pronoun };
+  }
   const DEFAULT_KID = 'leo';
   const LEVELS = [
     { id: 1, name: 'Little', ages: '3–5' },
@@ -40,8 +57,11 @@
     return KIDS[prefix] ? prefix : DEFAULT_KID;
   }
 
-  function kid(slug) {
-    const k = KIDS[slug] || KIDS[DEFAULT_KID];
+  /** The chosen child's settings. A shop copy takes its name, host, birthday and level from the saved profile. */
+  function kid(slug, profile = null) {
+    let k = KIDS[slug] || KIDS[DEFAULT_KID];
+    const p = k.shop ? cleanProfile(profile) : null;
+    if (k.shop) k = { ...k, ...(p || {}), needsSetup: !p };
     return { slug: KIDS[slug] ? slug : DEFAULT_KID, ...k, NAME: k.name.toUpperCase() };
   }
 
@@ -59,5 +79,5 @@
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
   }
 
-  return { KIDS, DEFAULT_KID, LEVELS, pickKid, kid, birthdayAge, ordinal };
+  return { KIDS, DEFAULT_KID, LEVELS, HOSTS, PROFILE_KEY, cleanProfile, pickKid, kid, birthdayAge, ordinal };
 });

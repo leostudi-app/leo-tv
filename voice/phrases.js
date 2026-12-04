@@ -6,7 +6,8 @@ const NAMES = Object.values(KIDS).map((k) => k.name);
 
 const NUM_WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const PRAISE = ['Brilliant!', 'Amazing!', 'Fantastic!', 'Yes! Great job!'];
-const named = (fn) => NAMES.forEach((n) => add(...[].concat(fn(n)))); // a line for every child's name
+const NAMED = []; // every line that says a child's name, kept so My Play Star can build it from pieces
+const named = (fn) => { NAMED.push(fn); NAMES.forEach((n) => add(...[].concat(fn(n)))); }; // a line for every child's name
 const PLURAL = ['footballs', 'apples', 'stars', 'music notes'];
 const SHAPES = C.BASIC_SHAPES.concat(C.EXTRA_SHAPES);
 const upTo = (n) => Array.from({ length: n }, (_, i) => i + 1);
@@ -91,6 +92,19 @@ add('Watch your video, or skip it?', "Let's dance!",
 for (const f of C.FRIENDS) add(`You found ${f.name}!`, `${f.name} is your new friend!`);
 // Birthday (25 Nov 2026)
 add('Happy birthday to you', 'Happy birthday to you!', "Let's play!");
+
+// My Play Star: any child's name, spoken from pieces ("Well done," + "Ava!"), plus "superstar" for names not recorded yet
+const TOKEN = 'Zqxname';
+for (const fn of NAMED) {
+  for (const text of [].concat(fn(TOKEN))) {
+    for (const part of C.speechParts(text)) {
+      const sp = C.nameSplit(part, TOKEN);
+      if (sp) { if (sp.before) add(sp.before); if (sp.after) add(sp.after); }
+    }
+  }
+}
+for (const n of [...new Set(require('./names.js').concat('superstar'))]) add(n, `${n}!`, `${n},`);
+add('That was a taste! Ask a grown-up to unlock all the games.', 'Hooray! All the games are unlocked!');
 
 const seen = new Map();
 for (const t of texts) for (const part of C.speechParts(t)) seen.set(C.clipKey(part), part);

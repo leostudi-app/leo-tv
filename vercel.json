@@ -5,6 +5,50 @@
       "has": [
         {
           "type": "host",
+          "value": "myplaystar.com"
+        }
+      ],
+      "destination": "/#tv",
+      "permanent": false
+    },
+    {
+      "source": "/tv",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.myplaystar.com"
+        }
+      ],
+      "destination": "/#tv",
+      "permanent": false
+    },
+    {
+      "source": "/tv",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.co.uk"
+        }
+      ],
+      "destination": "/#tv",
+      "permanent": false
+    },
+    {
+      "source": "/tv",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.vercel.app"
+        }
+      ],
+      "destination": "/#tv",
+      "permanent": false
+    },
+    {
+      "source": "/tv",
+      "has": [
+        {
+          "type": "host",
           "value": "play.leostudi.app"
         }
       ],
@@ -17,17 +61,6 @@
         {
           "type": "host",
           "value": "leo-play-learn.vercel.app"
-        }
-      ],
-      "destination": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk",
-      "permanent": false
-    },
-    {
-      "source": "/tv",
-      "has": [
-        {
-          "type": "host",
-          "value": "leostudi.app"
         }
       ],
       "destination": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk",
@@ -81,6 +114,259 @@
       "source": "/tv",
       "destination": "https://github.com/leostudi-app/leo-tv/releases/download/latest/leo-tv.apk",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.com"
+        }
+      ],
+      "destination": "/shop/index.html"
+    },
+    {
+      "source": "/play",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.com"
+        }
+      ],
+      "destination": "/index.html"
+    },
+    {
+      "source": "/thanks",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.com"
+        }
+      ],
+      "destination": "/shop/thanks.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.com"
+        }
+      ],
+      "destination": "/shop/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.com"
+        }
+      ],
+      "destination": "/shop/terms.html"
+    },
+    {
+      "source": "/gift",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.com"
+        }
+      ],
+      "destination": "/shop/gift.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.myplaystar.com"
+        }
+      ],
+      "destination": "/shop/index.html"
+    },
+    {
+      "source": "/play",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.myplaystar.com"
+        }
+      ],
+      "destination": "/index.html"
+    },
+    {
+      "source": "/thanks",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.myplaystar.com"
+        }
+      ],
+      "destination": "/shop/thanks.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.myplaystar.com"
+        }
+      ],
+      "destination": "/shop/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.myplaystar.com"
+        }
+      ],
+      "destination": "/shop/terms.html"
+    },
+    {
+      "source": "/gift",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.myplaystar.com"
+        }
+      ],
+      "destination": "/shop/gift.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.co.uk"
+        }
+      ],
+      "destination": "/shop/index.html"
+    },
+    {
+      "source": "/play",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.co.uk"
+        }
+      ],
+      "destination": "/index.html"
+    },
+    {
+      "source": "/thanks",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.co.uk"
+        }
+      ],
+      "destination": "/shop/thanks.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.co.uk"
+        }
+      ],
+      "destination": "/shop/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.co.uk"
+        }
+      ],
+      "destination": "/shop/terms.html"
+    },
+    {
+      "source": "/gift",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.co.uk"
+        }
+      ],
+      "destination": "/shop/gift.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.vercel.app"
+        }
+      ],
+      "destination": "/shop/index.html"
+    },
+    {
+      "source": "/play",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.vercel.app"
+        }
+      ],
+      "destination": "/index.html"
+    },
+    {
+      "source": "/thanks",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.vercel.app"
+        }
+      ],
+      "destination": "/shop/thanks.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.vercel.app"
+        }
+      ],
+      "destination": "/shop/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.vercel.app"
+        }
+      ],
+      "destination": "/shop/terms.html"
+    },
+    {
+      "source": "/gift",
+      "has": [
+        {
+          "type": "host",
+          "value": "myplaystar.vercel.app"
+        }
+      ],
+      "destination": "/shop/gift.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

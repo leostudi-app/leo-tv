@@ -466,3 +466,25 @@ test('Hide & Seek: everyone hides once in a game of five', () => {
     for (let i = 0; i < 5; i++) { const h = C.hideRound(i, prev, rng, 1, used); assert.ok(!used.includes(h.hider)); used.push(h.hider); prev = h; }
   }
 });
+
+test('My Play Star: shop profile is cleaned, family versions untouched', () => {
+  const K = require('../kids.js');
+  assert.equal(K.pickKid('myplaystar.com', ''), 'shop');
+  assert.equal(K.pickKid('play.leostudi.app', ''), 'leo');
+  assert.equal(K.kid('shop', null).needsSetup, true);
+  const k = K.kid('shop', { name: ' ava<script>', host: 'nope', level: 9, born: 'x' });
+  assert.equal(k.name, 'Avascript'); assert.equal(k.host, 'lion'); assert.equal(k.level, 1); assert.equal(k.born, null);
+  assert.equal(K.kid('leo', { name: 'Zed' }).name, 'Leo'); // a profile never changes a family version
+  assert.equal(C.nameSplit('Well done, Ava!', 'Ava').before, 'Well done,');
+});
+
+test('unlock codes: genuine codes pass, typos are tidied, forgeries fail', () => {
+  const L = require('../api/_licence.js');
+  const code = L.codeFor('cs_test_abc', 's3cret');
+  assert.match(code, /^STAR-[2-9A-HJ-NP-Z]{6}-[2-9A-HJ-NP-Z]{6}$/);
+  assert.equal(L.codeFor('cs_test_abc', 's3cret'), code); // same order, same code
+  assert.ok(L.isValid(code.toLowerCase().replace(/-/g, ' '), 's3cret'));
+  assert.ok(!L.isValid(code, 'other-secret'));
+  assert.ok(!L.isValid(code.slice(0, -1) + (code.endsWith('Z') ? 'Y' : 'Z'), 's3cret'));
+  assert.equal(L.normalise('rubbish'), null);
+});
