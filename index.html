@@ -1452,14 +1452,28 @@ function traceRoundStart() {
   renderTrace();
   repeatPrompt();
 }
+/* The tracing board is as tall as the space left below it on this screen (phones' browser bars make "vh" too tall),
+   so letters with tails (g, j, p, q, y) always fit. */
+function fitTrace() {
+  const svg = $('traceSvg');
+  if (!svg) return;
+  svg.style.height = '';
+  const top = svg.getBoundingClientRect().top;
+  const pad = parseFloat(getComputedStyle($('play')).paddingBottom) || 12;
+  const room = window.innerHeight - top - pad - 4;
+  const byWidth = (Math.min(window.innerWidth * 0.94, $('task').clientWidth || window.innerWidth)) * 1.32; // viewBox is 100 wide, 132 tall
+  svg.style.height = `${Math.max(160, Math.min(560, room, byWidth))}px`;
+}
+window.addEventListener('resize', () => { if ($('traceSvg')) fitTrace(); });
 function renderTrace() {
   const strokes = TRACE_GLYPHS[round.glyph];
-  $('task').innerHTML = `<div class="trace"><svg id="traceSvg" viewBox="0 0 100 125" aria-label="Trace ${round.glyph}">
+  $('task').innerHTML = `<div class="trace"><svg id="traceSvg" viewBox="0 -2 100 132" aria-label="Trace ${round.glyph}">
     <path d="M4 50H96M4 90H96" stroke="#ffffff55" stroke-width="1" stroke-dasharray="3 3"/>
     ${strokes.map((d) => `<path class="tghost" d="${d}"/>`).join('')}
     ${strokes.map((d) => `<path class="tguide" d="${d}"/>`).join('')}
     <g id="traceInk"></g><g id="traceDot"></g></svg></div>`;
   const svg = $('traceSvg');
+  fitTrace();
   // Checkpoints every 3 units along each stroke; the finger has to reach them in order.
   const pts = [...svg.querySelectorAll('.tguide')].map((p) => {
     const len = p.getTotalLength(), n = Math.max(1, Math.round(len / 3));
