@@ -218,7 +218,10 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .unlockp .note.loud{opacity:1;font-size:clamp(20px,3vh,28px);background:#fff3c4;padding:10px 16px;border-radius:16px}
 .codeform{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .codeform input{font:700 clamp(20px,3vh,28px)/1.2 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 16px;border-radius:16px;border:3px solid #0003;width:min(420px,90vw);text-align:center}
-.unlockpill{font-size:clamp(15px,2.2vh,20px);padding:8px 16px;box-shadow:0 5px 0 #a3222d;margin-right:10px}
+.unlockpill{font-size:clamp(15px,2.2vh,20px);padding:8px 16px;box-shadow:0 5px 0 #a3222d;margin-right:10px;white-space:nowrap;flex:none}
+.gear{flex:none} /* never squashed by the unlock button */
+@media (max-width:360px){.ullong{display:none}}
+@media (max-width:640px){#home .top{position:static;margin-bottom:4px}.unlockpill{font-size:16px;padding:8px 14px}} /* phones: the top bar takes its own space so it never covers "Pick a game!" */
 .tile.tried{position:relative;opacity:.8}
 .tile.tried::after{content:"\1F512";position:absolute;top:6px;right:8px;font-size:clamp(16px,2.6vh,24px)}
 :focus-visible.hostpick{outline:5px solid var(--sky);outline-offset:3px}
@@ -246,10 +249,11 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .mix svg{width:clamp(64px,12vw,120px);height:auto}.mix b{font-size:clamp(30px,6vw,60px);color:#fff}
 .ans.num b,.ans.txt b{font-size:clamp(34px,7vw,90px);line-height:1}.ans.txt b{font-size:clamp(20px,3.4vw,40px);padding:0 8px;text-align:center}
 .ans.side{aspect-ratio:auto;min-height:min(34vh,260px);padding:12px}
-.group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%}.group svg{width:clamp(34px,7vw,70px);height:clamp(34px,7vw,70px)}.group.many svg{width:clamp(28px,5vw,56px);height:clamp(28px,5vw,56px)}
+.group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%}.ans .group svg,.group svg{width:clamp(34px,7vw,70px);height:clamp(34px,7vw,70px)}.ans .group.many svg,.group.many svg{width:clamp(28px,5vw,56px);height:clamp(28px,5vw,56px)}
+.ans.coin svg{width:80%;height:80%}
 .colthing svg,.shopshow svg{width:clamp(90px,22vh,180px);height:auto}.clockshow svg{width:clamp(150px,34vh,280px);height:auto}
 .shopshow{position:relative;display:inline-block}.shopshow .tag{position:absolute;right:-18px;top:-6px;background:#ffc93c;color:var(--ink);font-weight:800;font-size:clamp(22px,4vw,40px);padding:4px 14px;border-radius:14px;box-shadow:0 4px 0 #0003;transform:rotate(8deg)}
-.ans.coinset{aspect-ratio:auto;min-height:min(22vh,170px)}.coins{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}.coins svg{width:clamp(38px,7vw,74px);height:clamp(38px,7vw,74px)}
+.ans.coinset{aspect-ratio:auto;min-height:min(22vh,170px)}.coins{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}.ans .coins svg,.coins svg{width:clamp(44px,6.5vw,84px);height:clamp(44px,6.5vw,84px)}
 .quiztask .show{min-height:0}
 @media (max-width:640px) and (orientation:portrait){.quiztask .answers[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}.ans.txt{aspect-ratio:auto;min-height:84px}}
 .trace{display:flex;justify-content:center;width:100%;height:100%}
@@ -635,7 +639,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
 </section>
 
 <section id="home" class="screen" aria-label="Home">
-  <div class="top"><div class="jar" id="homeJar"></div><span class="spacer"></span><button class="big unlockpill" id="homeUnlock" data-nav hidden>&#11088; Unlock all games</button>
+  <div class="top"><div class="jar" id="homeJar"></div><span class="spacer"></span><button class="big unlockpill" id="homeUnlock" data-nav hidden>&#11088; Unlock<span class="ullong"> all games</span></button>
     <button class="icon gear" id="gear" data-nav aria-label="Grown-ups (hold)"><svg viewBox="0 0 24 24"><path fill="#2b2118" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4L10.6 6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button></div>
   <div class="menu-head"><svg class="leo-mini wave" aria-hidden="true"><use href="#leo"/></svg><h2>Pick a game!</h2></div>
   <div class="games" id="gameTiles"></div>
