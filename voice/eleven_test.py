@@ -32,6 +32,6 @@ for text in lines:
     print('recorded', text)
 # Make the app join "Hello" + "Leo" + "!" the way it does for every bought copy, instead of using old whole-sentence clips.
 m = json.load(open('voice/manifest.json'))
-whole = {phrases[t]['key'] for t in ['Hello Leo!', 'Well done, Leo!', "You're a superstar, Leo!", 'You finished the game, Leo!'] if t in phrases}
-json.dump(sorted(k for k in m if k not in whole), open('voice/manifest.json', 'w'))
+# Second test: the whole sentences with the name in them are back in, so the app plays them in one flowing piece.
+json.dump(sorted(set(m) | {phrases[t]['key'] for t in lines if t in phrases}), open('voice/manifest.json', 'w'))
 print(f'model {model}; about {used} characters')
