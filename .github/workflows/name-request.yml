@@ -1,0 +1,16 @@
+name: Record a requested name
+
+# GitHub sends repository_dispatch events (from myplaystar.com/api/name) to the default branch, main.
+# This passes them to the real voice job, which lives with the app on its own branch.
+on:
+  repository_dispatch:
+    types: [record-name]
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    uses: leostudi-app/leo-tv/.github/workflows/voice.yml@voice-eleven
+    with: { branch: voice-eleven }
+    secrets: inherit
