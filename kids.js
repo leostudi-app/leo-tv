@@ -8,7 +8,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // host: lion | dino | princess | penguin. level: 1 Little (3-5), 2 Middle (5-7), 3 Big (7-9).
+  // host: one of HOSTS below (12 characters). level: 1 Little (3-5), 2 Middle (5-7), 3 Big (7-9).
   // born: 'YYYY-MM-DD' shows a birthday party on that day each year (null for none).
   // storageKey keeps each child's progress separate (and keeps progress saved before this change).
   const KIDS = {
@@ -26,7 +26,7 @@
     shop: { name: 'Superstar', host: 'lion', born: null, level: 1, pronoun: 'they', storageKey: 'myplaystar.v1', tvApk: null, shop: true,
       domains: ['myplaystar.com', 'www.myplaystar.com', 'myplaystar.co.uk', 'myplaystar.vercel.app'] }
   };
-  const HOSTS = ['lion', 'dino', 'princess', 'penguin'];
+  const HOSTS = ['lion', 'dino', 'princess', 'penguin', 'unicorn', 'robot', 'cat', 'puppy', 'bunny', 'panda', 'fox', 'monkey'];
   const PROFILE_KEY = 'myplaystar.profile';
 
   /** A shop child's details as typed by a grown-up, made safe: a first name (letters, spaces, - and ' only), a known host,
