@@ -477,6 +477,12 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
 .beams i:nth-child(1){left:2%;background:linear-gradient(#ff2d95cc,#ff2d9500)}.beams i:nth-child(2){left:28%;background:linear-gradient(#22d3eecc,#22d3ee00);animation-delay:-1.5s}
 .beams i:nth-child(3){left:54%;background:linear-gradient(#facc15cc,#facc1500);animation-delay:-3s}.beams i:nth-child(4){left:80%;background:linear-gradient(#a3e635cc,#a3e63500);animation-delay:-.7s}
 @keyframes beam{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+/* TVs have weak graphics chips: same party, minus the effects that redraw the whole screen every frame */
+.lite .beams i{filter:none;mix-blend-mode:normal;opacity:.55;will-change:transform}
+.lite .glints{animation:none}.lite .ball{animation:none;box-shadow:none}.lite .disco.pulse{animation:none}
+.lite .bulbs b{box-shadow:none;animation:none}.lite .tiles i{box-shadow:none;transition:none}
+.lite .neon{box-shadow:none}.lite .neon span{text-shadow:0 0 8px #ff2d95;animation:none}
+.lite .pal svg,.lite .star svg{filter:none}.lite .pal,.lite .moves{will-change:transform}
 .glints{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 0 3px,transparent 4px),radial-gradient(circle,#ffd6ff 0 2px,transparent 3px);background-size:90px 70px,130px 110px;opacity:.55;animation:glint 6s linear infinite}
 @keyframes glint{to{background-position:360px 0,-390px 0}}
 .discoball{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:2}
@@ -1606,6 +1612,7 @@ let trc = null;
 // TVs (our Fire TV app, Fire TV's Silk browser, other smart TV browsers) get Match the Letters instead: their remotes
 // can pretend to be a pointer, so the touch check alone would wrongly offer tracing.
 const isTv = /LeoTV|AFT[A-Z0-9]|Android ?TV|GoogleTV|SMART-?TV|SmartTV|Tizen|Web0S|webOS.TV|BRAVIA|CrKey|HbbTV/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
+if (isTv) document.documentElement.classList.add('lite');
 const canTrace = () => !isTv && ((navigator.maxTouchPoints || 0) > 0 || matchMedia('(any-pointer: fine)').matches);
 const isDigit = (g) => /\d/.test(g);
 function tracePrompt(r) { return isDigit(r.glyph) ? `Let's write number ${r.glyph}! Start at the green dot.` : `Let's write the letter ${r.glyph.toUpperCase()}! Start at the green dot.`; }
@@ -3367,7 +3374,7 @@ function danceTreat() {
         if (treat !== t) return;
         tilesEls.forEach((el, i) => { el.style.background = (i + s) % 3 === 0 ? `hsl(${(s * 40 + i * 25) % 360} 90% 60%)` : ''; });
         if (!eighth && beatNo % 8 === 0) { moves.className = `moves ${MOVES[(beatNo / 8) % MOVES.length]}`; confetti(); }
-        if (!eighth) { stage.classList.remove('pulse'); void stage.offsetWidth; stage.classList.add('pulse'); }
+        if (!eighth && !isTv) { stage.classList.remove('pulse'); void stage.offsetWidth; stage.classList.add('pulse'); }
       }, delay));
       step++; next += beat / 2;
     }
