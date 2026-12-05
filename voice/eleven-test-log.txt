@@ -1,25 +1,5 @@
-recorded Hello
-recorded Leo
-recorded Pick a game!
-recorded Can you find number 1?
-recorded Can you find number 2?
-recorded Can you find number 3?
-recorded Can you find number 4?
-recorded Can you find number 5?
-recorded That's number 1.
-recorded That's number 2.
-recorded That's number 3.
-recorded That's number 4.
-recorded That's number 5.
-recorded Brilliant!
-recorded Well done,
-recorded Amazing!
-recorded You're a superstar,
-recorded Fantastic!
-recorded Yes!
-recorded Great job!
-recorded Ooh, nearly!
-recorded Wow!
-recorded You finished the game,
-recorded Open your surprise!
-model eleven_v3; about 338 characters
+recorded Hello Leo!
+recorded Well done, Leo!
+recorded You're a superstar, Leo!
+recorded You finished the game, Leo!
+model eleven_v3; about 76 characters
