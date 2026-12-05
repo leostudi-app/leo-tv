@@ -3558,7 +3558,15 @@ $('pinChange').addEventListener('click', () => { state.settings.pin = null; save
 let holdTimer = null;
 $('gear').addEventListener('pointerdown', () => { holdTimer = setTimeout(openParent, 2000); });
 // On the TV remote there is no 'hold', so OK opens it; the PIN still keeps little hands out.
-$('gear').addEventListener('click', () => { if (usingPad) openParent(); });
+$('gear').addEventListener('click', () => {
+  if (usingPad) return openParent();
+  // A quick tap on a phone does nothing on its own, so tell the grown-up how to get in.
+  const note = $('nameNote');
+  if (current !== 'home' || !note.hidden) return;
+  note.textContent = 'Grown-ups: hold the cog for 2 seconds';
+  note.hidden = false;
+  setTimeout(() => { if (note.textContent.startsWith('Grown-ups')) note.hidden = true; }, 2500);
+});
 ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => $('gear').addEventListener(ev, () => clearTimeout(holdTimer)));
 
 /* ---------- My Play Star (the version sold online): first-run setup, the free taste, unlock codes ---------- */
