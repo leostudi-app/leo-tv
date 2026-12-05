@@ -23,6 +23,18 @@
       <a class="btn" id="playHere" href="/play">Play now on this device</a>
       <a class="btn gold" id="giftLink" href="/gift" hidden>Print the gift card</a>
     </div>
+    <div id="homeSteps"><h2 style="margin-top:36px">Make it an app on your phone or tablet</h2>
+    <p class="muted">Do this <b>before</b> you type the code, then open it from the new icon and unlock it there. (On iPhone the home-screen app keeps its own copy, separate from Safari.)</p>
+    <div data-os="ios"><h3>iPhone or iPad</h3><ol>
+      <li>Tap <b>Play now on this device</b> above.</li>
+      <li>Tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Open <b>My Play Star</b> from your home screen and type your code.</li>
+    </ol></div>
+    <div data-os="android"><h3>Android</h3><ol>
+      <li>Tap <b>Play now on this device</b> above.</li>
+      <li>In Chrome, tap the <b>&#8942;</b> menu, then <b>Add to home screen</b> (or <b>Install app</b>).</li>
+      <li>Open <b>My Play Star</b> from your home screen and type your code.</li>
+    </ol></div></div>
     <div id="tvSteps"><h2 style="margin-top:36px">Putting it on the TV</h2>
     <ol>
       <li>On a Fire TV, open the <b>Silk</b> browser (or your TV's web browser) and go to <b>myplaystar.com/play</b>.</li>
@@ -39,6 +51,12 @@
   </div>
 </main>
 <script>
+(function () {
+  const ua = navigator.userAgent;
+  const os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : '';
+  if (os) document.querySelectorAll('[data-os]').forEach((el) => { el.hidden = el.dataset.os !== os; });
+})();
+
 'use strict';
 (async () => {
   const show = (id) => ['loading', 'done', 'fail'].forEach((x) => { document.getElementById(x).hidden = x !== id; });
