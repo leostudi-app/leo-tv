@@ -102,7 +102,7 @@ footer a{color:#ffe58f}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
 /* Simple pages (thanks, legal) */
 .page{max-width:780px;margin:0 auto;padding:40px 20px 70px}
-.codebox{font:800 clamp(26px,5vw,40px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:2px;background:var(--gold2);border:3px dashed var(--mane,#f28c28);border-radius:18px;padding:18px;text-align:center;word-break:break-all;margin:14px 0}
+.codebox{font:800 clamp(18px,calc((100vw - 96px) / 11.6),40px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:2px;background:var(--gold2);border:3px dashed var(--mane,#f28c28);border-radius:18px;padding:18px;text-align:center;white-space:nowrap;overflow-wrap:normal;margin:14px 0}
 .muted{color:var(--muted)}
 
 .kidcount{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:700}
