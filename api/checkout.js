@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
   else {
     items[0] = { quantity: 1, price_data: { currency: 'gbp', unit_amount: PRICE_PENCE,
       product_data: { name: gift ? 'My Play Star – gift (full game, 1 child)' : 'My Play Star – full game (1 child)',
-        description: 'All 18 games, every level, the prize wheel and the child’s name spoken by their host. One-off payment, no subscription.' } } };
+        description: 'All the games, every level, the prize wheel and the child’s name spoken by their host. One-off payment, no subscription.' } } };
     if (children > 1) items[1] = extraItem(children - 1);
   }
   try {

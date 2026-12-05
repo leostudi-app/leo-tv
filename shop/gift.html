@@ -19,6 +19,10 @@
   .giftcard .hosts svg{width:100%;height:auto}
   .giftcard .ribbon{position:absolute;inset:0 auto 0 62%;width:7%;background:#e63946;opacity:.9}
   .giftcard .ribbon::after{content:"";position:absolute;left:-60%;top:8%;width:220%;aspect-ratio:1;border-radius:50%;background:#e63946;box-shadow:inset 0 0 0 6px #c62828}
+  .giftcard .gcode{white-space:nowrap}
+  @media (max-width:600px){ /* phones: the card grows to fit everything, pictures underneath */
+    .giftcard{aspect-ratio:auto;grid-template-columns:1fr;padding:22px 20px} .giftcard .ribbon{display:none}
+    .giftcard .hosts{grid-template-columns:repeat(4,1fr);max-width:260px} .giftcard .gcode{font-size:clamp(14px,4.6vw,20px)} }
   .noprint{text-align:center}
   @media print{ @page{size:A4 landscape;margin:12mm} body{background:#fff} .top,.noprint{display:none!important} .giftcard{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact} .giftcard .to input{border-bottom-style:solid} }
 </style>

@@ -26,7 +26,7 @@ for (const n of nums) {
 }
 add(...PLURAL.map((p) => `How many ${p}? Let's count!`), 'Listen to my drum. How many bangs?', 'Ooh, nearly!');
 // Shapes
-for (const s of SHAPES) add(`Can you find the ${s}?`, `That's a ${s}.`, `Yes! The ${s} fits!`);
+for (const s of SHAPES) add(`Can you find the ${s}?`, `That's ${/^[aeiou]/.test(s) ? 'an' : 'a'} ${s}.`, `Yes! The ${s} fits!`);
 add('Which shape fits in the hole?');
 // Animals
 for (const [a, sound] of Object.entries(C.ANIMALS)) add(`Listen! ${sound} Which animal says that?`, `That's a ${a}.`, `Yes! The ${a} says ${sound}`);

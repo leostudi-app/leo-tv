@@ -91,7 +91,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .host{display:flex;flex-direction:column;align-items:center;gap:8px}
 .host svg{width:100%;max-width:220px;height:auto}
 .bubble{background:#fff;color:var(--ink);border-radius:24px;padding:10px 16px;font-size:clamp(18px,2.6vw,26px);text-align:center;position:relative}
-.task{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,3vh,26px)}
+.task{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,3vh,26px);container-type:inline-size} /* games size themselves to this column (cqw) */
 .show{min-height:clamp(90px,22vh,200px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:640px}
 .show svg{width:clamp(56px,10vw,96px);height:auto}
 .sum{white-space:nowrap;font-size:clamp(36px,min(9vh,11vw),96px);font-weight:800;color:#fff;text-shadow:0 4px 0 #0003;letter-spacing:.04em}
@@ -99,7 +99,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .show .hole{width:clamp(130px,24vw,220px)}.show .hole svg{width:100%}
 .answers{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(10px,3vw,32px);width:100%;max-width:820px}
 .ans{background:#fff;color:var(--ink);border-radius:32px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 10px 0 #0003;font-size:clamp(64px,14vw,140px);font-weight:800}
-.answers[style*="--n:4"]{max-width:900px}.ans.d2{font-size:clamp(48px,9vw,110px)}.ans.d3{font-size:clamp(36px,6.5vw,84px)} /* two- and three-digit answers */
+.answers[style*="--n:4"]{max-width:900px}.ans.d2{font-size:clamp(28px,9vw,110px)}.ans.d3{font-size:clamp(22px,6.5vw,84px)} /* two- and three-digit answers */
 .ans svg{width:72%;height:72%}
 .ans.wrong{animation:wobble .5s;opacity:.45}
 .ans.right{background:var(--ok);color:#fff;animation:pop .5s}
@@ -220,6 +220,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .codeform input{font:700 clamp(20px,3vh,28px)/1.2 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 16px;border-radius:16px;border:3px solid #0003;width:min(420px,90vw);text-align:center}
 .unlockpill{font-size:clamp(15px,2.2vh,20px);padding:8px 16px;box-shadow:0 5px 0 #a3222d;margin-right:10px;white-space:nowrap;flex:none}
 .gear{flex:none} /* never squashed by the unlock button */
+#shopRows .row{margin-bottom:12px;row-gap:16px} /* button shadows never cover the line below */
 @media (max-width:360px){.ullong{display:none}}
 @media (max-width:640px){#home .top{position:static;margin-bottom:4px}.unlockpill{font-size:16px;padding:8px 14px}} /* phones: the top bar takes its own space so it never covers "Pick a game!" */
 .tile.tried{position:relative;opacity:.8}
@@ -230,9 +231,9 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .show .lword>svg{width:clamp(90px,min(22vh,18vw),180px)}
 .lspell{display:flex;gap:4px;font-size:clamp(40px,min(10vh,9vw),88px);font-weight:800;color:#fff;text-shadow:0 4px 0 #0003;letter-spacing:.02em}
 .lspell .lgap{min-width:.8em;text-align:center;border-radius:14px;background:#ffffff33;outline:4px dashed #fff;outline-offset:-4px;animation:glow 1.2s infinite alternate}
-.ans.letter{color:#fff;text-shadow:0 4px 0 #0003;position:relative;line-height:1}
+.ans.letter{color:#fff;text-shadow:0 4px 0 #0003;position:relative;line-height:1;font-size:min(140px,14vw,calc(58cqw / var(--n,3)))} /* wide letters like W stay inside the tile */
 .ans.letter small{position:absolute;right:12%;bottom:8%;font-size:.36em;opacity:.85}
-.spell{--b:min(calc((min(92vw,780px) - (var(--len) - 1) * 8px) / var(--len)),15vh,110px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2.4vh,22px)}
+.spell{--b:min(calc((min(96cqw,780px) - (var(--len) - 1) * 8px) / var(--len)),15vh,110px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2.4vh,22px)}
 .spic svg{width:clamp(80px,20vh,170px);height:auto}
 .sboxes,.stray{display:flex;gap:clamp(6px,1.2vw,12px);justify-content:center;flex-wrap:wrap}
 .sbox{width:var(--b);height:var(--b);border-radius:min(18px,calc(var(--b) * .24));outline:4px dashed #fff;outline-offset:-4px;display:grid;place-items:center;font-size:calc(var(--b) * .62);font-weight:800;color:#fff;background:#ffffff22}
@@ -255,6 +256,34 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .shopshow{position:relative;display:inline-block}.shopshow .tag{position:absolute;right:-18px;top:-6px;background:#ffc93c;color:var(--ink);font-weight:800;font-size:clamp(22px,4vw,40px);padding:4px 14px;border-radius:14px;box-shadow:0 4px 0 #0003;transform:rotate(8deg)}
 .ans.coinset{aspect-ratio:auto;min-height:min(22vh,170px)}.coins{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}.ans .coins svg,.coins svg{width:clamp(44px,6.5vw,84px);height:clamp(44px,6.5vw,84px)}
 .quiztask .show{min-height:0}
+/* Phones on their side (short screens): everything sized by height so it fits without scrolling */
+@media (orientation:landscape) and (max-height:500px){
+  .screen#play{padding-top:6px;padding-bottom:6px}
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,3.4fr)}
+  .host svg{max-width:min(110px,24vh)}.bubble{font-size:15px;padding:6px 10px;border-radius:16px}
+  .task{gap:8px}.show{min-height:0}.show.many svg{width:min(4.6vw,8vh)}.show .hole{width:min(24vw,26vh)}
+  .answers{max-width:min(820px,calc(var(--n,3) * (100vh - 265px) + (var(--n,3) - 1) * 14px));gap:14px}
+  .show svg{width:min(8vw,10vh)}.ans .group svg,.group svg{width:min(5vw,8vh);height:min(5vw,8vh)}.ans .group.many svg,.group.many svg{width:min(4vw,6.5vh);height:min(4vw,6.5vh)}
+  .show svg.ear{width:13vh}.again{font-size:15px;padding:4px 12px}
+  .onum{font-size:min(5vw,8vh)}
+  .ans{font-size:min(14vw,17vh);border-radius:20px;box-shadow:0 6px 0 #0003}.ans.d2{font-size:min(9vw,12vh)}.ans.d3{font-size:min(6.5vw,9vh)}
+  .jig{--p:min(8.6vw,11.5vh);gap:8px}
+  .clockshow svg{width:30vh}.colthing svg,.shopshow svg,.rhymeshow svg{width:22vh}.caseshow span{width:24vh;font-size:16vh;border-radius:18px}
+  .pattern .pi,.mix .pi{width:min(9vw,13vh);height:min(9vw,13vh)}
+  .ans.txt b{font-size:min(3.4vw,6vh)}.ans.side{min-height:0;aspect-ratio:auto}.ans.coinset{min-height:0}
+  .sum{font-size:min(9vh,11vw)}
+}
+/* Short phones held upright (e.g. 320 x 568): four choices in two shorter rows, smaller pattern pieces */
+@media (max-height:700px) and (orientation:portrait){
+  #task .buildshow + .answers .ans{height:min(18vh,130px)}
+  .quiztask .answers[style*="--n:4"] .ans,.spacetask .answers[style*="--n:4"] .ans{aspect-ratio:auto;height:min(16vh,150px)}
+  .quiztask .show{min-height:0}.pattern .pi{width:min(11vw,7.5vh);height:min(11vw,7.5vh);border-radius:12px}
+  .clockshow svg{width:min(22vh,60vw)}.colthing svg,.shopshow svg,.rhymeshow svg{width:15vh}
+  .quiztask .ans.txt,.quiztask .ans.coinset{min-height:0}
+  .quiztask .answers[style*="--n:4"] .ans.txt{height:13vh}
+  .spic svg{width:14vh}.spell{gap:8px}
+}
+
 @media (max-width:640px) and (orientation:portrait){.quiztask .answers[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}.ans.txt{aspect-ratio:auto;min-height:84px}}
 .trace{display:flex;justify-content:center;width:100%;height:100%}
 #traceSvg{height:min(72vh,560px);width:auto;max-width:94vw;touch-action:none;background:#ffffff1f;border-radius:28px}
@@ -280,6 +309,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
 .wknums div{background:#f2f6ff;border-radius:12px;padding:8px;text-align:center}.wknums b{display:block;font-size:28px}.wknums span{font-size:13px}
 
 .stray{display:grid;grid-template-columns:repeat(var(--cols),auto)} /* long words: two even rows of letters */
+.stray .stile{--t:min(var(--b),12vh,calc((96cqw - (var(--cols) - 1) * 8px) / var(--cols)));width:var(--t);height:var(--t);min-width:0;min-height:0;font-size:calc(var(--t) * .6)}
 .stile.wrong{animation:wobble .4s}.stile.hint{animation:glow 1s 3}
 /* Space Trip */
 .task.spacetask{width:100%;border-radius:26px;padding:clamp(10px,2vh,20px);background:radial-gradient(circle at 20% 30%,#ffffff 0 1px,transparent 2px) 0 0/97px 83px,radial-gradient(circle at 70% 60%,#ffffffcc 0 1px,transparent 2px) 0 0/61px 71px,radial-gradient(circle at 40% 80%,#fff9 0 1.5px,transparent 2.5px) 0 0/131px 109px,linear-gradient(#0b1440,#2a1a5e);box-shadow:0 8px 0 #0002}
@@ -296,7 +326,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
 .oslot{width:var(--o);height:var(--o);border-radius:22px;outline:4px dashed #fff;outline-offset:-4px;display:grid;place-items:center;font-size:calc(var(--o) * .6);font-weight:800;color:#fff;background:#ffffff22}
 .oslot.filled{outline:none;animation:pop .4s;text-shadow:0 3px 0 #0003}
 .onum{width:var(--o);height:var(--o);border-radius:50% 50% 46% 46%/55% 55% 45% 45%;font-size:calc(var(--o) * .6);font-weight:800;color:#fff;text-shadow:0 3px 0 #0003;box-shadow:0 8px 0 #0003}
-.onum.wrong{animation:wobble .4s}.onum.hint{animation:glow 1s 3}
+.onum.d3{font-size:calc(var(--o) * .42)}.onum.wrong{animation:wobble .4s}.onum.hint{animation:glow 1s 3}
 @media (max-width:640px) and (orientation:portrait){.order{--o:min(17vw,12vh)}}
 .ear{width:clamp(90px,16vw,150px)!important}
 /* Shape builder */
@@ -624,9 +654,9 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
   <h1 id="bdayTitle"></h1>
   <div class="bday-scene">
     <svg class="bday-leo wave" aria-hidden="true"><use href="#leo"/></svg>
-    <svg class="cake" viewBox="0 0 200 230" aria-label="Birthday cake with a number 4 candle">
+    <svg class="cake" id="bdayCake" viewBox="0 0 200 230" aria-label="Birthday cake">
       <path class="flame" d="M100 8c10 14 12 22 0 30-12-8-10-16 0-30z" fill="#ffb020"/>
-      <text x="100" y="98" font-size="68" font-weight="800" text-anchor="middle" fill="#2a7de1" stroke="#fff" stroke-width="4" paint-order="stroke">4</text>
+      <text x="100" y="98" font-size="68" font-weight="800" text-anchor="middle" fill="#2a7de1" stroke="#fff" stroke-width="4" paint-order="stroke" id="bdayCandle">4</text>
       <rect x="30" y="108" width="140" height="44" rx="12" fill="#fff3c4"/>
       <path d="M30 120q12 14 23 0t24 0 23 0 23 0 24 0 23 0" fill="none" stroke="#ff7eb6" stroke-width="10" stroke-linecap="round"/>
       <rect x="16" y="150" width="168" height="62" rx="14" fill="#e63946"/>
@@ -716,7 +746,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
     <p class="note" id="levelNote"></p>
     <p class="note" id="voiceNote"></p>
     <div class="row"><button class="big blue" type="button" id="voiceTest" data-nav>Test the voice</button></div>
-    <p class="note">Settings and videos are saved on this device only, so set them on each phone, tablet or TV.</p>
+    <p class="note">Settings are saved on this device only, so set them on each phone, tablet or TV.</p>
     <div class="row"><button class="big" type="submit" data-nav>Save</button><button class="big blue" type="button" id="setBack" data-nav>Back</button></div>
     <div class="row"><button type="button" class="note" id="resetBtn" data-nav>Reset progress</button><button type="button" class="note" id="pinChange" data-nav>Change PIN</button></div>
   </form>
@@ -740,7 +770,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
 <section id="unlock" class="screen" aria-label="Unlock the full game">
   <div class="panel unlockp">
     <div class="unlockhead"><svg class="leo-mini wave" aria-hidden="true"><use href="#leo"/></svg><h2 id="unlockTitle">That's the end of the free taste!</h2></div>
-    <p id="unlockText">Unlock all the games, every level and the reward wheel for £19.99. Pay once, no subscription, no adverts.</p>
+    <p id="unlockText">Unlock all the games, every level and the prize wheel for £19.99. Pay once, no subscription, no adverts.</p>
     <p class="note" id="unlockWhere">Buying on a phone is easiest: go to <b>myplaystar.com</b>, then type your code in here.</p>
     <div class="row"><button class="big" id="unlockBuy" data-nav data-start>Unlock for £19.99</button><button class="big blue" id="unlockHave" data-nav>I have a code</button></div>
     <form id="codeForm" class="codeform" hidden autocomplete="off">
@@ -953,8 +983,11 @@ async function sayClips(text, queue) {
 function bubbleText(text) {
   return text.replace(/\bnumber (\d+)/gi, (m, n) => `number ${C.numberWord(Number(n))}`);
 }
+const TEST_LOG = /[?&]test=1/.test(location.search) ? (window.__leoLog = { said: [], noclip: [] }) : null; // automated testing only
 function say(text) {
+  if (TEST_LOG) { TEST_LOG.said.push(text); if (clipSet && clipSet.size) C.speechParts(text).forEach((p) => { if (!partKeys(p)) TEST_LOG.noclip.push(p); }); }
   $('bubble').textContent = bubbleText(text);
+  if (TEST_LOG && /[?&]fast=1/.test(location.search)) return wait(15); // test robot: skip the talking
   if (hasClips(text)) { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ } return sayClips(text, false); }
   stopClip();
   if (nativeVoice) return nativeSpeak(text, false);
@@ -1489,6 +1522,7 @@ function renderAdvent() {
 function openAdvent() {
   renderAdvent(); show('advent');
   const today = C.adventDay();
+  if (usingPad) $('advGrid').querySelector(`[data-door="${Math.min(today, 24)}"]`)?.focus(); // TV remote: start on today's door
   if (today >= 25) say(`Merry Christmas, ${N}!`);
   else if (!C.openedDoors(state).includes(today)) say(`Can you find door number ${today}?`);
   else say('Come back tomorrow for the next door!');
@@ -1584,7 +1618,7 @@ function renderSpell(justTyped) {
     : `<div class="sbox${i === sp.typed ? ' next' : ''}">${sp.guide ? `<i>${ch}</i>` : ''}</div>`).join('');
   const tray = sp.tray.map((ch, k) => sp.used.includes(k) ? '<span class="stile gone"></span>'
     : `<button class="stile" data-nav data-k="${k}" style="background:${BALLOON_COLOURS[k % BALLOON_COLOURS.length]}" aria-label="${ch}">${ch}</button>`).join('');
-  $('task').innerHTML = `<div class="spell" style="--len:${W.length};--cols:${sp.tray.length > 7 ? Math.ceil(sp.tray.length / 2) : sp.tray.length}"><div class="spic">${WORD_ART[sp.word]}</div><div class="sboxes">${boxes}</div><div class="stray">${tray}</div></div>`;
+  $('task').innerHTML = `<div class="spell" style="--len:${W.length};--cols:${sp.tray.length > 6 ? Math.ceil(sp.tray.length / 2) : sp.tray.length}"><div class="spic">${WORD_ART[sp.word]}</div><div class="sboxes">${boxes}</div><div class="stray">${tray}</div></div>`;
   $('task').querySelectorAll('.stile[data-k]').forEach((b) => b.addEventListener('click', () => tapLetter(Number(b.dataset.k), b)));
   if (usingPad) $('task').querySelector('.stile[data-k]')?.focus();
 }
@@ -1749,7 +1783,7 @@ async function answer(btn) {
     firstTry = false; sfx.nearly();
     btn.classList.add('wrong'); btn.disabled = true;
     const named = QUIZ[round.type] ? QUIZ[round.type].wrong(v, round) : round.skill === 'numbers' ? `That's number ${v}.` : round.skill === 'letters' ? `That's the letter ${v}.`
-      : round.skill === 'space' ? `That's ${spaceName(v)}.` : `That's a ${v}.`;
+      : round.skill === 'space' ? `That's ${spaceName(v)}.` : `That's ${/^[aeiou]/.test(v) ? 'an' : 'a'} ${v}.`;
     await say(`Ooh, nearly! ${named} ${promptFor(round)}`);
     return;
   }
@@ -1958,7 +1992,7 @@ function renderOrder() {
     ? `<div class="oslot filled" style="background:${BALLOON_COLOURS[n % BALLOON_COLOURS.length]}">${n}</div>`
     : '<div class="oslot"></div>').join('');
   const tray = ord.shuffled.filter((n) => !ord.placed.includes(n))
-    .map((n) => `<button class="onum" data-nav data-n="${n}" style="background:${BALLOON_COLOURS[n % BALLOON_COLOURS.length]}">${n}</button>`).join('');
+    .map((n) => `<button class="onum${n >= 100 ? ' d3' : ''}" data-nav data-n="${n}" style="background:${BALLOON_COLOURS[n % BALLOON_COLOURS.length]}">${n}</button>`).join('');
   $('task').innerHTML = `<div class="order"><div class="oslots">${slots}</div><div class="otray">${tray}</div></div>`;
   $('task').querySelectorAll('.onum').forEach((b) => b.addEventListener('click', () => tapNumber(Number(b.dataset.n), b)));
   if (usingPad) $('task').querySelector('.onum')?.focus();
@@ -3450,7 +3484,7 @@ renderJars();
 /* ---------- Birthday surprise: 25 November 2026 only ---------- */
 const BDAY_AGE = LeoKids.birthdayAge(K); // the age they turn today, or null
 function isBirthday() { return BDAY_AGE !== null; }
-if (BDAY_AGE) { $('bdayTitle').textContent = `Happy ${LeoKids.ordinal(BDAY_AGE)} Birthday, ${N}!`; $('cakeText').textContent = `${K.NAME} ${BDAY_AGE}`; }
+if (BDAY_AGE) { $('bdayTitle').textContent = `Happy ${LeoKids.ordinal(BDAY_AGE)} Birthday, ${N}!`; $('cakeText').textContent = `${K.NAME} ${BDAY_AGE}`; $('bdayCandle').textContent = String(BDAY_AGE); }
 function playBirthdayTune() {
   // "Happy Birthday to You" (public domain melody), one beat = 0.32s.
   const G = 392, A = 440, B = 494, C5 = 523, D5 = 587, E5 = 659, F5 = 698, G5 = 784;
@@ -3500,6 +3534,9 @@ if (isBirthday()) {
   $('birthdayBtn').addEventListener('click', () => { if (canPlay) goHome(); else party(true); });
   setTimeout(() => party(false), 600); // TV/desktop browsers that allow autoplay start singing straight away
 }
+
+// Automated testing only (?test=1): lets the test robot look inside the game. Never used by children.
+if (TEST_LOG) window.__leoEval = (code) => eval(code); // eslint-disable-line no-eval
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch((err) => console.warn('[LEO] offline mode unavailable', err));
