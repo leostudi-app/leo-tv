@@ -8,8 +8,9 @@ on:
     branches: [web, voice-eleven]
     paths: ['voice/eleven-go.txt', 'voice/eleven.py', 'voice/names.js', 'voice/phrases.js', 'core.js', 'kids.js', '.github/workflows/voice.yml', 'voice/record.py', 'voice/say-as.json']
   workflow_dispatch:
-  repository_dispatch:
-    types: [record-name] # a family typed a first name we hadn't recorded (sent by myplaystar.com/api/name)
+  workflow_call: # a family typed a first name we hadn't recorded: myplaystar.com/api/name → main's name-request.yml → here
+    inputs:
+      branch: { type: string, default: web }
 
 concurrency:
   group: voice
@@ -23,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.branch || github.ref_name }}" }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - uses: actions/setup-python@v5
