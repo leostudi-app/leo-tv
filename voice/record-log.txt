@@ -11,3 +11,22 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
+could not read remaining credits: HTTP Error 401: Unauthorized
+voice elevenlabs/AXdMgz6evoL7OPd7eU12/eleven_v3; 6381 to record (~117184 characters); credits left None; this run may use 125000
+progress: 400 recorded with this voice, ~6583 characters this run, 0 failed
+progress: 800 recorded with this voice, ~12924 characters this run, 0 failed
+progress: 1200 recorded with this voice, ~18817 characters this run, 0 failed
+progress: 1600 recorded with this voice, ~27828 characters this run, 0 failed
+progress: 2000 recorded with this voice, ~35090 characters this run, 0 failed
+progress: 2400 recorded with this voice, ~43045 characters this run, 0 failed
+progress: 2800 recorded with this voice, ~50459 characters this run, 0 failed
+progress: 3200 recorded with this voice, ~58224 characters this run, 0 failed
+progress: 3600 recorded with this voice, ~66894 characters this run, 0 failed
+progress: 4000 recorded with this voice, ~69931 characters this run, 0 failed
+progress: 4400 recorded with this voice, ~72220 characters this run, 0 failed
+progress: 4800 recorded with this voice, ~78336 characters this run, 0 failed
+progress: 5200 recorded with this voice, ~89399 characters this run, 0 failed
+progress: 5600 recorded with this voice, ~99486 characters this run, 0 failed
+progress: 6000 recorded with this voice, ~108959 characters this run, 0 failed
+progress: 6381 recorded with this voice, ~117184 characters this run, 0 failed
+finished: 6381 of 6381 phrases in the new voice; ~117184 characters this run; 0 failed; stopped early: False
