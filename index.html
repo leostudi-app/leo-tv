@@ -238,6 +238,40 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .sbox.filled{outline:none;background:var(--ok);text-shadow:0 3px 0 #0003}.sbox.pop{animation:pop .4s}
 .stile{width:min(var(--b),12vh);height:min(var(--b),12vh);min-width:56px;min-height:56px;border-radius:18px;font-size:calc(min(var(--b),12vh) * .6);font-weight:800;color:#fff;text-shadow:0 3px 0 #0003;box-shadow:0 8px 0 #0003}
 .stile.gone{visibility:hidden;box-shadow:none}
+/* Newer quiz games, Letter Tracing, Advent calendar, weekly card */
+.pattern,.mix{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,16px);flex-wrap:wrap}
+.pattern .pi,.mix .pi{width:clamp(48px,9vw,96px);height:clamp(48px,9vw,96px);display:grid;place-items:center;background:#ffffff33;border-radius:18px}
+.pattern .pi svg,.mix svg{width:86%;height:86%}.pattern .pi b{font-size:clamp(26px,5vw,52px);color:#fff;text-shadow:0 3px 0 #0003}
+.pi.q{background:#fff;color:var(--ink);font-size:clamp(30px,6vw,60px);font-weight:800;outline:4px dashed #2a7de1;outline-offset:-6px}
+.mix svg{width:clamp(64px,12vw,120px);height:auto}.mix b{font-size:clamp(30px,6vw,60px);color:#fff}
+.ans.num b,.ans.txt b{font-size:clamp(34px,7vw,90px);line-height:1}.ans.txt b{font-size:clamp(20px,3.4vw,40px);padding:0 8px;text-align:center}
+.ans.side{aspect-ratio:auto;min-height:min(34vh,260px);padding:12px}
+.group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%}.group svg{width:clamp(34px,7vw,70px);height:clamp(34px,7vw,70px)}.group.many svg{width:clamp(28px,5vw,56px);height:clamp(28px,5vw,56px)}
+.colthing svg,.shopshow svg{width:clamp(90px,22vh,180px);height:auto}.clockshow svg{width:clamp(150px,34vh,280px);height:auto}
+.shopshow{position:relative;display:inline-block}.shopshow .tag{position:absolute;right:-18px;top:-6px;background:#ffc93c;color:var(--ink);font-weight:800;font-size:clamp(22px,4vw,40px);padding:4px 14px;border-radius:14px;box-shadow:0 4px 0 #0003;transform:rotate(8deg)}
+.ans.coinset{aspect-ratio:auto;min-height:min(22vh,170px)}.coins{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}.coins svg{width:clamp(38px,7vw,74px);height:clamp(38px,7vw,74px)}
+.quiztask .show{min-height:0}
+@media (max-width:640px) and (orientation:portrait){.quiztask .answers[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}.ans.txt{aspect-ratio:auto;min-height:84px}}
+.trace{display:flex;justify-content:center;width:100%;height:100%}
+#traceSvg{height:min(72vh,560px);width:auto;max-width:94vw;touch-action:none;background:#ffffff1f;border-radius:28px}
+.tghost{fill:none;stroke:#ffffff59;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.tguide{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round}
+.tink{fill:none;stroke:#e63946;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.tdot{fill:#2fbf71;stroke:#fff;stroke-width:2;animation:tpulse .8s infinite alternate}@keyframes tpulse{to{opacity:.5}}
+#advent{background:linear-gradient(#1d3557,#2a4d7f);color:#fff}#advent h2{color:#fff}
+.advgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.6vw,16px);padding:12px clamp(12px,3vw,40px) 30px;width:100%;max-width:min(1100px,calc((100vh - 150px) * 1.5 + 80px));margin:0 auto;overflow:auto}
+@media (max-width:640px){.advgrid{grid-template-columns:repeat(4,1fr)}}
+.door{aspect-ratio:1;border:0;border-radius:16px;background:#c62828;color:#fff;font-family:inherit;font-weight:800;font-size:clamp(24px,4vw,48px);line-height:1;box-shadow:inset 0 0 0 4px #ffffff40,0 6px 0 #0004;position:relative;display:grid;place-items:center;cursor:pointer}
+.door:nth-child(3n){background:#1f8f53}.door:nth-child(4n){background:#8a5cf6}.door.ready{outline:4px solid #ffc93c}.door.today{animation:glow 1s infinite alternate}
+.door.open{background:#fff6e6;box-shadow:inset 0 0 0 4px #ffc93c,0 6px 0 #0004}.door.open svg{width:78%;height:78%}.door.open small{position:absolute;left:8px;top:6px;font-size:14px;color:#c62828}
+.door.pop{animation:pop .5s}
+body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:120px 120px,70px 70px;opacity:.55;animation:snow 14s linear infinite;z-index:0}
+@keyframes snow{to{background-position:30px 120px,-20px 70px}}
+.tile.advtile{background:#c62828;color:#fff}
+.wk{background:#fff;border-radius:18px;padding:14px;color:var(--ink);box-shadow:0 4px 0 #0002}.wkhead{display:flex;align-items:center;gap:10px}.wkhead .leo-mini{width:54px;height:66px}
+.wkhead b{display:block;font-size:20px}.wkhead span{font-size:14px;opacity:.7}.wknums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.wknums div{background:#f2f6ff;border-radius:12px;padding:8px;text-align:center}.wknums b{display:block;font-size:28px}.wknums span{font-size:13px}
+
 .stray{display:grid;grid-template-columns:repeat(var(--cols),auto)} /* long words: two even rows of letters */
 .stile.wrong{animation:wobble .4s}.stile.hint{animation:glow 1s 3}
 /* Space Trip */
@@ -644,6 +678,11 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
   <div class="worldview" id="worldView" hidden></div>
 </section>
 
+<section id="advent" class="screen" aria-label="Advent calendar">
+  <div class="top"><button class="icon" id="adventHome" data-nav aria-label="Home"><svg viewBox="0 0 24 24"><path fill="#2b2118" d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button><h2>Advent calendar</h2><span class="spacer"></span></div>
+  <div class="advgrid" id="advGrid"></div>
+</section>
+
 <section id="parent" class="screen" aria-label="Grown-ups">
   <div id="pinView" class="panel">
     <h2 id="pinTitle">Grown-ups only</h2>
@@ -664,6 +703,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
       <textarea id="setVideos" data-nav placeholder="https://www.youtube.com/watch?v=..."></textarea>
       <span class="note" id="videoCount"></span></label>
     <p class="note">Tip: lock the device to this app with Guided Access (iPhone/iPad) or screen pinning (Android) so <span id="pronoun">he</span> can't leave the app.</p>
+    <div><h3>This week</h3><div id="weekCard"></div><div class="row"><button type="button" class="big blue" id="weekShare" data-nav>Share</button></div></div>
     <div><h3>Numbers</h3><div class="bars" id="numBars"></div></div>
     <div><h3>Shapes</h3><div class="bars" id="shapeBars"></div></div>
     <p class="note" id="levelNote"></p>
@@ -693,7 +733,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 <section id="unlock" class="screen" aria-label="Unlock the full game">
   <div class="panel unlockp">
     <div class="unlockhead"><svg class="leo-mini wave" aria-hidden="true"><use href="#leo"/></svg><h2 id="unlockTitle">That's the end of the free taste!</h2></div>
-    <p id="unlockText">Unlock all 18 games, every level and the reward wheel for £19.99. Pay once, no subscription, no adverts.</p>
+    <p id="unlockText">Unlock all the games, every level and the reward wheel for £19.99. Pay once, no subscription, no adverts.</p>
     <p class="note" id="unlockWhere">Buying on a phone is easiest: go to <b>myplaystar.com</b>, then type your code in here.</p>
     <div class="row"><button class="big" id="unlockBuy" data-nav data-start>Unlock for £19.99</button><button class="big blue" id="unlockHave" data-nav>I have a code</button></div>
     <form id="codeForm" class="codeform" hidden autocomplete="off">
@@ -769,7 +809,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack') { e.preventDefault(); back(); }
 });
 function back() {
-  if (current === 'play' || current === 'stickers' || current === 'reward' || current === 'tvdone' || current === 'parent' || current === 'unlock') goHome();
+  if (current === 'play' || current === 'stickers' || current === 'advent' || current === 'reward' || current === 'tvdone' || current === 'parent' || current === 'unlock') goHome();
   else if (current === 'setup' && !K.needsSetup) goHome();
   else if (current === 'tv') finishTv();
   else if (current === 'treat') finishTreat();
@@ -1239,6 +1279,248 @@ try {
   document.getElementById('sprite').insertAdjacentHTML('beforeend', MORE_PICS.map((body, i) => `<symbol id="pic${4 + i}" viewBox="0 0 500 200">${body}</symbol>`).join(''));
 } catch (e) { console.warn('[LEO] jigsaw pictures', e); }
 
+/* ---------- Newer quiz games: each says how to show the question, draw a choice, ask, praise and explain a wrong pick ---------- */
+const PAINT = { red: '#e63946', blue: '#2a7de1', green: '#2fbf71', yellow: '#ffc93c', purple: '#8a5cf6', orange: '#ff9a3c', pink: '#ff7eb6', brown: '#8d5a2b', white: '#ffffff' };
+const splat = (c) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C64 8 70 20 80 22S96 40 90 54 92 80 74 86 56 96 44 90 18 90 12 74 2 50 14 36 36 8 50 8Z" fill="${PAINT[c]}" stroke="#0002" stroke-width="2"/><ellipse cx="38" cy="36" rx="8" ry="5" fill="#fff5" transform="rotate(-30 38 36)"/></svg>`;
+const patternItem = (r, v) => r.kind === 'colour' ? `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="${PAINT[v]}" stroke="#0002" stroke-width="3"/></svg>`
+  : r.kind === 'shape' ? shapeSvg(v) : `<b>${v}</b>`;
+function clockFace(h, m) {
+  const hourAngle = ((h % 12) + m / 60) * 30, minuteAngle = m * 6;
+  const ticks = Array.from({ length: 12 }, (_, i) => { const a = (i + 1) * 30 * Math.PI / 180; return `<text x="${50 + 34 * Math.sin(a)}" y="${54 + 34 * -Math.cos(a)}" font-size="11" font-weight="800" text-anchor="middle" fill="#2b2118" font-family="system-ui,sans-serif">${i + 1}</text>`; }).join('');
+  return `<svg viewBox="0 0 100 100" class="clockface" aria-label="clock"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#e63946" stroke-width="6"/>${ticks}
+    <path d="M50 50V14" stroke="#2a7de1" stroke-width="3" stroke-linecap="round" transform="rotate(${minuteAngle} 50 50)"/>
+    <path d="M50 50V29" stroke="#2b2118" stroke-width="6" stroke-linecap="round" transform="rotate(${hourAngle} 50 50)"/><circle cx="50" cy="50" r="4" fill="#2b2118"/></svg>`;
+}
+function coinSvg(v) {
+  const c = { 1: ['#c87533', 30], 2: ['#c87533', 38], 5: ['#c9ccd1', 26], 10: ['#c9ccd1', 36], 20: ['#c9ccd1', 33] }[v];
+  const shape = v === 20 ? `<polygon points="${Array.from({ length: 7 }, (_, i) => { const a = i * 2 * Math.PI / 7 - Math.PI / 2; return `${50 + c[1] * Math.cos(a)},${50 + c[1] * Math.sin(a)}`; }).join(' ')}" fill="${c[0]}" stroke="#0003" stroke-width="2" stroke-linejoin="round"/>`
+    : `<circle cx="50" cy="50" r="${c[1]}" fill="${c[0]}" stroke="#0003" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${shape}<circle cx="50" cy="50" r="${c[1] - 5}" fill="none" stroke="#fff6" stroke-width="2"/><text x="50" y="${50 + c[1] * 0.3}" font-size="${c[1] * 0.8}" font-weight="800" text-anchor="middle" fill="#2b2118" font-family="system-ui,sans-serif">${v}p</text></svg>`;
+}
+const coinGroup = (id) => `<span class="coins">${String(id).split('-').map((v) => coinSvg(Number(v))).join('')}</span>`;
+const countGroup = (n, thing) => `<span class="group${n > 6 ? ' many' : ''}">${Array.from({ length: n }, () => THING[thing]).join('')}</span>`;
+const plural = { apple: 'apples', star: 'stars', ball: 'footballs', note: 'music notes' };
+const QUIZ = {
+  oddOne: {
+    show: () => '', option: (v) => WORD_ART[v], label: (v) => v,
+    prompt: () => 'Which one is the odd one out?',
+    praise: (r) => `Yes! The ${r.target} is the odd one out! The others are all ${C.ODD_GROUPS[r.group].label}!`,
+    wrong: (v) => `The ${v} goes with the others.`
+  },
+  pattern: {
+    show: (r) => `<div class="pattern">${r.seq.map((v) => `<span class="pi">${patternItem(r, v)}</span>`).join('')}<span class="pi q">?</span></div>`,
+    option: (v, r) => patternItem(r, v), label: (v) => v, cls: (r) => r.kind === 'number' ? 'num' : '',
+    prompt: (r) => r.kind === 'number' ? 'What number comes next?' : 'What comes next in the pattern?',
+    praise: (r) => r.kind === 'shape' ? `Yes! The ${r.target} comes next!` : `Yes! ${capital(r.target)} comes next!`,
+    wrong: () => 'Look at the pattern again.'
+  },
+  moreLess: {
+    show: () => '', cls: (r) => r.mode === 'count' ? 'side' : 'num',
+    option: (v, r) => { const n = v === 'L' ? r.left : r.right; return r.mode === 'count' ? countGroup(n, r.thing) : `<b>${n}</b>`; },
+    label: (v, r) => String(v === 'L' ? r.left : r.right),
+    prompt: (r) => r.mode === 'number' ? `Which number is ${r.ask}?` : `Which side has ${r.ask} ${plural[r.thing]}?`,
+    praise: (r) => r.mode === 'number' ? `Yes! ${r.target === 'L' ? r.left : r.right} is ${r.ask}!` : `Yes! That side has ${r.ask}!`,
+    wrong: (v, r) => (r.mode === 'number' ? 'Look again.' : 'Count them again.')
+  },
+  colour: {
+    show: (r) => r.mode === 'thing' ? `<div class="colthing">${WORD_ART[r.thing].replace(/fill="#(?!fff|2b2118)[0-9a-f]{3,8}"/gi, 'fill="#e8ecef"')}</div>`
+      : r.mode === 'mix' ? `<div class="mix">${splat(r.a)}<b>+</b>${splat(r.b)}<b>=</b><span class="pi q">?</span></div>` : '',
+    option: (v) => splat(v), label: (v) => v,
+    prompt: (r) => r.mode === 'thing' ? `What colour is the ${r.thing}?` : r.mode === 'mix' ? `${capital(r.a)} and ${r.b} make which colour?` : `Can you find ${r.target}?`,
+    praise: (r) => r.mode === 'thing' ? `Yes! The ${r.thing} is ${r.target}!` : r.mode === 'mix' ? `Yes! ${capital(r.a)} and ${r.b} make ${r.target}!` : `Yes! That's ${r.target}!`,
+    wrong: (v) => `That's ${v}.`
+  },
+  clock: {
+    show: (r) => `<div class="clockshow">${clockFace(r.h, r.m)}</div>`, cls: () => 'txt',
+    option: (v) => `<b>${C.timeWords(v)}</b>`, label: (v) => C.timeWords(v),
+    prompt: () => 'What time does the clock say?',
+    praise: (r) => `Yes! It's ${C.timeWords(r.target)}!`,
+    wrong: (v) => `That's ${C.timeWords(v)}. Look at the little hand.`
+  },
+  coins: {
+    show: (r) => `<div class="shopshow">${WORD_ART[r.item]}<span class="tag">${r.price}p</span></div>`, cls: (r) => r.mode === 'set' ? 'coinset' : 'coin',
+    option: (v, r) => r.mode === 'set' ? coinGroup(v) : coinSvg(Number(v)), label: (v) => `${C.coinsSum(v)}p`,
+    prompt: (r) => r.mode === 'set' ? `The ${r.item} costs ${r.price}p. Which coins make ${r.price}p?` : `The ${r.item} costs ${r.price}p. Which coin do you need?`,
+    praise: (r) => `Yes! That makes ${r.price}p! Here's your ${r.item}!`,
+    wrong: (v, r) => r.mode === 'set' ? `That makes ${C.coinsSum(v)}p.` : `That's ${v}p.`
+  }
+};
+
+/* ---------- Letter Tracing: follow each stroke from the green dot, the way schools teach letters ----------
+   Strokes are drawn on a 100 x 125 board: letters sit on the line at y=90, small letters reach y=50, tall ones y=15. */
+const TRACE_GLYPHS = {
+  a: ['M66 56C58 48 36 48 34 70C34 92 58 94 66 82L66 50L66 90'],
+  b: ['M36 15L36 90L36 72C38 52 64 48 66 70C66 94 40 94 36 82'],
+  c: ['M66 56C58 48 36 48 34 70C34 92 58 94 68 84'],
+  d: ['M66 56C58 48 36 48 34 70C34 92 58 94 66 82L66 15L66 90'],
+  e: ['M34 70L66 70C66 50 36 46 34 68C32 92 58 94 68 84'],
+  f: ['M66 22C60 12 46 14 46 28L46 90', 'M34 52L60 52'],
+  g: ['M66 56C58 48 36 48 34 70C34 92 58 94 66 82L66 50L66 104C66 118 40 118 34 108'],
+  h: ['M36 15L36 90L36 66C40 50 64 46 64 64L64 90'],
+  i: ['M50 52L50 90', 'M50 34L50 35'],
+  j: ['M54 52L54 104C54 118 38 116 34 108', 'M54 34L54 35'],
+  k: ['M36 15L36 90', 'M62 52L36 74L64 90'],
+  l: ['M50 15L50 90'],
+  m: ['M28 50L28 90L28 64C30 50 50 48 50 64L50 90L50 64C52 50 72 48 72 64L72 90'],
+  n: ['M36 50L36 90L36 66C40 50 64 46 64 64L64 90'],
+  o: ['M50 50C30 50 30 90 50 90C70 90 70 50 50 50'],
+  p: ['M36 50L36 118L36 66C40 50 66 48 66 70C66 92 40 94 36 80'],
+  q: ['M66 56C58 48 36 48 34 70C34 92 58 94 66 82L66 50L66 118'],
+  r: ['M38 50L38 90L38 66C42 52 58 48 66 56'],
+  s: ['M64 56C58 48 36 48 38 60C40 70 62 68 64 78C66 92 40 94 34 84'],
+  t: ['M48 25L48 84C48 92 58 92 64 86', 'M36 50L62 50'],
+  u: ['M36 50L36 76C36 94 64 94 64 76L64 50L64 90'],
+  v: ['M34 50L50 90L66 50'],
+  w: ['M26 50L38 90L50 60L62 90L74 50'],
+  x: ['M36 50L64 90', 'M64 50L36 90'],
+  y: ['M36 50L36 74C36 92 64 92 64 74L64 50L64 104C64 118 40 118 34 108'],
+  z: ['M36 50L64 50L36 90L64 90'],
+  0: ['M50 15C26 15 26 90 50 90C74 90 74 15 50 15'],
+  1: ['M40 26L52 15L52 90'],
+  2: ['M34 30C36 12 66 12 66 32C66 50 40 66 32 90L68 90'],
+  3: ['M34 22C44 10 66 14 64 32C62 46 50 50 46 50C70 50 70 90 46 90C38 90 32 86 30 82'],
+  4: ['M58 15L32 66L72 66', 'M58 40L58 90'],
+  5: ['M64 15L38 15L36 46C56 38 70 52 68 68C66 90 40 94 32 82'],
+  6: ['M62 18C40 10 30 40 32 64C34 92 66 92 66 70C66 50 38 50 34 66'],
+  7: ['M32 15L68 15L44 90'],
+  8: ['M64 26C60 12 36 12 36 30C36 48 64 50 64 70C64 92 36 92 36 70C36 50 64 48 64 30'],
+  9: ['M66 32C64 12 34 12 34 34C34 54 64 54 66 34L66 90']
+};
+let trc = null;
+const canTrace = () => (navigator.maxTouchPoints || 0) > 0 || matchMedia('(any-pointer: fine)').matches;
+const isDigit = (g) => /\d/.test(g);
+function tracePrompt(r) { return isDigit(r.glyph) ? `Let's write number ${r.glyph}! Start at the green dot.` : `Let's write the letter ${r.glyph.toUpperCase()}! Start at the green dot.`; }
+function traceRoundStart() {
+  const r = C.traceRound(LV(), Math.random, asked); asked.push(r.glyph);
+  round = { type: 'trace', glyph: r.glyph }; locked = false; firstTry = true;
+  $('task').classList.add('tracetask');
+  renderTrace();
+  repeatPrompt();
+}
+function renderTrace() {
+  const strokes = TRACE_GLYPHS[round.glyph];
+  $('task').innerHTML = `<div class="trace"><svg id="traceSvg" viewBox="0 0 100 125" aria-label="Trace ${round.glyph}">
+    <path d="M4 50H96M4 90H96" stroke="#ffffff55" stroke-width="1" stroke-dasharray="3 3"/>
+    ${strokes.map((d) => `<path class="tghost" d="${d}"/>`).join('')}
+    ${strokes.map((d) => `<path class="tguide" d="${d}"/>`).join('')}
+    <g id="traceInk"></g><g id="traceDot"></g></svg></div>`;
+  const svg = $('traceSvg');
+  // Checkpoints every 3 units along each stroke; the finger has to reach them in order.
+  const pts = [...svg.querySelectorAll('.tguide')].map((p) => {
+    const len = p.getTotalLength(), n = Math.max(1, Math.round(len / 3));
+    return Array.from({ length: n + 1 }, (_, i) => { const q = p.getPointAtLength((len * i) / n); return [q.x, q.y]; });
+  });
+  trc = { pts, stroke: 0, idx: 0, down: false, tol: [14, 12, 10][LV() - 1] || 12, done: [] };
+  drawTrace();
+  const at = (e) => { const m = svg.getScreenCTM(); if (!m) return [0, 0]; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return [p.x, p.y]; };
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const advance = (p) => {
+    const line = trc.pts[trc.stroke];
+    for (let k = Math.min(line.length - 1, trc.idx + 4); k >= trc.idx; k--) if (near(p, line[k]) <= trc.tol) { trc.idx = k + 1; break; }
+    if (trc.idx >= line.length) { trc.done.push(trc.stroke); trc.stroke++; trc.idx = 0; trc.down = false; sfx.right(); }
+    drawTrace();
+    if (trc.stroke >= trc.pts.length) traceDone();
+  };
+  svg.addEventListener('pointerdown', (e) => {
+    if (locked || !trc || trc.stroke >= trc.pts.length) return;
+    const p = at(e), start = trc.pts[trc.stroke][trc.idx];
+    if (near(p, start) > trc.tol * 1.6) { say('Start at the green dot.'); return; }
+    trc.down = true; try { svg.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+    advance(p);
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!trc || !trc.down) return;
+    const p = at(e), line = trc.pts[trc.stroke];
+    if (near(p, line[Math.min(trc.idx, line.length - 1)]) > trc.tol * 2.5) { trc.down = false; firstTry = false; say('Follow the dots!'); return; }
+    advance(p);
+  });
+  const lift = () => { if (trc) trc.down = false; };
+  svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift);
+}
+function drawTrace() {
+  if (!trc) return;
+  const poly = (line) => `<polyline points="${line.map((p) => p.join(',')).join(' ')}" class="tink"/>`;
+  $('traceInk').innerHTML = trc.done.map((i) => poly(trc.pts[i])).join('') + (trc.stroke < trc.pts.length && trc.idx > 0 ? poly(trc.pts[trc.stroke].slice(0, trc.idx)) : '');
+  if (trc.stroke >= trc.pts.length) { $('traceDot').innerHTML = ''; return; }
+  const line = trc.pts[trc.stroke], [x, y] = line[trc.idx] || line[line.length - 1], next = line[Math.min(trc.idx + 3, line.length - 1)];
+  const ang = Math.atan2(next[1] - y, next[0] - x) * 180 / Math.PI;
+  $('traceDot').innerHTML = `<circle cx="${x}" cy="${y}" r="6" class="tdot"/>${line.length > 2 ? `<path d="M-3 -3.5 3 0-3 3.5z" fill="#fff" transform="translate(${x} ${y}) rotate(${ang})"/>` : ''}`;
+}
+async function traceDone() {
+  locked = true; confetti();
+  await funWin(`${isDigit(round.glyph) ? `You wrote number ${round.glyph}!` : `You wrote the letter ${round.glyph.toUpperCase()}!`} ${rand(PRAISE)}`);
+}
+
+/* ---------- Christmas Advent calendar (1–25 December): a door a day, each hiding a picture ---------- */
+const ADVENT_ORDER = [17, 3, 22, 9, 14, 1, 20, 6, 11, 24, 4, 15, 8, 19, 2, 13, 23, 7, 10, 18, 5, 21, 12, 16]; // doors are mixed up, like a real calendar
+const ADVENT_ICON = '<svg viewBox="0 0 100 100"><rect x="10" y="14" width="80" height="76" rx="8" fill="#e63946"/><rect x="10" y="14" width="80" height="16" rx="6" fill="#2fbf71"/><g fill="#fff6e6">' +
+  [[18, 36], [40, 36], [62, 36], [18, 60], [40, 60], [62, 60]].map(([x, y]) => `<rect x="${x}" y="${y}" width="18" height="18" rx="3"/>`).join('') +
+  '</g><g font-size="12" font-weight="800" text-anchor="middle" fill="#e63946" font-family="system-ui,sans-serif"><text x="27" y="49">1</text><text x="49" y="49">2</text><text x="71" y="49">3</text><text x="27" y="73">4</text><text x="49" y="73">5</text><text x="71" y="73">6</text></g><path d="M50 4l4 9 10 1-8 6 3 9-9-5-9 5 3-9-8-6 10-1z" fill="#ffc93c"/></svg>';
+function adventName(door) { return C.ADVENT[door - 1][1]; }
+function renderAdvent() {
+  const today = C.adventDay(), opened = C.openedDoors(state);
+  $('advGrid').innerHTML = ADVENT_ORDER.map((d) => {
+    const open = opened.includes(d), ready = d <= today;
+    return `<button class="door${open ? ' open' : ''}${ready && !open ? ' ready' : ''}${d === today ? ' today' : ''}" data-nav data-door="${d}" aria-label="Door ${d}">` +
+      (open ? `${WORD_ART[C.ADVENT[d - 1][0]]}<small>${d}</small>` : `<span>${d}</span>`) + '</button>';
+  }).join('');
+  $('advGrid').querySelectorAll('.door').forEach((b) => b.addEventListener('click', () => openDoor(Number(b.dataset.door))));
+}
+function openAdvent() {
+  renderAdvent(); show('advent');
+  const today = C.adventDay();
+  if (today >= 25) say(`Merry Christmas, ${N}!`);
+  else if (!C.openedDoors(state).includes(today)) say(`Can you find door number ${today}?`);
+  else say('Come back tomorrow for the next door!');
+}
+async function openDoor(d) {
+  const today = C.adventDay();
+  if (d > today) { sfx.nearly(); return say(`That door opens on day ${d}.`); }
+  const res = C.openAdventDoor(state, d);
+  if (res.opened) { state = res.state; save(); sfx.fanfare(); confetti(); }
+  renderAdvent();
+  const b = $('advGrid').querySelector(`[data-door="${d}"]`); if (b) { b.classList.add('pop'); if (usingPad) b.focus(); }
+  await say(`Door ${d}! It's ${adventName(d)}!`);
+}
+document.body.classList.toggle('xmas', C.adventDay() > 0);
+
+/* ---------- Grown-ups: this week's progress, easy to share with grandparents ---------- */
+function weekText() {
+  const w = C.weekSummary(state);
+  if (!w.days) return `${N} hasn't played this week yet.`;
+  const bits = [`${N} played on ${w.days} day${w.days === 1 ? '' : 's'} this week and earned ${w.stars} star${w.stars === 1 ? '' : 's'}`];
+  if (w.top.length) bits.push(`Favourite games: ${w.top.join(', ')}`);
+  const many = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  const knows = [w.numbers && many(w.numbers, 'number'), w.letters && many(w.letters, 'first letter'), w.shapes && many(w.shapes, 'shape')].filter(Boolean);
+  if (knows.length) bits.push(`Knows ${knows.join(', ')} well`);
+  return bits.join('. ') + '.';
+}
+function renderWeek() {
+  const w = C.weekSummary(state);
+  $('weekCard').innerHTML = `<div class="wk"><div class="wkhead"><svg class="leo-mini" aria-hidden="true"><use href="#leo"/></svg><div><b>This week with ${N}</b><span>${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</span></div></div>
+    <div class="wknums"><div><b>${w.days}</b><span>days played</span></div><div><b>${w.stars}</b><span>stars</span></div><div><b>${w.games}</b><span>games tried</span></div></div>
+    <p>${weekText()}</p></div>`;
+}
+async function shareWeek() {
+  const text = `${weekText()} (My Play Star)`;
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+    await navigator.clipboard.writeText(text); $('weekShare').textContent = 'Copied!';
+  } catch (e) { console.warn('[LEO] share week', e); }
+}
+
+
+/* Menu pictures for the newer games */
+Object.assign(GAME_ICON, {
+  oddone: '<svg viewBox="0 0 120 100"><svg x="0" y="22" width="40" height="40" viewBox="0 0 100 100">' + ANIMAL_ART.cat.replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><svg x="40" y="22" width="40" height="40" viewBox="0 0 100 100">' + ANIMAL_ART.pig.replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><svg x="80" y="22" width="40" height="40" viewBox="0 0 100 100">' + WORD_ART.car.replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><circle cx="100" cy="42" r="24" fill="none" stroke="#e63946" stroke-width="5"/></svg>',
+  pattern: '<svg viewBox="0 0 120 100"><g stroke="#0002" stroke-width="2"><circle cx="16" cy="50" r="13" fill="#e63946"/><circle cx="46" cy="50" r="13" fill="#2a7de1"/><circle cx="76" cy="50" r="13" fill="#e63946"/></g><rect x="92" y="34" width="26" height="32" rx="7" fill="#fff"/><text x="105" y="60" font-size="26" font-weight="800" text-anchor="middle" fill="#2b2118" font-family="system-ui,sans-serif">?</text></svg>',
+  more: '<svg viewBox="0 0 120 100"><g fill="#e63946"><circle cx="18" cy="36" r="9"/><circle cx="40" cy="36" r="9"/><circle cx="18" cy="60" r="9"/><circle cx="40" cy="60" r="9"/><circle cx="29" cy="82" r="9"/></g><g fill="#2a7de1"><circle cx="90" cy="48" r="9"/><circle cx="90" cy="72" r="9"/></g><text x="60" y="64" font-size="30" font-weight="800" text-anchor="middle" fill="#2b2118" font-family="system-ui,sans-serif">&gt;</text></svg>',
+  colours: '<svg viewBox="0 0 120 100"><svg x="0" y="20" width="44" height="44" viewBox="0 0 100 100">' + splat('red').replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><svg x="38" y="40" width="44" height="44" viewBox="0 0 100 100">' + splat('yellow').replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><svg x="76" y="16" width="44" height="44" viewBox="0 0 100 100">' + splat('blue').replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg></svg>',
+  clock: clockFace(3, 0),
+  coins: '<svg viewBox="0 0 120 100"><svg x="2" y="18" width="62" height="62" viewBox="0 0 100 100">' + coinSvg(10).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><svg x="56" y="30" width="62" height="62" viewBox="0 0 100 100">' + coinSvg(20).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg></svg>',
+  trace: '<svg viewBox="0 0 100 100"><path d="M66 36C58 26 30 26 28 50C28 76 58 78 66 64L66 30L66 76" fill="none" stroke="#ffffff88" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 36C58 26 30 26 28 50C28 70 50 76 60 70" fill="none" stroke="#e63946" stroke-width="8" stroke-linecap="round"/><circle cx="66" cy="36" r="7" fill="#2fbf71"/><path d="M78 84 88 50l6 4-10 32z" fill="#ffc93c"/><path d="M78 84l3-8 4 2z" fill="#2b2118"/></svg>'
+});
+
 /* Letter round art: the picture, and the word with the asked letter boxed */
 function letterShow(r) {
   const letters = r.word.split('').map((ch, i) => {
@@ -1310,8 +1592,13 @@ async function tapLetter(k, btn) {
 
 
 function renderMenu() {
-  $('gameTiles').innerHTML = C.MENU.map((id) => C.GAMES.find((g) => g.id === id)).map((g, i) => `<button class="tile" data-nav${i === 0 ? ' data-start' : ''} data-game="${g.id}" aria-label="${g.name}">${GAME_ICON[g.id]}<span>${g.name}</span></button>`).join('');
-  $('gameTiles').querySelectorAll('.tile').forEach((t) => {
+  // Only the games that suit this child's age; Letter Tracing needs a touch screen or mouse; Advent calendar in December.
+  const ids = C.gamesForLevel(LV()).filter((id) => id !== 'trace' || canTrace());
+  const advent = C.adventDay() ? `<button class="tile advtile" data-nav data-start data-advent="1" aria-label="Advent calendar">${ADVENT_ICON}<span>Advent calendar</span></button>` : '';
+  $('gameTiles').innerHTML = advent + ids.map((id) => C.GAMES.find((g) => g.id === id)).map((g, i) => `<button class="tile" data-nav${i === 0 && !advent ? ' data-start' : ''} data-game="${g.id}" aria-label="${g.name}">${GAME_ICON[g.id]}<span>${g.name}</span></button>`).join('');
+  const at = $('gameTiles').querySelector('[data-advent]');
+  if (at) { at.addEventListener('click', openAdvent); at.addEventListener('focus', () => { if (usingPad) say('Advent calendar'); }); }
+  $('gameTiles').querySelectorAll('.tile[data-game]').forEach((t) => {
     const g = C.GAMES.find((x) => x.id === t.dataset.game);
     const tried = typeof inTrial === 'function' && inTrial() && trial.tried.includes(g.id);
     t.classList.toggle('tried', tried);
@@ -1321,7 +1608,7 @@ function renderMenu() {
 }
 function goHome() { if (typeof endTreatTimers === 'function' && treat) { endTreatTimers(); treat = null; } renderJars(); show('home'); say(`Hello ${N}! Pick a game!`); }
 function startGame(id) {
-  currentGame = id; roundIndex = 0; pen = null; tune = null; jig = null; ord = null; bld = null; mem = null; hs = null; fr = null; race = null; sp = null; asked = []; $('task').classList.remove('hidetask', 'firetask', 'racetask', 'spacetask'); state = { ...state, stars: 0 }; save();
+  currentGame = id; roundIndex = 0; pen = null; tune = null; jig = null; ord = null; bld = null; mem = null; hs = null; fr = null; race = null; sp = null; asked = []; $('task').classList.remove('hidetask', 'firetask', 'racetask', 'spacetask', 'quiztask', 'tracetask'); trc = null; state = { ...state, stars: 0 }; save();
   show('play'); renderJars(); newRound();
 }
 
@@ -1336,10 +1623,12 @@ async function newRound() {
   if (currentGame === 'fire') return fireRoundStart();
   if (currentGame === 'race') return raceRoundStart();
   if (currentGame === 'spell') return spellRoundStart();
+  if (currentGame === 'trace') return traceRoundStart();
   lastType = currentGame ? C.roundTypeFor(currentGame, roundIndex) : C.nextRoundType(lastType);
   round = C.freshRound(() => C.makeRound(lastType, state), asked);
   asked.push(C.roundKey(round));
   $('task').classList.toggle('spacetask', round.type === 'planet');
+  $('task').classList.toggle('quiztask', !!QUIZ[round.type]);
   firstTry = true; locked = false;
   renderRound();
   await repeatPrompt();
@@ -1370,6 +1659,8 @@ function promptFor(r) {
     case 'letterStart': return letterPrompt(r);
     case 'spell': return `Let's spell ${r.word}! Tap the letters in order.`;
     case 'planet': return r.q;
+    case 'trace': return tracePrompt(r);
+    default: return QUIZ[r.type] ? QUIZ[r.type].prompt(r) : '';
   }
 }
 
@@ -1380,7 +1671,11 @@ function renderRound() {
   if (r.type === 'drumCount') showHtml = DRUM + '<button class="again" id="againBtn" data-nav>Play again</button>';
   if (r.type === 'shapeFit') showHtml = `<div class="hole">${shapeSvg(r.target, 'hole')}</div>`;
   if (r.type === 'animal') showHtml = EAR + '<button class="again" id="againBtn" data-nav>Hear it again</button>';
-  if (r.skill === 'numbers') {
+  if (QUIZ[r.type]) {
+    const q = QUIZ[r.type], cls = q.cls ? q.cls(r) : '';
+    showHtml = q.show(r);
+    answers = r.options.map((v) => `<button class="ans quiz ${cls}" data-nav data-v="${v}" aria-label="${q.label(v, r)}">${q.option(v, r)}</button>`).join('');
+  } else if (r.skill === 'numbers') {
     const big = Math.max(...r.options), d = () => (big >= 100 ? ' d3' : big >= 10 ? ' d2' : ''); // same size for every option
     answers = r.options.map((n) => r.type === 'goal'
       ? `<button class="ans goal${d(n)}" data-nav data-v="${n}"><span>${n}</span>${GOAL}</button>`
@@ -1431,7 +1726,7 @@ async function answer(btn) {
   if (v !== round.target) {
     firstTry = false; sfx.nearly();
     btn.classList.add('wrong'); btn.disabled = true;
-    const named = round.skill === 'numbers' ? `That's number ${v}.` : round.skill === 'letters' ? `That's the letter ${v}.`
+    const named = QUIZ[round.type] ? QUIZ[round.type].wrong(v, round) : round.skill === 'numbers' ? `That's number ${v}.` : round.skill === 'letters' ? `That's the letter ${v}.`
       : round.skill === 'space' ? `That's ${spaceName(v)}.` : `That's a ${v}.`;
     await say(`Ooh, nearly! ${named} ${promptFor(round)}`);
     return;
@@ -1446,7 +1741,7 @@ async function answer(btn) {
   if (round.type === 'planet') await flyRocket(btn);
   sfx.right();
   if (!round.noStats) state = C.recordAnswer(state, round.skill, round.statKey ?? round.target, firstTry);
-  const res = C.addStar(state); state = res.state; save(); renderJars(); roundIndex++;
+  const res = C.addStar(state); state = C.logStar(res.state, currentGame); save(); renderJars(); roundIndex++;
   let praise = rand(PRAISE);
   if (round.type === 'countIt' || round.type === 'drumCount') praise = `${Array.from({ length: round.target }, (_, i) => i + 1).join(', ')}. ${NUM_WORD[round.target]}! ${praise}`;
   if (round.type === 'goal') praise = `Goal! Number ${round.target}! ${praise}`;
@@ -1454,6 +1749,7 @@ async function answer(btn) {
   if (round.type === 'animal') praise = `Yes! The ${round.target} says ${round.sound} ${praise}`;
   if (round.type === 'letterStart') praise = `${letterPraise(round)} ${praise}`;
   if (round.type === 'planet') praise = `Yes! ${round.fact} ${praise}`;
+  if (QUIZ[round.type]) praise = `${QUIZ[round.type].praise(round)} ${praise}`;
   await say(praise);
   if (trialGate()) return;
   if (res.rewardReady) startReward(); else newRound();
@@ -1462,7 +1758,7 @@ async function answer(btn) {
 /* ---------- Shared: a win in a just-for-fun game ---------- */
 async function funWin(praise) {
   sfx.right();
-  const res = C.addStar(state); state = res.state; save(); renderJars(); roundIndex++;
+  const res = C.addStar(state); state = C.logStar(res.state, currentGame); save(); renderJars(); roundIndex++;
   await say(praise);
   if (current !== 'play') return;
   if (trialGate()) return;
@@ -2841,6 +3137,7 @@ function openSettings() {
   updateVideoCount(); updateVoiceNote(); renderShopBits();
   $('numBars').innerHTML = bars([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], state.stats.numbers, (n) => `Number ${n}`);
   $('shapeBars').innerHTML = bars(C.BASIC_SHAPES.concat(C.EXTRA_SHAPES), state.stats.shapes, (s) => s[0].toUpperCase() + s.slice(1));
+  renderWeek();
   $('levelNote').textContent = `Now practising numbers 1–${C.numberMax(state)} and ${C.shapePool(state).length} shapes. Friends found: ${state.friends.length} of ${C.FRIENDS.length}. Percentages show first-try answers.`;
 }
 // Level picker: three big buttons (easy with a TV remote); applied when Save is pressed.
@@ -2942,7 +3239,7 @@ function showUnlock(gameId, addChild = false) {
   $('unlockTitle').textContent = addChild ? 'Add another child' : g ? `That was a taste of ${g.name}!` : 'Unlock every game';
   $('unlockText').textContent = addChild
     ? `Each extra child is £4.99: their own name, host, level and progress. You can set up ${childSlots()} ${childSlots() === 1 ? 'child' : 'children'} on this device now.`
-    : 'Unlock all 18 games, every level and the prize wheel for £19.99. Pay once, no subscription, no adverts. Brothers and sisters are £4.99 each.';
+    : `Unlock all ${C.GAMES.length} games, every level and the prize wheel for £19.99. Pay once, no subscription, no adverts. Brothers and sisters are £4.99 each.`;
   $('unlockBuy').textContent = addChild ? 'Add a child for £4.99' : 'Unlock for £19.99';
   $('codeMsg').textContent = '';
   $('unlockWhere').classList.toggle('loud', usingPad || onTvApp);
@@ -3119,6 +3416,8 @@ if (SHOP) {
 $('startBtn').addEventListener('click', () => { audio(); goHome(); });
 $('stickerBtn').addEventListener('click', () => { renderStickers(); show('stickers'); say(state.friends.length ? 'Here are all your friends!' : 'Play games to find new friends!'); });
 $('stickersHome').addEventListener('click', goHome);
+$('adventHome').addEventListener('click', goHome);
+$('weekShare').addEventListener('click', shareWeek);
 $('homeBtn').addEventListener('click', goHome);
 $('playLeo').addEventListener('click', repeatPrompt);
 $('tvdoneBtn').addEventListener('click', goHome); // kept for older flows

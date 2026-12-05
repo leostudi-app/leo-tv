@@ -42,7 +42,14 @@
     { id: 'race', name: 'Race Day', types: ['race'] }, // jump the cones, win the race
     { id: 'letters', name: 'First Letters', types: ['letterStart'] }, // which letter does the picture start with?
     { id: 'spell', name: 'Spell It', types: ['spell'] }, // tap the letters in order
-    { id: 'planets', name: 'Space Trip', types: ['planet'] } // find the planet, fly the rocket there
+    { id: 'planets', name: 'Space Trip', types: ['planet'] }, // find the planet, fly the rocket there
+    { id: 'oddone', name: 'Odd One Out', types: ['oddOne'] },
+    { id: 'pattern', name: 'What Comes Next?', types: ['pattern'] },
+    { id: 'more', name: 'More or Less', types: ['moreLess'] },
+    { id: 'colours', name: 'Colours', types: ['colour'] }, // Little and Middle
+    { id: 'clock', name: 'Tell the Time', types: ['clock'] }, // Middle and Big
+    { id: 'coins', name: 'Coin Shop', types: ['coins'] }, // Middle and Big
+    { id: 'trace', name: 'Letter Tracing', types: ['trace'] } // touch screens only
   ];
 
   // Shape Builder: each picture is built layer by layer; every layer is one shape in one colour.
@@ -511,6 +518,12 @@
       }
       case 'letterStart': return letterRound(state, rng);
       case 'planet': return planetRound(levelOf(state), rng);
+      case 'oddOne': return oddOneRound(levelOf(state), rng);
+      case 'pattern': return patternRound(levelOf(state), rng);
+      case 'moreLess': return moreLessRound(levelOf(state), rng);
+      case 'colour': return colourRound(levelOf(state), rng);
+      case 'clock': return clockRound(levelOf(state), rng);
+      case 'coins': return coinRound(levelOf(state), rng);
       default:
         throw new Error(`Unknown round type: ${type}`);
     }
@@ -519,6 +532,7 @@
   /** What a question asks, so the same question isn't asked twice in one game. */
   function roundKey(r) {
     if (!r) return '';
+    if (r.key) return r.key; // the newer games say what makes a question different
     if (r.q) return r.q; // Space Trip: the question text
     if (r.ask && r.a != null) return `${r.a}${r.ask}${r.b}`; // sums
     if (r.word) return `${r.ask || ''}:${r.word}`; // letter games
@@ -538,8 +552,11 @@
   }
 
   // Menu order, grouped by kind of game (rows of 6 on TV, 3 on phones). GAMES keeps its order so each game keeps its prize video.
-  const MENU = ['balloons', 'goal', 'count', 'order', 'letters', 'spell', // numbers, letters
-    'shapes', 'puzzle', 'build', 'jigsaw', 'tune', 'pairs', // shapes, memory and music
+  const MENU = ['balloons', 'goal', 'count', 'order', 'more', 'pattern', // numbers
+    'clock', 'coins', // time and money
+    'letters', 'spell', 'trace', // letters
+    'shapes', 'puzzle', 'build', 'colours', // shapes and colours
+    'oddone', 'jigsaw', 'pairs', 'tune', // thinking, memory and music
     'animals', 'planets', 'hide', 'fire', 'race', 'penalty']; // the world around us, adventures
 
   /** Round type for a given game and round number (0-based). */
@@ -843,6 +860,209 @@
     return { before: t.slice(0, i).trim(), punct, after: after.trim() };
   }
 
+
+  /* ---------- More games: Odd One Out, What Comes Next?, More or Less, Colours, Tell the Time, Coin Shop, Letter Tracing ---------- */
+  const pick = (list, rng) => list[Math.floor(rng() * list.length)];
+  // Ages each game suits. Games not listed show at every level.
+  const GAME_LEVELS = { colours: [1, 2], clock: [2, 3], coins: [2, 3] };
+  /** The menu for a level: every game that suits that age, in menu order. */
+  function gamesForLevel(level) {
+    const lv = clampLevel(level);
+    return MENU.filter((id) => !GAME_LEVELS[id] || GAME_LEVELS[id].includes(lv));
+  }
+
+  // Odd One Out: n-1 pictures from one group and one from another. Every word has a picture (WORD_ART).
+  const ODD_GROUPS = {
+    animals: { label: 'animals', words: ['cat', 'dog', 'pig', 'cow', 'hen', 'fox', 'owl', 'duck', 'frog', 'lion', 'sheep', 'bear', 'goat', 'tiger',
+      'zebra', 'horse', 'mouse', 'panda', 'rabbit', 'monkey', 'bird', 'bee', 'snake', 'crab', 'seal', 'deer'] },
+    food: { label: 'food', words: ['egg', 'jam', 'bun', 'cake', 'pear', 'corn', 'apple', 'banana', 'carrot', 'cheese', 'orange', 'lemon', 'pizza', 'milk'] },
+    go: { label: 'things that go', words: ['bus', 'car', 'van', 'jet', 'boat', 'ship', 'train', 'rocket'] },
+    clothes: { label: 'clothes', words: ['hat', 'sock', 'shoe', 'coat'] },
+    body: { label: 'parts of the body', words: ['leg', 'ear', 'eye', 'hand', 'foot'] },
+    home: { label: 'things at home', words: ['bed', 'cup', 'pot', 'pan', 'lamp', 'door', 'chair', 'clock', 'window', 'fork', 'key'] }
+  };
+  function oddOneRound(level, rng = Math.random) {
+    const lv = clampLevel(level), n = LEVEL_SPEC[lv].options;
+    const groups = lv === 1 ? ['animals', 'food', 'go'] : Object.keys(ODD_GROUPS);
+    const group = pick(groups, rng), other = pick(groups.filter((g) => g !== group), rng);
+    const same = shuffle(ODD_GROUPS[group].words, rng).slice(0, n - 1);
+    const odd = pick(ODD_GROUPS[other].words, rng);
+    return { type: 'oddOne', skill: 'thinking', group, target: odd, options: shuffle(same.concat(odd), rng), noStats: true, key: `odd:${odd}` };
+  }
+
+  // What Comes Next?: colour and shape patterns; Big also counts in steps (2, 5, 10, 3), up or down.
+  const PATTERN_COLOURS = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink'];
+  const PATTERN_SHAPES = ['circle', 'square', 'triangle', 'star', 'heart'];
+  const PATTERN_UNITS = { 1: ['AB'], 2: ['AB', 'ABC', 'AAB', 'ABB'], 3: ['ABC', 'AAB', 'ABB', 'AABB', 'ABCD'] };
+  function patternRound(level, rng = Math.random) {
+    const lv = clampLevel(level), n = LEVEL_SPEC[lv].options;
+    if (lv === 3 && rng() < 0.6) {
+      const step = pick([2, 5, 10, 3], rng), down = rng() < 0.35, len = 4;
+      const lowest = step * (1 + Math.floor(rng() * 6));
+      const seq = range(0, len).map((i) => lowest + step * i); // len + 1 numbers, the last is the answer
+      if (down) seq.reverse();
+      const answer = seq.pop();
+      const near = [answer + step, answer - step, answer + 1, answer - 1, answer + 2 * step].filter((x) => x > 0 && x !== answer);
+      const options = shuffle([answer, ...shuffle([...new Set(near)], rng).slice(0, n - 1)], rng).map(String);
+      return { type: 'pattern', skill: 'thinking', kind: 'number', seq: seq.map(String), target: String(answer), options, noStats: true, key: `pat:${seq.join(',')}` };
+    }
+    const kind = lv === 1 || rng() < 0.5 ? 'colour' : 'shape';
+    const pool = shuffle(kind === 'colour' ? PATTERN_COLOURS : PATTERN_SHAPES, rng);
+    const unit = pick(PATTERN_UNITS[lv], rng), letters = [...new Set(unit)];
+    const item = (ch) => pool[letters.indexOf(ch)];
+    const shown = unit.length * 2 + Math.floor(rng() * unit.length); // at least two full repeats
+    const seq = range(0, shown - 1).map((i) => item(unit[i % unit.length]));
+    const answer = item(unit[shown % unit.length]);
+    const others = letters.map(item).filter((x) => x !== answer).concat(pool.slice(letters.length));
+    const options = shuffle([answer, ...others.slice(0, n - 1)], rng);
+    return { type: 'pattern', skill: 'thinking', kind, seq, target: answer, options, noStats: true, key: `pat:${seq.join(',')}` };
+  }
+
+  // More or Less: two groups to compare (Little: more; Middle: more or fewer); Big compares numbers to 100.
+  const MORE_THINGS = ['apple', 'star', 'ball', 'note'];
+  function moreLessRound(level, rng = Math.random) {
+    const lv = clampLevel(level);
+    const two = (max, gap) => { let a, b; do { a = 1 + Math.floor(rng() * max); b = 1 + Math.floor(rng() * max); } while (Math.abs(a - b) < gap); return [a, b]; };
+    if (lv === 3) {
+      const [left, right] = two(100, 1), ask = rng() < 0.5 ? 'bigger' : 'smaller';
+      const target = (ask === 'bigger') === (left > right) ? 'L' : 'R';
+      return { type: 'moreLess', skill: 'thinking', mode: 'number', left, right, ask, target, options: ['L', 'R'], noStats: true, key: `ml:${left}:${right}:${ask}` };
+    }
+    const [left, right] = lv === 1 ? two(6, 2) : two(10, 1);
+    const ask = lv === 1 || rng() < 0.5 ? 'more' : 'fewer';
+    const target = (ask === 'more') === (left > right) ? 'L' : 'R';
+    return { type: 'moreLess', skill: 'thinking', mode: 'count', thing: pick(MORE_THINGS, rng), left, right, ask, target, options: ['L', 'R'], noStats: true, key: `ml:${left}:${right}:${ask}` };
+  }
+
+  // Colours: find a colour (Little); Middle also asks what colour things are and mixes paints.
+  const COLOUR_NAMES = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'brown'];
+  const COLOUR_THINGS = { apple: 'red', banana: 'yellow', frog: 'green', sun: 'yellow', carrot: 'orange', orange: 'orange', pig: 'pink', leaf: 'green',
+    bear: 'brown', crab: 'red', lemon: 'yellow', whale: 'blue', bird: 'blue', octopus: 'purple', bag: 'purple', log: 'brown', balloon: 'red',
+    van: 'blue', corn: 'yellow', snake: 'green', jam: 'red', tiger: 'orange', box: 'brown', door: 'purple' };
+  const MIXES = [['red', 'yellow', 'orange'], ['blue', 'yellow', 'green'], ['red', 'blue', 'purple'], ['red', 'white', 'pink']];
+  function colourRound(level, rng = Math.random) {
+    const lv = clampLevel(level), n = LEVEL_SPEC[lv].options;
+    const choices = (answer) => shuffle([answer, ...shuffle(COLOUR_NAMES.filter((c) => c !== answer), rng).slice(0, n - 1)], rng);
+    const mode = lv === 1 ? 'find' : pick(['find', 'thing', 'thing', 'mix', 'mix'], rng);
+    if (mode === 'thing') {
+      const thing = pick(Object.keys(COLOUR_THINGS), rng), target = COLOUR_THINGS[thing];
+      return { type: 'colour', skill: 'thinking', mode, thing, target, options: choices(target), noStats: true, key: `col:${thing}` };
+    }
+    if (mode === 'mix') {
+      const [a, b, target] = pick(MIXES, rng);
+      const options = shuffle([target, ...shuffle(COLOUR_NAMES.filter((c) => c !== target && c !== a && c !== b), rng).slice(0, n - 1)], rng);
+      return { type: 'colour', skill: 'thinking', mode, a, b, target, options, noStats: true, key: `col:${a}+${b}` };
+    }
+    const target = pick(COLOUR_NAMES, rng);
+    return { type: 'colour', skill: 'thinking', mode: 'find', target, options: choices(target), noStats: true, key: `col:${target}` };
+  }
+
+  // Tell the Time: Middle o'clock and half past; Big adds quarter past and quarter to. Times are 'h:mm'.
+  const timeKey = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
+  function timeWords(key) {
+    const [h, m] = String(key).split(':').map(Number);
+    if (m === 0) return `${h} o'clock`;
+    if (m === 30) return `half past ${h}`;
+    if (m === 15) return `quarter past ${h}`;
+    return `quarter to ${h % 12 + 1}`;
+  }
+  function clockRound(level, rng = Math.random) {
+    const lv = clampLevel(level), n = LEVEL_SPEC[lv].options;
+    const minutes = lv === 3 ? [0, 30, 15, 45] : [0, 0, 30];
+    const h = 1 + Math.floor(rng() * 12), m = pick(minutes, rng), target = timeKey(h, m);
+    const opts = new Set([target]);
+    const hours = shuffle(range(1, 12).filter((x) => x !== h), rng);
+    if (m !== 0) opts.add(timeKey(h, m === 30 ? 0 : 30)); // right hour, wrong minutes
+    for (const x of hours) { if (opts.size >= n) break; opts.add(timeKey(x, rng() < 0.6 ? m : pick(minutes, rng))); }
+    return { type: 'clock', skill: 'time', h, m, target, options: shuffle([...opts].slice(0, n), rng), noStats: true, key: `clk:${target}` };
+  }
+
+  // Coin Shop: UK coins. Middle pays with one coin; Big picks the group of coins that makes the price.
+  const COINS = [1, 2, 5, 10, 20];
+  const SHOP_THINGS = ['apple', 'banana', 'pear', 'carrot', 'orange', 'lemon', 'cake', 'bun', 'balloon', 'kite', 'ball', 'teddy', 'pencil', 'cheese', 'pizza', 'milk'];
+  const coinsSum = (id) => String(id).split('-').reduce((s, c) => s + Number(c), 0);
+  function coinsFor(price) { // fewest coins, biggest first
+    const out = []; let left = price;
+    for (const c of [...COINS].reverse()) while (left >= c) { out.push(c); left -= c; }
+    return out;
+  }
+  function coinRound(level, rng = Math.random) {
+    const lv = clampLevel(level), n = LEVEL_SPEC[lv].options, item = pick(SHOP_THINGS, rng);
+    if (lv < 3) {
+      const price = pick(COINS, rng);
+      const options = shuffle([price, ...shuffle(COINS.filter((c) => c !== price), rng).slice(0, n - 1)], rng).map(String);
+      return { type: 'coins', skill: 'money', mode: 'one', item, price, target: String(price), options, noStats: true, key: `coin:${item}:${price}` };
+    }
+    let price, set;
+    do { price = 3 + Math.floor(rng() * 28); set = coinsFor(price); } while (set.length < 2 || set.length > 4);
+    const id = (coins) => [...coins].sort((a, b) => b - a).join('-');
+    const target = id(set), wrong = new Map();
+    for (let tries = 0; wrong.size < n - 1 && tries < 60; tries++) {
+      const c = set.slice(), i = Math.floor(rng() * c.length), kind = rng();
+      if (kind < 0.5) c[i] = pick(COINS.filter((x) => x !== c[i]), rng);
+      else if (kind < 0.75 && c.length > 1) c.splice(i, 1);
+      else c.push(pick([1, 2, 5], rng));
+      const s = c.reduce((a, b) => a + b, 0), k = id(c);
+      if (s !== price && c.length <= 4 && !wrong.has(k)) wrong.set(k, s);
+    }
+    return { type: 'coins', skill: 'money', mode: 'set', item, price, target, options: shuffle([target, ...wrong.keys()], rng), noStats: true, key: `coin:${item}:${price}` };
+  }
+
+  // Letter Tracing: lowercase letters (school order first) and, from Middle, the digits. Shapes of the strokes live in index.html.
+  const TRACE_LETTERS = 'satpinmdgocklehrbfujwvxyzq'.split('');
+  const TRACE_DIGITS = '0123456789'.split('');
+  function traceRound(level, rng = Math.random, used = []) {
+    const lv = clampLevel(level);
+    const pool = lv === 1 ? TRACE_LETTERS : TRACE_LETTERS.concat(TRACE_DIGITS);
+    const fresh = pool.filter((g) => !used.includes(g));
+    return { type: 'trace', glyph: pick(fresh.length ? fresh : pool, rng) };
+  }
+
+  /* ---------- Christmas Advent calendar: one door a day from 1 to 24 December ---------- */
+  const ADVENT = [['star', 'a star'], ['bell', 'a bell'], ['sock', 'a Christmas stocking'], ['candle', 'a candle'], ['snowman', 'a snowman'],
+    ['teddy', 'a teddy'], ['drum', 'a drum'], ['penguin', 'a penguin'], ['deer', 'a reindeer'], ['train', 'a toy train'], ['moon', 'the moon'],
+    ['cake', 'a Christmas cake'], ['robot', 'a toy robot'], ['owl', 'an owl'], ['rocket', 'a toy rocket'], ['guitar', 'a guitar'], ['ball', 'a football'],
+    ['fox', 'a fox'], ['house', 'a cosy house'], ['bun', 'a yummy bun'], ['tree', 'a tree'], ['balloon', 'a balloon'], ['hat', 'a hat'], ['gift', 'a present']];
+  /** Day of Advent for a date: 1–24 in December up to Christmas Eve, 25 on Christmas Day and after (every door open), 0 otherwise. */
+  function adventDay(date = new Date()) {
+    if (date.getMonth() !== 11) return 0;
+    return Math.min(date.getDate(), 25);
+  }
+  /** Opens a door if its day has come. Returns the new state and whether it was newly opened. */
+  function openAdventDoor(state, door, date = new Date()) {
+    const today = adventDay(date), year = date.getFullYear();
+    if (!Number.isInteger(door) || door < 1 || door > 24 || door > today) return { state, opened: false };
+    const prev = state.advent && state.advent.year === year ? state.advent.opened : [];
+    if (prev.includes(door)) return { state, opened: false };
+    return { state: { ...state, advent: { year, opened: prev.concat(door) } }, opened: true };
+  }
+  const openedDoors = (state, date = new Date()) => (state.advent && state.advent.year === date.getFullYear() ? state.advent.opened : []);
+
+  /* ---------- Weekly progress for grown-ups: stars and games per day, the last 3 weeks kept ---------- */
+  const dayKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  function logStar(state, gameId, date = new Date()) {
+    const log = { ...(state.log || {}) }, k = dayKey(date);
+    const day = log[k] ? { s: log[k].s, g: { ...log[k].g } } : { s: 0, g: {} };
+    day.s += 1; if (gameId) day.g[gameId] = (day.g[gameId] || 0) + 1;
+    log[k] = day;
+    const keep = Object.keys(log).sort().slice(-21);
+    return { ...state, log: Object.fromEntries(keep.map((x) => [x, log[x]])) };
+  }
+  /** The last 7 days (today included): days played, stars, the games played most, and what's going well. */
+  function weekSummary(state, date = new Date()) {
+    const days = range(0, 6).map((i) => { const d = new Date(date); d.setDate(d.getDate() - i); return dayKey(d); });
+    const log = state.log || {}, games = {};
+    let stars = 0, played = 0;
+    for (const k of days) {
+      const d = log[k]; if (!d) continue;
+      played++; stars += d.s;
+      for (const [g, c] of Object.entries(d.g)) games[g] = (games[g] || 0) + c;
+    }
+    const top = Object.entries(games).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => (GAMES.find((g) => g.id === id) || { name: id }).name);
+    const known = (skill) => Object.values((state.stats || {})[skill] || {}).filter((s) => s.tries >= 2 && s.right / s.tries >= 0.8).length;
+    return { days: played, stars, games: Object.keys(games).length, top, numbers: known('numbers'), shapes: known('shapes'), letters: known('letters') };
+  }
+
   function isValidPin(pin) {
     return typeof pin === 'string' && /^\d{4}$/.test(pin);
   }
@@ -865,6 +1085,9 @@
     TREATS, wheelSlices, pickTreat, WARDROBE, nextWardrobeItem, toggleWear, ZONES, WORLD_SIZE, worldProgress,
     SPELL_WORDS, LETTER_WORDS, ALPHABET, letterRound, spellRound, nextSpellLetter, SPACE, PLANETS, SPACE_QUIZ, planetRound, capital,
     roundKey, freshRound, MENU,
-    addStar, claimReward, takeNextVideo, videoForGame, isValidPin, checkPin
+    addStar, claimReward, takeNextVideo, videoForGame, isValidPin, checkPin,
+    GAME_LEVELS, gamesForLevel, ODD_GROUPS, oddOneRound, PATTERN_COLOURS, PATTERN_SHAPES, patternRound, MORE_THINGS, moreLessRound,
+    COLOUR_NAMES, COLOUR_THINGS, MIXES, colourRound, timeWords, clockRound, COINS, SHOP_THINGS, coinsSum, coinsFor, coinRound,
+    TRACE_LETTERS, TRACE_DIGITS, traceRound, ADVENT, adventDay, openAdventDoor, openedDoors, dayKey, logStar, weekSummary
   };
 });

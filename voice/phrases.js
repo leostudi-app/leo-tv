@@ -93,6 +93,34 @@ for (const f of C.FRIENDS) add(`You found ${f.name}!`, `${f.name} is your new fr
 // Birthday (25 Nov 2026)
 add('Happy birthday to you', 'Happy birthday to you!', "Let's play!");
 
+
+// Odd One Out, What Comes Next?, More or Less, Colours, Tell the Time, Coin Shop, Letter Tracing
+add('Which one is the odd one out?', 'What comes next in the pattern?', 'What number comes next?', 'Look at the pattern again.',
+  'Look again.', 'Count them again.', 'What time does the clock say?', 'Look at the little hand.', 'Which coin do you need?',
+  'Start at the green dot.', 'Follow the dots!', 'Advent calendar', 'Come back tomorrow for the next door!');
+for (const g of Object.values(C.ODD_GROUPS)) {
+  add(`The others are all ${g.label}!`);
+  for (const w of g.words) add(`Yes! The ${w} is the odd one out!`, `The ${w} goes with the others.`);
+}
+for (const c of C.PATTERN_COLOURS) add(`Yes! ${cap(c)} comes next!`);
+for (const sh of C.PATTERN_SHAPES) add(`Yes! The ${sh} comes next!`);
+for (let n = 1; n <= 100; n++) add(`Yes! ${n} comes next!`, `Yes! ${n} is bigger!`, `Yes! ${n} is smaller!`);
+add('Which number is bigger?', 'Which number is smaller?', 'Yes! That side has more!', 'Yes! That side has fewer!');
+for (const p of PLURAL) add(`Which side has more ${p}?`, `Which side has fewer ${p}?`);
+for (const c of C.COLOUR_NAMES) add(`Can you find ${c}?`, `Yes! That's ${c}!`, `That's ${c}.`);
+for (const [t, c] of Object.entries(C.COLOUR_THINGS)) add(`What colour is the ${t}?`, `Yes! The ${t} is ${c}!`);
+for (const [a, b, c] of C.MIXES) add(`${cap(a)} and ${b} make which colour?`, `Yes! ${cap(a)} and ${b} make ${c}!`);
+for (let h = 1; h <= 12; h++) for (const m of ['00', '15', '30', '45']) { const t = C.timeWords(`${h}:${m}`); add(`Yes! It's ${t}!`, `That's ${t}.`); }
+for (const item of C.SHOP_THINGS) { add(`Here's your ${item}!`); for (let p = 1; p <= 30; p++) add(`The ${item} costs ${p}p.`); }
+for (let p = 1; p <= 30; p++) add(`Which coins make ${p}p?`, `Yes! That makes ${p}p!`);
+for (let p = 1; p <= 80; p++) add(`That makes ${p}p.`);
+for (const c of C.COINS) add(`That's ${c}p.`);
+for (const l of C.TRACE_LETTERS) add(`Let's write the letter ${l.toUpperCase()}!`, `You wrote the letter ${l.toUpperCase()}!`);
+for (const d of C.TRACE_DIGITS) add(`Let's write number ${d}!`, `You wrote number ${d}!`);
+// Advent calendar
+named((n) => [`Merry Christmas, ${n}!`]);
+C.ADVENT.forEach(([, name], i) => add(`Can you find door number ${i + 1}?`, `That door opens on day ${i + 1}.`, `Door ${i + 1}!`, `It's ${name}!`));
+
 // My Play Star: any child's name, spoken from pieces ("Well done," + "Ava!"), plus "superstar" for names not recorded yet
 const TOKEN = 'Zqxname';
 for (const fn of NAMED) {

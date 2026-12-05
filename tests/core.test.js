@@ -126,8 +126,8 @@ test('loadState survives corrupt storage and keeps new defaults', () => {
 });
 
 test('every game maps rounds to valid round types', () => {
-  assert.equal(C.GAMES.length, 18);
-  for (const g of C.GAMES.filter((x) => !['jigsaw', 'penalty', 'tune', 'animals', 'order', 'build', 'pairs', 'hide', 'fire', 'race', 'letters', 'spell', 'planets'].includes(x.id))) for (let i = 0; i < 6; i++) assert.ok(C.ROUND_TYPES.includes(C.roundTypeFor(g.id, i)), g.id);
+  assert.equal(C.GAMES.length, 25);
+  for (const g of C.GAMES.filter((x) => !['jigsaw', 'penalty', 'tune', 'animals', 'order', 'build', 'pairs', 'hide', 'fire', 'race', 'letters', 'spell', 'planets', ...['oddone', 'pattern', 'more', 'colours', 'clock', 'coins', 'trace']].includes(x.id))) for (let i = 0; i < 6; i++) assert.ok(C.ROUND_TYPES.includes(C.roundTypeFor(g.id, i)), g.id);
   assert.deepEqual([0, 1, 2].map((i) => C.roundTypeFor('count', i)), ['countIt', 'drumCount', 'countIt']);
   assert.throws(() => C.roundTypeFor('nope', 0), /Unknown game/);
 });
@@ -226,7 +226,7 @@ test('number order: consecutive, shuffled, growing; starts at 1 until mastered',
 test('each game has its own video, wrapping and skipping on errors', () => {
   const s = C.defaultState();
   s.settings.videoIds = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9'];
-  assert.deepEqual(C.GAMES.map((g) => C.videoForGame(s, g.id)), ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7']); // games 11-18 wrap until more videos are added
+  assert.deepEqual(C.GAMES.map((g) => C.videoForGame(s, g.id)), C.GAMES.map((_, i) => `v${i % 10}`)); // later games wrap round the list
   assert.equal(C.videoForGame(s, 'order', 1), 'v0'); // next one along when a video won't play
   s.settings.videoIds = ['a', 'b', 'c'];
   assert.equal(C.videoForGame(s, 'tune'), 'b'); // game 8 of 10 wraps round 3 videos
@@ -430,9 +430,10 @@ test('Space Trip: answers are in the options, Big asks only about planets, facts
   assert.equal(C.SPACE_QUIZ[3].find((x) => x.q.includes('hottest')).a, 'venus');
 });
 
-test('18 games, new ones at the end so prize videos keep their games', () => {
-  assert.equal(C.GAMES.length, 18);
-  assert.deepEqual(C.GAMES.slice(-3).map((g) => g.id), ['letters', 'spell', 'planets']);
+test('25 games, new ones at the end so prize videos keep their games', () => {
+  assert.equal(C.GAMES.length, 25);
+  assert.deepEqual(C.GAMES.slice(15, 18).map((g) => g.id), ['letters', 'spell', 'planets']);
+  assert.deepEqual(C.GAMES.slice(18).map((g) => g.id), ['oddone', 'pattern', 'more', 'colours', 'clock', 'coins', 'trace']);
   assert.equal(C.GAMES[14].id, 'race');
 });
 
@@ -458,7 +459,7 @@ test('no question is repeated within a game of five', () => {
 
 test('menu lists every game once, grouped by kind', () => {
   assert.deepEqual([...C.MENU].sort(), C.GAMES.map((g) => g.id).sort());
-  assert.deepEqual(C.MENU.slice(0, 6), ['balloons', 'goal', 'count', 'order', 'letters', 'spell']);
+  assert.deepEqual(C.MENU.slice(0, 6), ['balloons', 'goal', 'count', 'order', 'more', 'pattern']);
 });
 
 test('Hide & Seek: everyone hides once in a game of five', () => {
@@ -540,4 +541,51 @@ test('bubble numbers as words, and more pictures to build', () => {
   assert.ok(C.BUILDS.length >= 10);
   for (const b of C.BUILDS) for (const l of b.layers) { assert.ok(C.BUILD_SHAPES.includes(l.shape)); assert.ok(C.COLOURS[l.colour]); }
   assert.ok(C.BASIC_SHAPES.concat(C.EXTRA_SHAPES).length >= 11);
+});
+
+test('newer games: right answer always offered once, no repeats in a game, and the right ages', () => {
+  const rng = seeded(11);
+  for (const level of [1, 2, 3]) {
+    const st = C.defaultState(level);
+    for (const type of ['oddOne', 'pattern', 'moreLess', 'colour', 'clock', 'coins']) {
+      for (let game = 0; game < 40; game++) {
+        const asked = [];
+        for (let i = 0; i < 5; i++) {
+          const r = C.freshRound(() => C.makeRound(type, st, rng), asked);
+          assert.equal(r.options.filter((o) => o === r.target).length, 1, type);
+          assert.equal(new Set(r.options).size, r.options.length, type);
+          if (type === 'coins' && r.mode === 'set') assert.equal(r.options.filter((o) => C.coinsSum(o) === r.price).length, 1);
+          assert.ok(!asked.includes(C.roundKey(r)), `${type} repeated at level ${level}`);
+          asked.push(C.roundKey(r));
+        }
+      }
+    }
+  }
+  assert.ok(!C.gamesForLevel(1).includes('clock') && !C.gamesForLevel(1).includes('coins') && C.gamesForLevel(1).includes('colours'));
+  assert.ok(C.gamesForLevel(3).includes('clock') && !C.gamesForLevel(3).includes('colours'));
+  assert.equal(C.timeWords('3:00'), "3 o'clock"); assert.equal(C.timeWords('12:45'), 'quarter to 1'); assert.equal(C.timeWords('4:30'), 'half past 4');
+  assert.deepEqual(C.coinsFor(29), [20, 5, 2, 2]);
+});
+
+test('Advent calendar: one door a day in December, never early, kept per year', () => {
+  let s = C.defaultState();
+  const dec5 = new Date(2026, 11, 5), nov = new Date(2026, 10, 30);
+  assert.equal(C.adventDay(nov), 0); assert.equal(C.adventDay(dec5), 5); assert.equal(C.adventDay(new Date(2026, 11, 28)), 25);
+  assert.equal(C.openAdventDoor(s, 6, dec5).opened, false); // not yet
+  let r = C.openAdventDoor(s, 5, dec5); assert.ok(r.opened); s = r.state;
+  r = C.openAdventDoor(s, 2, dec5); assert.ok(r.opened); s = r.state; // missed days can still be opened
+  assert.equal(C.openAdventDoor(s, 5, dec5).opened, false); // already open
+  assert.deepEqual(C.openedDoors(s, dec5), [5, 2]);
+  assert.deepEqual(C.openedDoors(s, new Date(2027, 11, 1)), []); // a fresh calendar next year
+  assert.equal(C.ADVENT.length, 24);
+});
+
+test('weekly progress counts the last seven days', () => {
+  let s = C.defaultState();
+  const today = new Date(2026, 11, 5);
+  for (let i = 0; i < 3; i++) s = C.logStar(s, 'spell', today);
+  s = C.logStar(s, 'balloons', new Date(2026, 11, 2));
+  s = C.logStar(s, 'balloons', new Date(2026, 10, 20)); // too long ago
+  const w = C.weekSummary(s, today);
+  assert.equal(w.days, 2); assert.equal(w.stars, 4); assert.equal(w.games, 2); assert.equal(w.top[0], 'Spell It');
 });
