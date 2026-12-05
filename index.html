@@ -1662,8 +1662,10 @@ function renderMenu() {
     t.addEventListener('focus', () => { if (usingPad) say(g.name); }); // LEO reads the game names to a non-reader
   });
 }
-function goHome() { if (typeof endTreatTimers === 'function' && treat) { endTreatTimers(); treat = null; } renderJars(); show('home'); say(`Hello ${N}! Pick a game!`); }
+let playRun = 0; // bumped whenever a game starts or the child goes home, so a reply still talking from an old game can't carry on
+function goHome() { playRun++; if (typeof endTreatTimers === 'function' && treat) { endTreatTimers(); treat = null; } renderJars(); show('home'); say(`Hello ${N}! Pick a game!`); }
 function startGame(id) {
+  playRun++;
   currentGame = id; roundIndex = 0; pen = null; tune = null; jig = null; ord = null; bld = null; mem = null; hs = null; fr = null; race = null; sp = null; asked = []; $('task').classList.remove('hidetask', 'firetask', 'racetask', 'spacetask', 'quiztask', 'tracetask'); trc = null; state = { ...state, stars: 0 }; save();
   show('play'); renderJars(); newRound();
 }
@@ -1788,6 +1790,7 @@ async function answer(btn) {
     return;
   }
   locked = true;
+  const r0 = round; // the child may leave during the kick or rocket: then stop here
   btn.classList.add('right');
   if (round.type === 'goal') {
     const ball = $('ball'), b = btn.getBoundingClientRect(), o = ball.getBoundingClientRect();
@@ -1795,6 +1798,7 @@ async function answer(btn) {
     await wait(650); sfx.cheer();
   }
   if (round.type === 'planet') await flyRocket(btn);
+  if (round !== r0 || current !== 'play') return;
   sfx.right();
   if (!round.noStats) state = C.recordAnswer(state, round.skill, round.statKey ?? round.target, firstTry);
   const res = C.addStar(state); state = C.logStar(res.state, currentGame); save(); renderJars(); roundIndex++;
@@ -1806,7 +1810,9 @@ async function answer(btn) {
   if (round.type === 'letterStart') praise = `${letterPraise(round)} ${praise}`;
   if (round.type === 'planet') praise = `Yes! ${round.fact} ${praise}`;
   if (QUIZ[round.type]) praise = `${QUIZ[round.type].praise(round)} ${praise}`;
+  const run = playRun;
   await say(praise);
+  if (current !== 'play' || run !== playRun) return;
   if (trialGate()) return;
   if (res.rewardReady) startReward(); else newRound();
 }
@@ -1815,8 +1821,9 @@ async function answer(btn) {
 async function funWin(praise) {
   sfx.right();
   const res = C.addStar(state); state = C.logStar(res.state, currentGame); save(); renderJars(); roundIndex++;
+  const run = playRun;
   await say(praise);
-  if (current !== 'play') return;
+  if (current !== 'play' || run !== playRun) return;
   if (trialGate()) return;
   if (res.rewardReady) startReward(); else newRound();
 }
@@ -1904,8 +1911,9 @@ function penaltyRound() {
   if (pen.shots === 0) repeatPrompt(); else say('Shoot again!');
 }
 async function shoot(spot, btn) {
-  if (locked) return;
+  if (locked || !pen) return;
   locked = true;
+  const p = pen; // if the child leaves mid-kick, this shot is forgotten
   const dive = C.keeperDive(spot, { firstShot: pen.shots === 0, lastSaved: pen.lastSaved, level: LV() });
   pen.shots++;
   const keeper = $('keeper'), ball = $('pball');
@@ -1918,13 +1926,13 @@ async function shoot(spot, btn) {
   sfx.kick();
   ball.style.transform = `translate(${tx}px,${ty}px) scale(.7) rotate(720deg)`;
   await wait(600);
-  if (current !== 'play') return;
+  if (current !== 'play' || pen !== p) return;
   if (dive === spot) {
     // Saved: the ball bounces back off the goalie's gloves.
     ball.style.transform = `translate(${tx * 0.6}px,${ty * 0.4}px) scale(.85) rotate(-200deg)`;
     pen.lastSaved = true; sfx.nearly();
     await say(rand(['Ooh, the goalie saved it! Try again!', 'What a save! Have another go!']));
-    if (current === 'play') penaltyRound();
+    if (current === 'play' && pen === p) penaltyRound();
     return;
   }
   pen.lastSaved = false; pen.goals++;
@@ -2291,6 +2299,7 @@ async function sprayAt(col) {
   driveTo(col);
   cur.busy = true;
   if (moving) await wait(450);
+  if (fr !== cur || current !== 'play') return; // left the game while driving
   // Spray the lowest fire in this building, or a splash at the windows if there is none.
   const target = cur.active.filter((f) => f.col === col).sort((a, b) => b.floor - a.floor)[0];
   const tx = FX[col], ty = target ? FY[target.floor] + 10 : FY[1];
