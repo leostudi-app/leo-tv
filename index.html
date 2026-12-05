@@ -1603,7 +1603,10 @@ const TRACE_GLYPHS = {
   9: ['M66 32C64 12 34 12 34 34C34 54 64 54 66 34L66 90']
 };
 let trc = null;
-const canTrace = () => (navigator.maxTouchPoints || 0) > 0 || matchMedia('(any-pointer: fine)').matches;
+// TVs (our Fire TV app, Fire TV's Silk browser, other smart TV browsers) get Match the Letters instead: their remotes
+// can pretend to be a pointer, so the touch check alone would wrongly offer tracing.
+const isTv = /LeoTV|AFT[A-Z0-9]|Android ?TV|GoogleTV|SMART-?TV|SmartTV|Tizen|Web0S|webOS.TV|BRAVIA|CrKey|HbbTV/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
+const canTrace = () => !isTv && ((navigator.maxTouchPoints || 0) > 0 || matchMedia('(any-pointer: fine)').matches);
 const isDigit = (g) => /\d/.test(g);
 function tracePrompt(r) { return isDigit(r.glyph) ? `Let's write number ${r.glyph}! Start at the green dot.` : `Let's write the letter ${r.glyph.toUpperCase()}! Start at the green dot.`; }
 function traceRoundStart() {
