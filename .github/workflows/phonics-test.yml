@@ -1,0 +1,37 @@
+name: Phonics voice test
+# Records each letter sound two ways so a grown-up can hear whether the voice says pure sounds.
+on:
+  push:
+    branches: [web]
+    paths: ['voice/phonics_test.py', '.github/workflows/phonics-test.yml']
+  workflow_dispatch:
+concurrency:
+  group: voice
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Record sounds
+        run: |
+          {
+            pip install --quiet piper-tts==1.2.0
+            sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null
+            mkdir -p /tmp/voice && cd /tmp/voice
+            for f in en_GB-semaine-medium.onnx en_GB-semaine-medium.onnx.json; do
+              curl -sSfL -o "$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/semaine/medium/$f"
+            done
+            cd "$GITHUB_WORKSPACE"
+            python voice/phonics_test.py /tmp/voice/en_GB-semaine-medium.onnx poppy
+          } 2>&1 | tee voice/phonics-test-log.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "leo-voice"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice; git commit -m "Phonics voice test" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
