@@ -32,6 +32,9 @@ jobs:
         env:
           NAME: ${{ github.event.client_payload.name }}
         run: |
+          # Safety cap: at most 25 new names a day, so nobody can run through the voice credits by typing made-up names.
+          git fetch -q --unshallow 2>/dev/null || true
+          if [ "$(git log --since='24 hours ago' --oneline -- voice/names-requested.txt | wc -l)" -ge 25 ]; then echo "daily name limit reached"; exit 0; fi
           # Checked again here (letters only, no rude words) before it goes in the list.
           node -e "const {recordableName}=require('./api/_names.js');const n=recordableName(process.env.NAME);if(!n){console.log('refused');process.exit(0)}const fs=require('fs'),f='voice/names-requested.txt';const l=fs.readFileSync(f,'utf8').split('\\n').filter(Boolean);if(!l.includes(n)){l.push(n);fs.writeFileSync(f,l.join('\\n')+'\\n')}console.log('name added')"
       - name: Record clips
