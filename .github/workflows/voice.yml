@@ -1,14 +1,16 @@
 name: Record LEO's voice
 
-# Records one clip per sentence LEO can say (voice/phrases.js) with the Piper neural voice,
-# so devices without a usable speech engine (Fire TV) still hear LEO.
+# Records one clip per sentence LEO can say (voice/phrases.js), so every device hears the same voice.
+# Once voice/eleven-go.txt exists the voice is ElevenLabs (voice/eleven.py, Elizabeth, eleven_v3);
+# before that it is the free Piper voice. Only new sentences are recorded on later runs.
 on:
   push:
-    branches: [web]
-    paths: ['voice/phrases.js', 'core.js', 'kids.js', '.github/workflows/voice.yml', 'voice/record.py', 'voice/say-as.json']
+    branches: [web, voice-eleven]
+    paths: ['voice/eleven-go.txt', 'voice/eleven.py', 'voice/names.js', 'voice/phrases.js', 'core.js', 'kids.js', '.github/workflows/voice.yml', 'voice/record.py', 'voice/say-as.json']
   workflow_dispatch:
-  repository_dispatch:
-    types: [record-name] # a family typed a first name we hadn't recorded (sent by myplaystar.com/api/name)
+  workflow_call: # a family typed a first name we hadn't recorded: myplaystar.com/api/name → main's name-request.yml → here
+    inputs:
+      branch: { type: string, default: web }
 
 concurrency:
   group: voice
@@ -22,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.branch || github.ref_name }}" }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - uses: actions/setup-python@v5
@@ -31,13 +34,27 @@ jobs:
         env:
           NAME: ${{ github.event.client_payload.name }}
         run: |
+          # Safety cap: at most 25 new names a day, so nobody can run through the voice credits by typing made-up names.
+          git fetch -q --unshallow 2>/dev/null || true
+          if [ "$(git log --since='24 hours ago' --oneline -- voice/names-requested.txt | wc -l)" -ge 25 ]; then echo "daily name limit reached"; exit 0; fi
           # Checked again here (letters only, no rude words) before it goes in the list.
           node -e "const {recordableName}=require('./api/_names.js');const n=recordableName(process.env.NAME);if(!n){console.log('refused');process.exit(0)}const fs=require('fs'),f='voice/names-requested.txt';const l=fs.readFileSync(f,'utf8').split('\\n').filter(Boolean);if(!l.includes(n)){l.push(n);fs.writeFileSync(f,l.join('\\n')+'\\n')}console.log('name added')"
       - name: Record clips
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MAX_CHARS: ${{ github.event_name == 'repository_dispatch' && '700' || '125000' }}
         run: |
           set -o pipefail
           {
             node voice/phrases.js > voice/phrases.json
+            if [ -f voice/eleven-go.txt ]; then
+              sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null
+              git config user.name "leo-voice"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              # Elizabeth (ElevenLabs), eleven_v3 - chosen by Leo's dad after comparing with Flash.
+              python3 voice/eleven.py AXdMgz6evoL7OPd7eU12 eleven_v3
+              exit 0
+            fi
             pip install --quiet piper-tts==1.2.0
             sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null
             mkdir -p /tmp/voice && cd /tmp/voice

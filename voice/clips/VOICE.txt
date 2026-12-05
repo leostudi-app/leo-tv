@@ -1,1 +1,1 @@
-en_GB-semaine-medium.onnx/poppy
+elevenlabs/AXdMgz6evoL7OPd7eU12/eleven_v3

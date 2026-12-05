@@ -136,6 +136,12 @@ for (const fn of NAMED) {
 }
 const requested = require('fs').readFileSync(require('path').join(__dirname, 'names-requested.txt'), 'utf8').split('\n').map((t) => t.trim()).filter(Boolean); // added by families at setup
 for (const n of [...new Set(require('./names.js').concat(requested, 'superstar'))]) add(n); // the plain name joins smoothly onto any sentence piece
+// The most popular names (and every name a family has asked for) also get each name line recorded whole,
+// so "Well done, Ava!" flows as one sentence instead of being joined from pieces. names.js lists girls then boys, most popular first.
+const src = require('fs').readFileSync(require('path').join(__dirname, 'names.js'), 'utf8');
+const listed = (from, to) => (src.split(from)[1].split(to)[0].match(/'([^']+)'/g) || []).map((q) => q.slice(1, -1));
+const WHOLE = [...new Set(listed('// Girls', '// Boys').slice(0, 75).concat(listed('// Boys', '// Either').slice(0, 75), requested))];
+for (const fn of NAMED) for (const n of WHOLE) for (const text of [].concat(fn(n))) C.speechParts(text).filter((part) => part.includes(n)).forEach((part) => add(part));
 add('That was a taste! Ask a grown-up to unlock all the games.', 'Hooray! All the games are unlocked!', 'Give it a big flick!');
 
 const seen = new Map();

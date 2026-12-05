@@ -218,6 +218,7 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .unlockp .note.loud{opacity:1;font-size:clamp(20px,3vh,28px);background:#fff3c4;padding:10px 16px;border-radius:16px}
 .codeform{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .codeform input{font:700 clamp(20px,3vh,28px)/1.2 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 16px;border-radius:16px;border:3px solid #0003;width:min(420px,90vw);text-align:center}
+.namenote{margin:0 auto 10px;max-width:520px;text-align:center;font-weight:700;font-size:clamp(14px,2vh,18px);background:#fff6d8;border:2px solid #f1c94b;border-radius:14px;padding:8px 14px;color:#5a4300}
 .unlockpill{font-size:clamp(15px,2.2vh,20px);padding:8px 16px;box-shadow:0 5px 0 #a3222d;margin-right:10px;white-space:nowrap;flex:none}
 .gear{flex:none} /* never squashed by the unlock button */
 #shopRows .row{margin-bottom:12px;row-gap:16px} /* button shadows never cover the line below */
@@ -672,6 +673,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
   <div class="top"><div class="jar" id="homeJar"></div><span class="spacer"></span><button class="big unlockpill" id="homeUnlock" data-nav hidden>&#11088; Unlock<span class="ullong"> all games</span></button>
     <button class="icon gear" id="gear" data-nav aria-label="Grown-ups (hold)"><svg viewBox="0 0 24 24"><path fill="#2b2118" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4L10.6 6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button></div>
   <div class="menu-head"><svg class="leo-mini wave" aria-hidden="true"><use href="#leo"/></svg><h2>Pick a game!</h2></div>
+  <p class="namenote" id="nameNote" role="status" hidden></p>
   <div class="games" id="gameTiles"></div>
   <button class="big blue" id="stickerBtn" data-nav>My friends</button>
 </section>
@@ -3438,7 +3440,8 @@ $('setupForm').addEventListener('submit', (e) => {
 
 /* A name we hadn't recorded: ask for it to be recorded (only the first name is sent), then pick up the clip when it's ready.
    New clips are served straight from the voice store until the next version of the site includes them. */
-const NAME_STORE = 'https://raw.githubusercontent.com/leostudi-app/leo-tv/web/voice/clips/';
+// The voice preview (myplaystar-git-voice-eleven-…) records names on its own branch; everything else uses the live one.
+const NAME_STORE = `https://raw.githubusercontent.com/leostudi-app/leo-tv/${/-git-voice-eleven-/.test(location.hostname) ? 'voice-eleven' : 'web'}/voice/clips/`;
 const PENDING_KEY = 'myplaystar.pendingName';
 function requestName(name) {
   writeJson(PENDING_KEY, { name, since: Date.now() });
@@ -3447,8 +3450,30 @@ function requestName(name) {
 }
 function watchForName() {
   const pend = readJson(PENDING_KEY, null);
-  if (!SHOP || !pend || pend.name !== N) return;
+  const note = $('nameNote');
+  if (!SHOP || !pend || pend.name !== N) { note.hidden = true; return; }
+  if (Date.now() - pend.since > 30 * 60000) { note.hidden = true; return; } // gave up: they'll keep hearing "superstar"
   const key = C.clipKey(N), url = NAME_STORE + key + '.mp3';
+  note.textContent = `\u{1F399}\uFE0F Getting ${N}'s name ready to say out loud. It takes about 2 minutes.`;
+  note.hidden = false;
+  const ready = () => {
+    try { localStorage.removeItem(PENDING_KEY); } catch (e) { console.warn('[star] could not clear pending name', e); }
+    note.textContent = `\u2B50 ${N}'s name is ready!`;
+    setTimeout(() => { note.hidden = true; }, 6000);
+  };
+  // The whole sentences with the name in ("Well done, Ava!") are recorded too: pick them up from the voice store's list.
+  const addSentences = async () => {
+    try {
+      const r = await fetch(NAME_STORE.replace('clips/', 'manifest.json'), { cache: 'no-store' });
+      if (!r.ok) return;
+      const keys = await r.json();
+      const mine = new Set();
+      [`Hello ${N}! Pick a game!`, `Well done, ${N}!`, `You're a superstar, ${N}!`, `Wow! You finished the game, ${N}! Open your surprise!`,
+        `Hey, hey, it's ${N}!`, `${N}, you're a superstar!`, `Merry Christmas, ${N}!`, `Happy birthday dear ${N}`]
+        .forEach((t) => C.speechParts(t).forEach((part) => { if (part.includes(N)) mine.add(C.clipKey(part)); }));
+      keys.filter((k) => mine.has(k) && !(clipSet && clipSet.has(k))).forEach((k) => { extraClips.set(k, NAME_STORE + k + '.mp3'); if (clipSet) clipSet.add(k); });
+    } catch (e) { console.warn('[star] could not fetch the name sentences', e); }
+  };
   const tryNow = async () => {
     if (clipSet && clipSet.has(key)) return true;
     try {
@@ -3456,13 +3481,15 @@ function watchForName() {
       if (!r.ok) return false;
       extraClips.set(key, url);
       if (clipSet) clipSet.add(key);
+      await addSentences();
       return true;
-    } catch (e) { return false; }
+    } catch (e) { console.warn('[star] name check failed', e); return false; }
   };
   let tries = 0;
   const loop = async () => {
-    if (await tryNow()) return;
-    if (++tries < 40) setTimeout(loop, 30000); // keep checking for up to 20 minutes
+    if (await tryNow()) { ready(); return; }
+    if (++tries < 40) setTimeout(loop, 20000); // keep checking for up to about 13 minutes
+    else note.hidden = true;
   };
   setTimeout(loop, 2000);
 }
