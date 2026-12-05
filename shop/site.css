@@ -87,7 +87,7 @@ section.sky a{color:#fff}
 @media (max-width:860px){.price{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:26px;padding:28px;box-shadow:0 10px 0 #0000001a;border:4px solid var(--gold)}
 .amount{font:800 64px/1 "Baloo 2",sans-serif}
-.amount small{font-size:20px;color:var(--muted);font-weight:600}
+.amount small{font-size:20px;color:var(--muted);font-weight:600;white-space:nowrap;display:inline-block} /* "one-off, 3 children" stays together, moving under the price as one line if it doesn't fit */
 .card .btn{width:100%;margin-top:12px}
 .gift{background:var(--gold2);border-radius:26px;padding:28px}
 .alert{background:#ffe1e3;border:2px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 18px}
