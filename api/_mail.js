@@ -13,7 +13,7 @@ async function sendCodeEmail({ to, code, gift, kind = 'main', children = 1, site
   <p style="font:bold 26px/1.2 ui-monospace,Menlo,monospace;letter-spacing:2px;background:#fff3c4;border:2px dashed #f28c28;border-radius:14px;padding:14px;text-align:center">${esc(code)}</p>
   ${gift ? `<p><a href="${esc(giftUrl)}" style="display:inline-block;background:#ffc93c;color:#2b2118;font-weight:bold;padding:12px 20px;border-radius:999px;text-decoration:none">Print the gift card</a></p>` : `<p><a href="${esc(play)}" style="display:inline-block;background:#e63946;color:#fff;font-weight:bold;padding:12px 20px;border-radius:999px;text-decoration:none">Play now</a></p>`}
   ${kind === 'addon' ? `<p><b>To use it:</b> open My Play Star, go to the grown-ups area (the gear), choose <b>Add a child</b>, then <b>I have a code</b>, and type the code.</p>` : `<p><b>On the TV, tablet or phone:</b> go to <b>${esc(site.replace(/^https?:\/\//, ''))}/play</b>, set up the child's name and host, then choose <b>&#11088; Unlock all games</b>, then <b>I have a code</b>, and type the code.</p>`}
-  <p>The code works on every device in your home. Keep this email safe.</p>
+  <p>The code works on up to 5 devices in your home: TV, tablets and phones. Keep this email safe.</p>
   <p style="color:#6b5f55;font-size:13px">Questions? Just reply to this email.</p>
 </div>`;
   const text = `Thank you!\n\nYour My Play Star unlock code: ${code}\n\nGo to ${site}/play, set up the child, choose "Unlock all games", then "I have a code", and type the code.${gift ? `\n\nPrint the gift card: ${giftUrl}` : ''}\n`;

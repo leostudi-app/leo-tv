@@ -3,6 +3,7 @@
 const { stripe, sendJson, siteUrl } = require('./_stripe');
 const { orderFromSession } = require('./_order');
 const { FROM } = require('./_mail');
+const { codeKey, resetToken } = require('./_devices');
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -17,10 +18,11 @@ module.exports = async (req, res) => {
   try {
     const list = await stripe('checkout/sessions', { query: { 'customer_details[email]': email, limit: 20 } });
     const paid = (list.data || []).filter((s) => s.payment_status === 'paid');
-    const codes = [];
+    const codes = [], resets = [];
     for (const s of paid) {
       const o = await orderFromSession(s);
       codes.push(`${o.code} (${o.kind === 'addon' ? `adds ${o.children} more ${o.children === 1 ? 'child' : 'children'}` : `${o.children} ${o.children === 1 ? 'child' : 'children'}`})`);
+      const k = codeKey(o.code, process.env.LICENCE_SECRET); resets.push({ code: o.code, k, t: resetToken(k, process.env.LICENCE_SECRET) });
     }
     if (codes.length) {
       const site = siteUrl(req);
@@ -30,6 +32,8 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           from: FROM(), to: email, subject: 'Your My Play Star unlock code',
           html: `<p>Here ${codes.length > 1 ? 'are your codes' : 'is your code'} for My Play Star:</p>${codes.map((c) => `<p style="font-size:22px;font-weight:bold;letter-spacing:2px">${esc(c)}</p>`).join('')}<p>Open <a href="${esc(site)}/play">${esc(site.replace('https://', ''))}/play</a>, then Grown-ups → Unlock, and type the code in.</p>`
+            + `<p><b>Changed devices?</b> Each code works on up to 5 devices. If it says it's already in use on 5, free them all up here (devices already unlocked keep working):</p>`
+            + resets.map((r) => `<p><a href="${esc(site)}/api/reset-devices?k=${r.k}&amp;t=${r.t}">Free up the devices for ${esc(r.code)}</a></p>`).join('')
         })
       });
       if (!r.ok) console.error('[lost-code] email failed', r.status);

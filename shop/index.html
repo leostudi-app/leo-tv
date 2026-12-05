@@ -181,7 +181,7 @@
           <li>Brothers and sisters £4.99 each, now or later</li>
           <li>Their name, their host, their birthday party</li>
           <li>The prize wheel and every reward</li>
-          <li>TV, tablet, phone and computer</li>
+          <li>Up to 5 devices: TV, tablet, phone and computer</li>
           <li>No subscription, no adverts, no YouTube, no chat</li>
         </ul>
         <a class="btn" id="buyBtn" href="/api/checkout?children=1">Buy now: £19.99</a>
@@ -219,7 +219,8 @@
     <details><summary>Is it a subscription?</summary><p>No. You pay £19.99 once and keep it. Updates and new games are included.</p></details>
     <details><summary>What ages is it for?</summary><p>3 to 9. Pick Little (3 to 5), Middle (5 to 7) or Big (7 to 9) when you set it up, and change it any time in the grown-ups area.</p></details>
     <details><summary>Will the host say my child's name?</summary><p>Yes, out loud. Over 1,000 names are ready to go. If yours is new to us, the host learns it within a couple of minutes of setting up, and says "superstar" until then.</p></details>
-    <details><summary>Can I use it on more than one device?</summary><p>Yes. Type the same unlock code on your TV, tablet and phone. Each device keeps its own progress.</p></details>
+    <details><summary>Can I use it on more than one device?</summary><p>Yes. Your unlock code works on up to 5 devices in your home, so the TV, tablets and phones are all covered. Each device keeps its own progress.</p></details>
+    <details><summary>What if I change my device?</summary><p>Easy. On the device you're finished with, open the grown-ups area and choose <b>Remove this device</b>, then type your code on the new one. Lost or broken the old one? Use <a href="#lost">I've lost my code</a> below: the email has a link that frees up all 5 places, and devices that are already unlocked carry on working.</p></details>
     <details><summary>What about brothers and sisters?</summary><p>Each child gets their own name, host, level and progress, and picks themselves on a "Who's playing?" screen. The first child is £19.99 and each brother or sister is £4.99. Choose how many when you buy, or add one later from the grown-ups area.</p></details>
     <details><summary>Does it need the internet?</summary><p>To open it and to unlock it, yes. Once it's loaded it plays happily even if the connection is patchy.</p></details>
     <details><summary>Can I get a refund?</summary><p>Because it's digital and starts straight away, the usual 14-day cancellation right ends once you use the unlock code. If something doesn't work on your device, email us and we'll put it right or refund you.</p></details>
@@ -294,6 +295,8 @@ document.querySelectorAll('.kidcount button').forEach((b) => b.addEventListener(
 }));
 // Checkout not switched on yet (the API sends people back here).
 if (/[?&]checkout=unavailable/.test(location.search)) document.getElementById('payDown').hidden = false;
+// Links to the lost-code question open it as well as scrolling to it
+document.querySelectorAll('a[href="#lost"]').forEach((l) => l.addEventListener('click', () => { document.getElementById('lost').open = true; }));
 // Lost code
 document.getElementById('lostForm').addEventListener('submit', async (e) => {
   e.preventDefault();

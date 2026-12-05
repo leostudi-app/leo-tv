@@ -897,7 +897,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
     <label>Rounds per game (prize at the end) <input id="setStars" data-nav type="number" min="3" max="10" inputmode="numeric"></label>
     <div id="shopRows" hidden>
       <div class="row"><span class="note" id="shopChild"></span><button type="button" class="big blue" id="shopChange" data-nav>Edit child</button><button type="button" class="big blue" id="shopSwitch" data-nav hidden>Switch child</button><button type="button" class="big blue" id="shopAdd" data-nav>Add a child</button></div>
-      <div class="row"><span class="note" id="shopLicence"></span><button type="button" class="big blue" id="shopUnlock" data-nav>Unlock</button></div>
+      <div class="row"><span class="note" id="shopLicence"></span><button type="button" class="big blue" id="shopUnlock" data-nav>Unlock</button><button type="button" class="big blue" id="shopRemove" data-nav hidden>Remove this device</button></div>
     </div>
     <label id="videoRow">Prize videos, one YouTube link per line (video 1 plays after game 1, and so on)
       <textarea id="setVideos" data-nav placeholder="https://www.youtube.com/watch?v=..."></textarea>
@@ -3599,12 +3599,23 @@ function showUnlock(gameId, addChild = false) {
   show('unlock');
   if (g) say('That was a taste! Ask a grown-up to unlock all the games.');
 }
+/* Each device gets a random id (kept on the device), so a code can be limited to 5 devices. No personal data. */
+const DEVICE_KEY = 'myplaystar.device';
+function deviceId() {
+  let id = null;
+  try { id = localStorage.getItem(DEVICE_KEY); } catch (e) { console.warn('[star] device id read', e); }
+  if (!id || !/^[A-Za-z0-9-]{8,64}$/.test(id)) {
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Array.from({ length: 4 }, () => Math.random().toString(36).slice(2, 10)).join('-');
+    try { localStorage.setItem(DEVICE_KEY, id); } catch (e) { console.warn('[star] device id save', e); }
+  }
+  return id;
+}
 async function redeem(raw) {
   const code = String(raw || '').trim();
   if (!code) { $('codeMsg').textContent = 'Type the code from your email or gift card.'; return; }
   $('codeMsg').textContent = 'Checking…';
   try {
-    const r = await fetch('/api/redeem', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+    const r = await fetch('/api/redeem', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device: deviceId() }) });
     const d = await r.json().catch(() => ({}));
     if (!d.ok) { $('codeMsg').textContent = d.error || "That code doesn't look right. Check it and try again."; return; }
     if (d.kind === 'addon') {
@@ -3774,11 +3785,23 @@ function renderShopBits() {
   const lic = licence();
   $('shopLicence').textContent = lic ? `Unlocked (${lic.code}) for ${childSlots()} ${childSlots() === 1 ? 'child' : 'children'}` : 'Free taste: each game stops after its first star';
   $('shopUnlock').hidden = !!lic;
+  $('shopRemove').hidden = !lic;
 }
 $('shopChange').addEventListener('click', () => { renderSetup(false); show('setup'); });
 $('shopSwitch').addEventListener('click', () => { renderWho(); show('start'); });
 $('shopAdd').addEventListener('click', startAddChild);
 $('shopUnlock').addEventListener('click', () => showUnlock(null));
+// Free this device's place on the code (e.g. before passing on an old tablet). The games lock again here.
+$('shopRemove').addEventListener('click', async () => {
+  const lic = licence(); if (!lic) return;
+  if (!(await ask('Remove the unlock code from this device? The games here go back to the free taste, and the code can be used on another device instead.'))) return;
+  try {
+    const codes = [lic.code, ...extraCodes().map((x) => x.code)];
+    await Promise.all(codes.map((code) => fetch('/api/release', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device: deviceId() }) })));
+  } catch (e) { console.warn('[star] release failed', e); }
+  try { localStorage.removeItem(LICENCE_KEY); localStorage.removeItem(MORE_KEY); } catch (e) { console.warn('[star] licence clear', e); }
+  renderMenu(); renderShopBits();
+});
 if (SHOP) {
   $('shopRows').hidden = false; $('videoRow').hidden = true;
   renderShopBits();

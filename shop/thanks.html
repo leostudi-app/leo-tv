@@ -15,7 +15,7 @@
   <div id="loading"><h1>Just a moment…</h1><p class="muted">Getting your unlock code.</p></div>
   <div id="done" hidden>
     <h1>Thank you! &#11088;</h1>
-    <p id="intro">Here's your unlock code. <b>Keep it safe.</b> It works on every TV, tablet and phone in your home.</p>
+    <p id="intro">Here's your unlock code. <b>Keep it safe.</b> It works on up to 5 devices in your home: TV, tablets and phones.</p>
     <p class="muted" id="emailed" hidden>We've also emailed it to you.</p>
     <div class="codebox" id="code"></div>
     <div class="ctas">
@@ -53,7 +53,7 @@
         if (d.kind === 'addon') {
           document.getElementById('intro').innerHTML = `Here's your code to add <b>${d.children} more ${d.children === 1 ? 'child' : 'children'}</b>. Open My Play Star, go to the grown-ups area (the gear), choose <b>Add a child</b>, then <b>I have a code</b>.`;
           document.getElementById('playHere').hidden = true; document.getElementById('tvSteps').hidden = true;
-        } else if (d.children > 1) document.getElementById('intro').innerHTML = `Here's your unlock code for <b>${d.children} children</b>. <b>Keep it safe.</b> It works on every TV, tablet and phone in your home.`;
+        } else if (d.children > 1) document.getElementById('intro').innerHTML = `Here's your unlock code for <b>${d.children} children</b>. <b>Keep it safe.</b> It works on up to 5 devices in your home: TV, tablets and phones.`;
         document.getElementById('playHere').href = `/play?code=${encodeURIComponent(d.code)}`;
         if (d.emailed) document.getElementById('emailed').hidden = false;
         if (d.gift) { const g = document.getElementById('giftLink'); g.hidden = false; g.href = `/gift?code=${encodeURIComponent(d.code)}`; }
