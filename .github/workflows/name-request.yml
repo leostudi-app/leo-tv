@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   record:
-    uses: leostudi-app/leo-tv/.github/workflows/voice.yml@voice-eleven
-    with: { branch: voice-eleven }
+    uses: leostudi-app/leo-tv/.github/workflows/voice.yml@web
+    with: { branch: web }
     secrets: inherit
