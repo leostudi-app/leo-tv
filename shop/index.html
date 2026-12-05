@@ -69,12 +69,12 @@
     <h2>24 games at every age, three levels</h2>
     <p class="lede">Proper learning, dressed up as play. Every game grows with your child: the same game is gentler at 3 and genuinely tricky at 9.</p>
     <div class="gallery">
-      <figure class="shot"><img src="/shop/img/tv-menu.jpg" alt="The game menu with 18 colourful game tiles" loading="lazy"><figcaption><b>Pick a game</b>Big tiles made for a TV remote or little fingers. The host reads each name out.</figcaption></figure>
-      <figure class="shot"><img src="/shop/img/tv-space.jpg" alt="Space Trip: find Neptune among three planets" loading="lazy"><figcaption><b>Space Trip</b>Find the planets, then fly the rocket there. At the Big level, it's real planet facts.</figcaption></figure>
-      <figure class="shot"><img src="/shop/img/tv-spell.jpg" alt="Spell It: tap the letters H, A, T in order" loading="lazy"><figcaption><b>Spell It and First Letters</b>From "cat" with the letters to copy, up to "rainbow" and "castle".</figcaption></figure>
-      <figure class="shot"><img src="/shop/img/tv-race.jpg" alt="Race Day: three cars on a race track" loading="lazy"><figcaption><b>Race Day</b>Jump the cones at the right moment to win. Timing and focus.</figcaption></figure>
-      <figure class="shot"><img src="/shop/img/tv-hide.jpg" alt="Hide and seek: a puppy peeks out from behind a tree" loading="lazy"><figcaption><b>Hide and Seek</b>Spot who's hiding. Small peeks for little ones, a clue for older ones.</figcaption></figure>
-      <figure class="shot"><img src="/shop/img/tv-wheel.jpg" alt="The prize wheel with six reward slices" loading="lazy"><figcaption><b>The prize wheel</b>Every finished game wins a spin: dance party, toy box, dress-up, funny clips, or a new piece for their world.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-menu.jpg" alt="The game menu with colourful game tiles" loading="lazy"><figcaption><b>Pick a game</b>Big tiles made for a TV remote or little fingers. The host reads each name out.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-space.jpg" alt="Space Trip: find Neptune among three planets" loading="lazy"><figcaption><b>Space Trip</b>Find the planets, then fly the rocket there. At the Big level, it's real planet facts.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-spell.jpg" alt="Spell It: tap the letters H, A, T in order" loading="lazy"><figcaption><b>Spell It and First Letters</b>From "cat" with the letters to copy, up to "rainbow" and "castle".</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-race.jpg" alt="Race Day: three cars on a race track" loading="lazy"><figcaption><b>Race Day</b>Jump the cones at the right moment to win. Timing and focus.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-hide.jpg" alt="Hide and seek: a puppy peeks out from behind a tree" loading="lazy"><figcaption><b>Hide and Seek</b>Spot who's hiding. Small peeks for little ones, a clue for older ones.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-wheel.jpg" alt="The prize wheel with six reward slices" loading="lazy"><figcaption><b>The prize wheel</b>Every finished game wins a spin: dance party, toy box, dress-up, funny clips, or a new piece for their world.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -111,7 +111,7 @@
         <li><b>Controllers:</b> a TV remote, a PlayStation or Xbox controller, a keyboard or touch.</li>
       </ul>
     </div>
-    <figure class="shot"><img src="/shop/img/phone-letters.jpg" alt="First Letters on a phone: which letter does the word start with?" loading="lazy" style="aspect-ratio:auto;max-height:520px;object-fit:contain;background:#5fb0ff"><figcaption><b>On a phone or tablet</b>The same games, laid out for touch.</figcaption></figure>
+    <figure class="shot"><img width="780" height="1688" src="/shop/img/phone-letters.jpg" alt="First Letters on a phone: which letter does the word start with?" loading="lazy" style="aspect-ratio:auto;max-height:520px;object-fit:contain;background:#5fb0ff"><figcaption><b>On a phone or tablet</b>The same games, laid out for touch.</figcaption></figure>
   </div>
 </section>
 
@@ -196,6 +196,13 @@ document.querySelectorAll('.hostpicks button').forEach((b) => b.addEventListener
   document.querySelectorAll('.hostpicks button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   document.getElementById('heroHost').setAttribute('href', `/shop/hosts.svg#host-${b.dataset.host}`);
 }));
+// Arriving from the game's Unlock button (/#price): land on the price card, even after pictures above it load.
+if (location.hash === '#price') {
+  const go = () => document.getElementById('price').scrollIntoView({ block: 'start' });
+  let moved = false; addEventListener('touchstart', () => { moved = true; }, { once: true, passive: true }); addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
+  [0, 300, 900].forEach((t) => setTimeout(() => { if (!moved) go(); }, t));
+  addEventListener('load', () => { if (!moved) go(); });
+}
 // How many children: price and checkout links follow the choice.
 document.querySelectorAll('.kidcount button').forEach((b) => b.addEventListener('click', () => {
   const n = Number(b.dataset.kids), total = (19.99 + 4.99 * (n - 1)).toFixed(2);
