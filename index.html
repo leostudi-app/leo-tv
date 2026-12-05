@@ -3649,7 +3649,8 @@ async function redeem(raw) {
     $('codeMsg').textContent = `Unlocked for ${d.children} ${d.children === 1 ? 'child' : 'children'}! Every game is yours.`;
     renderMenu(); renderShopBits(); confetti(); sfx.fanfare();
     await say('Hooray! All the games are unlocked!');
-    if (current === 'unlock') goHome();
+    // Straight from the thanks page there's no child yet, so set one up before playing.
+    if (current === 'unlock') { if (SHOP && K.needsSetup) { renderSetup(); show('setup'); } else goHome(); }
   } catch (e) {
     console.warn('[star] redeem failed', e);
     $('codeMsg').textContent = "Couldn't check the code. Is the internet on?";
