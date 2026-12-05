@@ -126,6 +126,36 @@
       "dest": "/index.html"
     },
     {
+      "src": "/manifest.webmanifest",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|\\.app|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/kids/shop/manifest.webmanifest"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|\\.app|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/kids/shop/apple-touch-icon.png"
+    },
+    {
+      "src": "/icon.svg",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|\\.app|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/kids/shop/icon.svg"
+    },
+    {
       "src": "/thanks",
       "has": [
         {
