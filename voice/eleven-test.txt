@@ -1,3 +1,27 @@
+Hello
+Leo
+Pick a game!
+Can you find number 1?
+Can you find number 2?
+Can you find number 3?
+Can you find number 4?
+Can you find number 5?
+That's number 1.
+That's number 2.
+That's number 3.
+That's number 4.
+That's number 5.
+Brilliant!
+Well done,
+Amazing!
+You're a superstar,
+Fantastic!
+Yes!
+Great job!
+Ooh, nearly!
+Wow!
+You finished the game,
+Open your surprise!
 Hello Leo!
 Well done, Leo!
 You're a superstar, Leo!

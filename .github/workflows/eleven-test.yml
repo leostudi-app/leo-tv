@@ -2,7 +2,7 @@ name: ElevenLabs voice test
 # voice-test branch only: records the few lines in voice/eleven-test.txt with ElevenLabs.
 on:
   push:
-    branches: [voice-test]
+    branches: [voice-test, voice-flash]
     paths: ['voice/eleven-test.txt', 'voice/eleven_test.py', '.github/workflows/eleven-test.yml']
   workflow_dispatch:
 concurrency:

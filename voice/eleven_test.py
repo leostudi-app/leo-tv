@@ -5,7 +5,7 @@ import json, os, subprocess, sys, urllib.request, urllib.error
 
 VOICE = sys.argv[1]               # ElevenLabs voice id (Elizabeth)
 KEY = os.environ['ELEVENLABS_API_KEY']
-MODELS = ['eleven_v3', 'eleven_multilingual_v2']   # best first; fall back if the API doesn't offer it
+MODELS = ['eleven_flash_v2_5']   # the cheaper model (half the credits), to compare with eleven_v3
 phrases = {p['text']: p for p in json.load(open('voice/phrases.json'))}
 lines = [l.strip() for l in open('voice/eleven-test.txt') if l.strip()]
 
