@@ -19,7 +19,16 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 6 30-27-15-27 15 6-30L7 37l30-4z" fill="#ffc93c" stroke="#e0a400" stroke-width="4" stroke-linejoin="round"/></svg>My Play Star</a>
-    <nav><a class="plain" href="#games">Games</a><a class="plain" href="#tv">On your TV</a><a class="plain" href="#faq">Questions</a><a class="btn small" href="/play">Try it free</a></nav>
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">&#9776;</span> Menu</button>
+    <nav id="menu" aria-label="Sections">
+      <a class="plain" href="#how">How it works</a>
+      <a class="plain" href="#games">Games</a>
+      <a class="plain" href="#story">Our story</a>
+      <a class="plain" href="#tv">Set up on your TV</a>
+      <a class="plain" href="#price">Price</a>
+      <a class="plain" href="#faq">Questions</a>
+      <a class="btn small" href="/play">Try it free</a>
+    </nav>
   </div>
 </header>
 
@@ -69,7 +78,7 @@
   </div>
 </section>
 
-<section>
+<section id="how">
   <div class="wrap">
     <h2>How it works</h2>
     <div class="steps">
@@ -130,17 +139,17 @@
         <li><b>Controllers:</b> a TV remote, a PlayStation or Xbox controller, a keyboard or touch.</li>
       </ul>
     </div>
-    <figure class="shot"><img width="780" height="1688" src="/shop/img/phone-trace.jpg" alt="Letter Tracing on a phone: follow the green dot to write the letter a" loading="lazy" style="aspect-ratio:auto;max-height:520px;object-fit:contain;background:#5fb0ff"><figcaption><b>On a phone or tablet</b>The same games, laid out for touch, plus Letter Tracing with a finger.</figcaption></figure>
+    <figure class="shot"><img width="780" height="1688" src="/shop/img/phone-trace.jpg" alt="Letter Tracing on a phone: follow the green dot to write the letter a" loading="lazy" style="aspect-ratio:780/1688;width:auto;max-width:100%;height:520px;max-height:70vh;object-fit:contain;margin:0 auto;background:#5fb0ff"><figcaption><b>On a phone or tablet</b>The same games, laid out for touch, plus Letter Tracing with a finger.</figcaption></figure>
   </div>
 </section>
 
-<section class="story">
+<section class="story" id="story">
   <div class="wrap storyw">
     <div class="storyart" aria-hidden="true"><svg viewBox="0 -16 200 246"><use href="/shop/hosts.svg#host-lion"/></svg><span>LEO</span></div>
     <div>
       <h2>Made by a dad, for his son</h2>
-      <p class="lede">My Play Star began as a game I built for my son, Leo. He was learning his numbers and shapes and loved puzzles, and I wanted something he could play on our TV that felt made just for him, with no adverts, no YouTube rabbit holes and no monthly fee.</p>
-      <p class="lede">The bit he loves most is hearing his host say his name. Now every child can have their own.</p>
+      <p class="lede">My Play Star began as a game I built for my son, Leo. He was learning his numbers and shapes and loved puzzles, and I wanted something he could play on our TV that felt made just for him, with no adverts and no monthly fee.</p>
+      <p class="lede">The parts he loves most are hearing his host say his name and spinning the prize wheel after finishing a game. Now every child can have their own.</p>
       <p class="sig">Liam, Leo's dad</p>
     </div>
   </div>
@@ -232,6 +241,18 @@ document.querySelectorAll('.hostpicks button').forEach((b) => b.addEventListener
   document.querySelectorAll('.hostpicks button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   document.getElementById('heroHost').setAttribute('href', `/shop/hosts.svg#host-${b.dataset.host}`);
 }));
+// Menu: a drop-down on phones and small screens; closes when a section is picked.
+const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+  setMenu(false);
+  const t = a.hash && document.querySelector(a.hash); if (!t) return;
+  // Pictures loading on the way can move the page: settle on the section once the scroll has finished.
+  [900, 1800].forEach((ms) => setTimeout(() => { const y = t.getBoundingClientRect().top; if (Math.abs(y - 84) > 30) t.scrollIntoView({ block: 'start' }); }, ms));
+}));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', (e) => { if (menu.classList.contains('open') && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
 // Gameplay video: plays silently on its own (unless motion is reduced); the button turns the sound on from the start.
 const demo = document.getElementById('demo'), soundBtn = document.getElementById('sound');
 // Phones get the portrait recording in a phone frame; bigger screens the TV one.

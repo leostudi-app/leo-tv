@@ -22,9 +22,21 @@ img{max-width:100%;display:block}
 .top .wrap{display:flex;align-items:center;gap:14px;height:64px}
 .brand{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;color:var(--ink);text-decoration:none}
 .brand svg{width:34px;height:34px}
+.top .wrap{position:relative}
 .top nav{margin-left:auto;display:flex;gap:18px;align-items:center}
-.top nav a.plain{color:var(--ink);text-decoration:none;font-weight:600}
-@media (max-width:720px){.top nav a.plain{display:none}}
+.top nav a.plain{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.top nav a.plain:hover{color:var(--red)}
+.menubtn{display:none;margin-left:auto;border:2px solid #0000001f;background:#fff;border-radius:999px;font:700 16px system-ui,sans-serif;color:var(--ink);padding:8px 16px;cursor:pointer}
+.menubtn span{font-size:18px;margin-right:2px}
+@media (max-width:1100px){
+  .menubtn{display:inline-flex;align-items:center;gap:6px}
+  .top nav{display:none;position:absolute;top:64px;right:12px;left:12px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px #0000002e}
+  .top nav.open{display:flex}
+  .top nav a.plain{padding:13px 14px;border-radius:12px;font-size:18px}
+  .top nav a.plain:hover{background:var(--gold2);color:var(--ink)}
+  .top nav .btn{margin:8px 4px 4px}
+}
+@media (min-width:560px) and (max-width:1100px){.top nav{left:auto;width:320px}}
 /* Hero */
 .hero{background:radial-gradient(circle at 75% 35%,#ffe58f,var(--gold) 60%);padding:46px 0 64px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -160,3 +172,4 @@ img[width][height]{height:auto}
 .minicard code{display:inline-block;background:#fff;border-radius:10px;padding:6px 10px;font:800 14px ui-monospace,Menlo,monospace;letter-spacing:1px;white-space:nowrap}
 .mhosts{display:grid;gap:4px}.mhosts svg{width:100%;height:auto}
 @media (max-width:560px){.subj{padding:14px;font-size:15px;line-height:1.45}.subj b{font-size:19px;line-height:1.15;margin-bottom:4px}.subjects{gap:10px}}
+#tv .shot{background:linear-gradient(#5fb0ff,#2a7de1)}#tv .shot figcaption{background:#fff}
