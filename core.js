@@ -49,7 +49,8 @@
     { id: 'colours', name: 'Colours', types: ['colour'] }, // Little and Middle
     { id: 'clock', name: 'Tell the Time', types: ['clock'] }, // Middle and Big
     { id: 'coins', name: 'Coin Shop', types: ['coins'] }, // Middle and Big
-    { id: 'trace', name: 'Letter Tracing', types: ['trace'] } // touch screens only
+    { id: 'trace', name: 'Letter Tracing', types: ['trace'] }, // touch screens only
+    { id: 'rhyme', name: 'Rhyme Time', types: ['rhyme'] } // Little
   ];
 
   // Shape Builder: each picture is built layer by layer; every layer is one shape in one colour.
@@ -524,6 +525,7 @@
       case 'colour': return colourRound(levelOf(state), rng);
       case 'clock': return clockRound(levelOf(state), rng);
       case 'coins': return coinRound(levelOf(state), rng);
+      case 'rhyme': return rhymeRound(levelOf(state), rng);
       default:
         throw new Error(`Unknown round type: ${type}`);
     }
@@ -554,7 +556,7 @@
   // Menu order, grouped by kind of game (rows of 6 on TV, 3 on phones). GAMES keeps its order so each game keeps its prize video.
   const MENU = ['balloons', 'goal', 'count', 'order', 'more', 'pattern', // numbers
     'clock', 'coins', // time and money
-    'letters', 'spell', 'trace', // letters
+    'letters', 'spell', 'trace', 'rhyme', // letters and sounds
     'shapes', 'puzzle', 'build', 'colours', // shapes and colours
     'oddone', 'jigsaw', 'pairs', 'tune', // thinking, memory and music
     'animals', 'planets', 'hide', 'fire', 'race', 'penalty']; // the world around us, adventures
@@ -864,11 +866,23 @@
   /* ---------- More games: Odd One Out, What Comes Next?, More or Less, Colours, Tell the Time, Coin Shop, Letter Tracing ---------- */
   const pick = (list, rng) => list[Math.floor(rng() * list.length)];
   // Ages each game suits. Games not listed show at every level.
-  const GAME_LEVELS = { colours: [1, 2], clock: [2, 3], coins: [2, 3] };
+  const GAME_LEVELS = { colours: [1], rhyme: [1], clock: [2, 3], coins: [2, 3] }; // 24 games at every level
   /** The menu for a level: every game that suits that age, in menu order. */
   function gamesForLevel(level) {
     const lv = clampLevel(level);
     return MENU.filter((id) => !GAME_LEVELS[id] || GAME_LEVELS[id].includes(lv));
+  }
+
+
+  // Rhyme Time: which picture rhymes with this one? Every word has a picture (WORD_ART).
+  const RHYMES = [['cat', 'hat', 'bat'], ['dog', 'log', 'frog'], ['sun', 'bun'], ['pan', 'van', 'fan'], ['box', 'fox'], ['bee', 'tree', 'key'],
+    ['cake', 'snake'], ['goat', 'boat', 'coat'], ['sock', 'clock'], ['ear', 'deer'], ['house', 'mouse'], ['hen', 'pen'], ['jet', 'net'],
+    ['zip', 'ship'], ['egg', 'leg'], ['car', 'star']];
+  function rhymeRound(level, rng = Math.random) {
+    const lv = clampLevel(level), n = LEVEL_SPEC[lv].options;
+    const group = pick(RHYMES, rng), [word, target] = shuffle(group, rng);
+    const others = shuffle(RHYMES.filter((g) => g !== group).flat(), rng).slice(0, n - 1);
+    return { type: 'rhyme', skill: 'thinking', word, target, options: shuffle([target, ...others], rng), noStats: true, key: `rhy:${word}` };
   }
 
   // Odd One Out: n-1 pictures from one group and one from another. Every word has a picture (WORD_ART).
@@ -1088,6 +1102,6 @@
     addStar, claimReward, takeNextVideo, videoForGame, isValidPin, checkPin,
     GAME_LEVELS, gamesForLevel, ODD_GROUPS, oddOneRound, PATTERN_COLOURS, PATTERN_SHAPES, patternRound, MORE_THINGS, moreLessRound,
     COLOUR_NAMES, COLOUR_THINGS, MIXES, colourRound, timeWords, clockRound, COINS, SHOP_THINGS, coinsSum, coinsFor, coinRound,
-    TRACE_LETTERS, TRACE_DIGITS, traceRound, ADVENT, adventDay, openAdventDoor, openedDoors, dayKey, logStar, weekSummary
+    TRACE_LETTERS, TRACE_DIGITS, traceRound, RHYMES, rhymeRound, ADVENT, adventDay, openAdventDoor, openedDoors, dayKey, logStar, weekSummary
   };
 });

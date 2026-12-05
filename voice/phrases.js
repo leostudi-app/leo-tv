@@ -117,6 +117,8 @@ for (let p = 1; p <= 80; p++) add(`That makes ${p}p.`);
 for (const c of C.COINS) add(`That's ${c}p.`);
 for (const l of C.TRACE_LETTERS) add(`Let's write the letter ${l.toUpperCase()}!`, `You wrote the letter ${l.toUpperCase()}!`);
 for (const d of C.TRACE_DIGITS) add(`Let's write number ${d}!`, `You wrote number ${d}!`);
+for (const g of C.RHYMES) for (const w of g) { add(`Which one rhymes with ${w}?`); for (const t of g) if (t !== w) add(`Yes! ${cap(w)} and ${t} rhyme!`); }
+add("That one doesn't rhyme.");
 // Advent calendar
 named((n) => [`Merry Christmas, ${n}!`]);
 C.ADVENT.forEach(([, name], i) => add(`Can you find door number ${i + 1}?`, `That door opens on day ${i + 1}.`, `Door ${i + 1}!`, `It's ${name}!`));

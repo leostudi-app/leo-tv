@@ -126,8 +126,8 @@ test('loadState survives corrupt storage and keeps new defaults', () => {
 });
 
 test('every game maps rounds to valid round types', () => {
-  assert.equal(C.GAMES.length, 25);
-  for (const g of C.GAMES.filter((x) => !['jigsaw', 'penalty', 'tune', 'animals', 'order', 'build', 'pairs', 'hide', 'fire', 'race', 'letters', 'spell', 'planets', ...['oddone', 'pattern', 'more', 'colours', 'clock', 'coins', 'trace']].includes(x.id))) for (let i = 0; i < 6; i++) assert.ok(C.ROUND_TYPES.includes(C.roundTypeFor(g.id, i)), g.id);
+  assert.equal(C.GAMES.length, 26);
+  for (const g of C.GAMES.filter((x) => !['jigsaw', 'penalty', 'tune', 'animals', 'order', 'build', 'pairs', 'hide', 'fire', 'race', 'letters', 'spell', 'planets', ...['oddone', 'pattern', 'more', 'colours', 'clock', 'coins', 'trace', 'rhyme']].includes(x.id))) for (let i = 0; i < 6; i++) assert.ok(C.ROUND_TYPES.includes(C.roundTypeFor(g.id, i)), g.id);
   assert.deepEqual([0, 1, 2].map((i) => C.roundTypeFor('count', i)), ['countIt', 'drumCount', 'countIt']);
   assert.throws(() => C.roundTypeFor('nope', 0), /Unknown game/);
 });
@@ -430,10 +430,10 @@ test('Space Trip: answers are in the options, Big asks only about planets, facts
   assert.equal(C.SPACE_QUIZ[3].find((x) => x.q.includes('hottest')).a, 'venus');
 });
 
-test('25 games, new ones at the end so prize videos keep their games', () => {
-  assert.equal(C.GAMES.length, 25);
+test('26 games, new ones at the end so prize videos keep their games', () => {
+  assert.equal(C.GAMES.length, 26);
   assert.deepEqual(C.GAMES.slice(15, 18).map((g) => g.id), ['letters', 'spell', 'planets']);
-  assert.deepEqual(C.GAMES.slice(18).map((g) => g.id), ['oddone', 'pattern', 'more', 'colours', 'clock', 'coins', 'trace']);
+  assert.deepEqual(C.GAMES.slice(18).map((g) => g.id), ['oddone', 'pattern', 'more', 'colours', 'clock', 'coins', 'trace', 'rhyme']);
   assert.equal(C.GAMES[14].id, 'race');
 });
 
@@ -547,7 +547,7 @@ test('newer games: right answer always offered once, no repeats in a game, and t
   const rng = seeded(11);
   for (const level of [1, 2, 3]) {
     const st = C.defaultState(level);
-    for (const type of ['oddOne', 'pattern', 'moreLess', 'colour', 'clock', 'coins']) {
+    for (const type of ['oddOne', 'pattern', 'moreLess', 'colour', 'clock', 'coins', 'rhyme']) {
       for (let game = 0; game < 40; game++) {
         const asked = [];
         for (let i = 0; i < 5; i++) {
@@ -563,6 +563,7 @@ test('newer games: right answer always offered once, no repeats in a game, and t
   }
   assert.ok(!C.gamesForLevel(1).includes('clock') && !C.gamesForLevel(1).includes('coins') && C.gamesForLevel(1).includes('colours'));
   assert.ok(C.gamesForLevel(3).includes('clock') && !C.gamesForLevel(3).includes('colours'));
+  for (const lv of [1, 2, 3]) assert.equal(C.gamesForLevel(lv).length, 24); // rows of 3 on phones
   assert.equal(C.timeWords('3:00'), "3 o'clock"); assert.equal(C.timeWords('12:45'), 'quarter to 1'); assert.equal(C.timeWords('4:30'), 'half past 4');
   assert.deepEqual(C.coinsFor(29), [20, 5, 2, 2]);
 });
