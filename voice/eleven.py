@@ -22,8 +22,9 @@ THREADS = 4             # Creator allows 5 requests at once
 COMMIT_EVERY = 400
 MARK = f'elevenlabs/{VOICE}/{MODEL}'
 DONE_FILE = 'voice/eleven-done.json'
-TRIM = ('silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
-        'silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.08')
+# Trim silence at both ends, then fade the last 30 ms (and first 6 ms) so a clip never ends with a click.
+TRIM = ('silenceremove=start_periods=1:start_threshold=-45dB,afade=t=in:d=0.006,areverse,'
+        'silenceremove=start_periods=1:start_threshold=-45dB,afade=t=in:d=0.03,areverse,apad=pad_dur=0.08')
 
 phrases = json.load(open('voice/phrases.json'))
 say_as = json.load(open('voice/say-as.json')) if os.path.exists('voice/say-as.json') else {}
