@@ -50,7 +50,8 @@
     { id: 'clock', name: 'Tell the Time', types: ['clock'] }, // Middle and Big
     { id: 'coins', name: 'Coin Shop', types: ['coins'] }, // Middle and Big
     { id: 'trace', name: 'Letter Tracing', types: ['trace'] }, // touch screens only
-    { id: 'rhyme', name: 'Rhyme Time', types: ['rhyme'] } // Little
+    { id: 'rhyme', name: 'Rhyme Time', types: ['rhyme'] }, // Little
+    { id: 'match', name: 'Big & Little Letters', types: ['caseMatch'] } // on TVs, in place of Letter Tracing
   ];
 
   // Shape Builder: each picture is built layer by layer; every layer is one shape in one colour.
@@ -526,6 +527,7 @@
       case 'clock': return clockRound(levelOf(state), rng);
       case 'coins': return coinRound(levelOf(state), rng);
       case 'rhyme': return rhymeRound(levelOf(state), rng);
+      case 'caseMatch': return caseMatchRound(levelOf(state), rng);
       default:
         throw new Error(`Unknown round type: ${type}`);
     }
@@ -556,7 +558,7 @@
   // Menu order, grouped by kind of game (rows of 6 on TV, 3 on phones). GAMES keeps its order so each game keeps its prize video.
   const MENU = ['balloons', 'goal', 'count', 'order', 'more', 'pattern', // numbers
     'clock', 'coins', // time and money
-    'letters', 'spell', 'trace', 'rhyme', // letters and sounds
+    'letters', 'spell', 'trace', 'match', 'rhyme', // letters and sounds (trace on touch screens, match on TVs)
     'shapes', 'puzzle', 'build', 'colours', // shapes and colours
     'oddone', 'jigsaw', 'pairs', 'tune', // thinking, memory and music
     'animals', 'planets', 'hide', 'fire', 'race', 'penalty']; // the world around us, adventures
@@ -868,9 +870,9 @@
   // Ages each game suits. Games not listed show at every level.
   const GAME_LEVELS = { colours: [1], rhyme: [1], clock: [2, 3], coins: [2, 3] }; // 24 games at every level
   /** The menu for a level: every game that suits that age, in menu order. */
-  function gamesForLevel(level) {
-    const lv = clampLevel(level);
-    return MENU.filter((id) => !GAME_LEVELS[id] || GAME_LEVELS[id].includes(lv));
+  function gamesForLevel(level, { touch = true } = {}) {
+    const lv = clampLevel(level), swapOut = touch ? 'match' : 'trace'; // a TV remote can't trace, so TVs get Big & Little Letters instead
+    return MENU.filter((id) => id !== swapOut && (!GAME_LEVELS[id] || GAME_LEVELS[id].includes(lv)));
   }
 
 
@@ -883,6 +885,20 @@
     const group = pick(RHYMES, rng), [word, target] = shuffle(group, rng);
     const others = shuffle(RHYMES.filter((g) => g !== group).flat(), rng).slice(0, n - 1);
     return { type: 'rhyme', skill: 'thinking', word, target, options: shuffle([target, ...others], rng), noStats: true, key: `rhy:${word}` };
+  }
+
+
+  // Big & Little Letters: match a capital to its small letter (Big: the other way round). Middle and Big add look-alikes.
+  const LOOK_ALIKE = [['b', 'd', 'p', 'q'], ['m', 'n', 'u', 'h'], ['i', 'l', 'j', 't'], ['c', 'e', 'o', 'a'], ['v', 'w', 'y', 'x'], ['f', 't', 'k', 'l'], ['g', 'q', 'y', 'j'], ['r', 'n', 'm', 'h'], ['s', 'z', 'c', 'x']];
+  function caseMatchRound(level, rng = Math.random) {
+    const lv = clampLevel(level), n = LEVEL_SPEC[lv].options;
+    const letter = pick(ALPHABET, rng).toLowerCase();
+    const alike = lv === 1 ? [] : [...new Set(LOOK_ALIKE.filter((g) => g.includes(letter)).flat())].filter((l) => l !== letter);
+    const rest = shuffle(ALPHABET.map((l) => l.toLowerCase()).filter((l) => l !== letter && !alike.includes(l)), rng);
+    const others = shuffle(alike, rng).slice(0, n - 2).concat(rest).slice(0, n - 1);
+    const big = lv === 3; // Big: shown small, pick the capital
+    const show = big ? letter : letter.toUpperCase(), conv = (l) => (big ? l.toUpperCase() : l);
+    return { type: 'caseMatch', skill: 'thinking', letter: letter.toUpperCase(), show, toBig: big, target: conv(letter), options: shuffle([letter, ...others], rng).map(conv), noStats: true, key: `case:${letter}` };
   }
 
   // Odd One Out: n-1 pictures from one group and one from another. Every word has a picture (WORD_ART).
@@ -1102,6 +1118,6 @@
     addStar, claimReward, takeNextVideo, videoForGame, isValidPin, checkPin,
     GAME_LEVELS, gamesForLevel, ODD_GROUPS, oddOneRound, PATTERN_COLOURS, PATTERN_SHAPES, patternRound, MORE_THINGS, moreLessRound,
     COLOUR_NAMES, COLOUR_THINGS, MIXES, colourRound, timeWords, clockRound, COINS, SHOP_THINGS, coinsSum, coinsFor, coinRound,
-    TRACE_LETTERS, TRACE_DIGITS, traceRound, RHYMES, rhymeRound, ADVENT, adventDay, openAdventDoor, openedDoors, dayKey, logStar, weekSummary
+    TRACE_LETTERS, TRACE_DIGITS, traceRound, RHYMES, rhymeRound, caseMatchRound, ADVENT, adventDay, openAdventDoor, openedDoors, dayKey, logStar, weekSummary
   };
 });
