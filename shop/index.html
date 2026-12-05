@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Play Star – your child's own learning game, on the TV</title>
-<meta name="description" content="18 learning games for ages 3–9, hosted by a character your child picks, who says their name. Plays on the TV with the remote, or on a tablet or phone. £19.99 once, no subscription, no adverts.">
+<meta name="description" content="24 learning games for ages 3–9, hosted by a character your child picks, who says their name. Plays on the TV with the remote, or on a tablet or phone. £19.99 once, no subscription, no adverts.">
 <meta property="og:title" content="My Play Star – your child's own learning game">
-<meta property="og:description" content="18 learning games starring your child. TV, tablet or phone. £19.99 once, no subscription, no adverts.">
+<meta property="og:description" content="24 learning games starring your child. TV, tablet or phone. £19.99 once, no subscription, no adverts.">
 <meta property="og:image" content="https://myplaystar.com/shop/img/tv-menu.jpg">
 <link rel="icon" href="/kids/shop/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/shop/site.css">
 </head>
 <body>
+<div class="xmas" id="xmas" hidden><a href="#gift">&#127876; <b>A Christmas present that teaches.</b> <span>Buy it as a gift and get a printable gift card &rarr;</span></a></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 6 30-27-15-27 15 6-30L7 37l30-4z" fill="#ffc93c" stroke="#e0a400" stroke-width="4" stroke-linejoin="round"/></svg>My Play Star</a>
@@ -25,19 +26,28 @@
 <main>
 <div class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <h1>Your child's own learning game. Starring them.</h1>
-      <p class="lead">24 games at every age from 3 to 9: numbers, letters, shapes, space, music and more. A host they choose says their name, cheers them on and throws them a party on their birthday. It plays on the TV with the remote, or on a tablet or phone.</p>
+      <p class="lead">24 learning games for ages 3 to 9, hosted by a character your child picks, who cheers them on by name. Play on the TV with the remote, or on a tablet or phone.</p>
       <div class="ctas"><a class="btn" href="/play">Try it free</a><a class="btn blue" href="#price">Buy for £19.99</a></div>
       <p class="small-print">Pay once. No subscription, no adverts, no YouTube, no chat.</p>
     </div>
-    <div>
-      <div class="tv" aria-label="Preview of the start screen">
-        <div class="screen">
-          <div><svg viewBox="0 -16 200 246" aria-hidden="true"><use id="heroHost" href="/shop/hosts.svg#host-penguin"/></svg>
-          <div class="nm" id="heroName">AVA</div><span class="go">Let's play!</span></div>
+    <div class="hero-media">
+      <div class="tv">
+        <div class="screen vid">
+          <video id="demo" src="/shop/img/demo.mp4" poster="/shop/img/demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="30 seconds of real gameplay: a child called Ava plays Number Balloons, hears her name, wins a star and spins the prize wheel to a dance party"></video>
         </div>
       </div>
+      <div class="vidbar"><button class="sound" id="sound" type="button" aria-pressed="false">&#128264; Tap for sound</button><p class="caption">Real gameplay: Ava hears her own name, wins a star and spins the prize wheel.</p></div>
+    </div>
+  </div>
+</div>
+
+<section class="starring-sec">
+  <div class="wrap starring">
+    <div>
+      <h2>Starring your child</h2>
+      <p class="lede">They pick a host: a lion, a dinosaur, a princess or a penguin. The host says their name out loud, cheers every right answer and throws a party on their birthday. Over 1,000 names are ready to go, and a new one takes about two minutes.</p>
       <div class="namer">
         <label for="tryName">See it with your child's name</label>
         <div class="row"><input id="tryName" maxlength="20" placeholder="Ava" autocomplete="off">
@@ -50,8 +60,14 @@
         </div>
       </div>
     </div>
+    <div class="namecard" aria-label="Preview of the start screen">
+      <div class="screen">
+        <div><svg viewBox="0 -16 200 246" aria-hidden="true"><use id="heroHost" href="/shop/hosts.svg#host-penguin"/></svg>
+        <div class="nm" id="heroName">AVA</div><span class="go">Let's play!</span></div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <section>
   <div class="wrap">
@@ -69,16 +85,14 @@
     <h2>24 games at every age, three levels</h2>
     <p class="lede">Proper learning, dressed up as play. Every game grows with your child: the same game is gentler at 3 and genuinely tricky at 9.</p>
     <div class="gallery">
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-menu.jpg" alt="The game menu: 24 colourful game tiles and the Advent calendar" loading="lazy"><figcaption><b>Pick a game</b>24 games at every age, with big tiles made for a TV remote or little fingers. The host reads each name out.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-advent.jpg" alt="The Advent calendar with doors opened to show a star, a bell and a stocking" loading="lazy"><figcaption><b>Advent calendar</b>A door a day through December, each hiding a festive picture. Finding the door is counting practice too.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-spell.jpg" alt="Spell It: tap the letters in order" loading="lazy"><figcaption><b>Spell It, First Letters and Rhyme Time</b>Over 120 picture words, from "cat" up to "umbrella", plus rhyming and matching capital letters.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-clock.jpg" alt="Tell the Time: which time does the clock show?" loading="lazy"><figcaption><b>Tell the Time</b>O'clock and half past, then quarter past and quarter to for older children.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-coins.jpg" alt="Coin Shop: which coins make 30p?" loading="lazy"><figcaption><b>Coin Shop</b>Real UK coins. Pay for the carrot with the right coin, then make the exact price.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-pattern.jpg" alt="What Comes Next: a pattern of shapes with a question mark" loading="lazy"><figcaption><b>What Comes Next?</b>Colour and shape patterns, then counting in 2s, 5s and 10s.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-odd.jpg" alt="Odd One Out: ear, hand, duck and leg" loading="lazy"><figcaption><b>Odd One Out</b>Spot the one that doesn't belong: early thinking and sorting skills.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-space.jpg" alt="Space Trip: find Neptune among three planets" loading="lazy"><figcaption><b>Space Trip</b>Find the planets, then fly the rocket there. At the Big level, it's real planet facts.</figcaption></figure>
-      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-wheel.jpg" alt="The prize wheel with six reward slices" loading="lazy"><figcaption><b>The prize wheel</b>Every finished game wins a spin: dance party, toy box, dress-up, funny clips, or a new piece for their world.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-menu.jpg" alt="The game menu: 24 colourful game tiles and the Advent calendar" loading="lazy"><figcaption><b>24 games at every age</b>Big tiles made for a TV remote or little fingers. The host reads each name out.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-spell.jpg" alt="Spell It: tap the letters to spell ear" loading="lazy"><figcaption><b>Spell It, First Letters and Rhyme Time</b>Over 120 picture words, from "cat" up to "umbrella", plus rhyming and matching capital letters.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-coins.jpg" alt="Coin Shop: the cheese costs 1p, which coin do you need?" loading="lazy"><figcaption><b>Coin Shop</b>Real UK coins. Pick the right coin, then make the exact price.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-clock.jpg" alt="Tell the Time: what time does the clock say?" loading="lazy"><figcaption><b>Tell the Time</b>O'clock and half past, then quarter past and quarter to for older children.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-space.jpg" alt="Space Trip: which planet is fifth from the Sun?" loading="lazy"><figcaption><b>Space Trip</b>Find the planets, then fly the rocket there. At the Big level, real planet facts.</figcaption></figure>
+      <figure class="shot"><img width="1280" height="720" src="/shop/img/tv-advent.jpg" alt="The Advent calendar: 24 numbered doors" loading="lazy"><figcaption><b>Advent calendar</b>A door a day through December, each hiding a festive picture. Finding the door is counting practice too.</figcaption></figure>
     </div>
+    <p class="more">Plus Number Balloons, Score a Goal, Count &amp; Drum, What Comes Next?, Odd One Out, Jigsaws, Memory Pairs, Copy My Tune, Animal Sounds and more, all ending in a spin of the prize wheel.</p>
   </div>
 </section>
 
@@ -120,6 +134,18 @@
   </div>
 </section>
 
+<section class="story">
+  <div class="wrap storyw">
+    <div class="storyart" aria-hidden="true"><svg viewBox="0 -16 200 246"><use href="/shop/hosts.svg#host-lion"/></svg><span>LEO</span></div>
+    <div>
+      <h2>Made by a dad, for his son</h2>
+      <p class="lede">My Play Star began as a game I built for my son, Leo. He was learning his numbers and shapes and loved puzzles, and I wanted something he could play on our TV that felt made just for him, with no adverts, no YouTube rabbit holes and no monthly fee.</p>
+      <p class="lede">The bit he loves most is hearing his host say his name. Now every child can have their own.</p>
+      <p class="sig">Liam, Leo's dad</p>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="price">
   <div class="wrap">
     <h2>One price. Yours to keep.</h2>
@@ -127,6 +153,7 @@
     <div class="price">
       <div class="card">
         <div class="amount" id="priceNow">£19.99 <small>one-off</small></div>
+        <p class="compare">Subscription learning apps often cost £5 or more every month. This is yours for good.</p>
         <div class="kidcount" role="group" aria-label="How many children?">
           <span>How many children?</span>
           <button type="button" data-kids="1" aria-pressed="true">1</button><button type="button" data-kids="2" aria-pressed="false">2</button><button type="button" data-kids="3" aria-pressed="false">3</button><button type="button" data-kids="4" aria-pressed="false">4</button>
@@ -143,11 +170,15 @@
         <a class="btn" id="buyBtn" href="/api/checkout?children=1">Buy now: £19.99</a>
         <p class="small-print">Secure payment by Stripe. Your unlock code appears straight after paying, and we email it to you too.</p>
       </div>
-      <div class="gift">
+      <div class="gift" id="gift">
         <h3>Giving it as a present? &#127873;</h3>
         <p>Buy it as a gift and you'll get a printable gift card with the unlock code, to pop in a stocking or a birthday card. On the day, a grown-up opens My Play Star, types the child's name and enters the code.</p>
         <a class="btn gold" id="giftBtn" href="/api/checkout?children=1&gift=1">Buy as a gift: £19.99</a>
         <p class="small-print">You don't need the child's details to buy it.</p>
+        <div class="minicard" aria-hidden="true">
+          <div><b>My Play Star</b><i>For Ava</i><code>STAR-&bull;&bull;&bull;&bull;&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;</code></div>
+          <div class="mhosts"><svg viewBox="0 -16 200 246"><use href="/shop/hosts.svg#host-lion"/></svg><svg viewBox="0 -16 200 246"><use href="/shop/hosts.svg#host-princess"/></svg></div>
+        </div>
       </div>
     </div>
   </div>
@@ -170,7 +201,7 @@
     <h2>Questions</h2>
     <details><summary>Is it a subscription?</summary><p>No. You pay £19.99 once and keep it. Updates and new games are included.</p></details>
     <details><summary>What ages is it for?</summary><p>3 to 9. Pick Little (3 to 5), Middle (5 to 7) or Big (7 to 9) when you set it up, and change it any time in the grown-ups area.</p></details>
-    <details><summary>Will the host say my child's name?</summary><p>Yes, out loud. Nearly a thousand names are ready to go. If yours is new to us, the host learns it within a couple of minutes of setting up, and says "superstar" until then.</p></details>
+    <details><summary>Will the host say my child's name?</summary><p>Yes, out loud. Over 1,000 names are ready to go. If yours is new to us, the host learns it within a couple of minutes of setting up, and says "superstar" until then.</p></details>
     <details><summary>Can I use it on more than one device?</summary><p>Yes. Type the same unlock code on your TV, tablet and phone. Each device keeps its own progress.</p></details>
     <details><summary>What about brothers and sisters?</summary><p>Each child gets their own name, host, level and progress, and picks themselves on a "Who's playing?" screen. The first child is £19.99 and each brother or sister is £4.99. Choose how many when you buy, or add one later from the grown-ups area.</p></details>
     <details><summary>Does it need the internet?</summary><p>To open it and to unlock it, yes. Once it's loaded it plays happily even if the connection is patchy.</p></details>
@@ -201,6 +232,22 @@ document.querySelectorAll('.hostpicks button').forEach((b) => b.addEventListener
   document.querySelectorAll('.hostpicks button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   document.getElementById('heroHost').setAttribute('href', `/shop/hosts.svg#host-${b.dataset.host}`);
 }));
+// Gameplay video: plays silently on its own (unless motion is reduced); the button turns the sound on from the start.
+const demo = document.getElementById('demo'), soundBtn = document.getElementById('sound');
+// Phones get the portrait recording in a phone frame; bigger screens the TV one.
+if (matchMedia('(max-width: 560px)').matches) { demo.poster = '/shop/img/demo-phone-poster.jpg'; demo.src = '/shop/img/demo-phone.mp4'; }
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm) { demo.autoplay = true; demo.play().catch(() => { soundBtn.textContent = '\u25B6 Play with sound'; }); }
+else soundBtn.textContent = '\u25B6 Play with sound';
+soundBtn.addEventListener('click', () => {
+  const on = demo.muted || demo.paused;
+  demo.muted = !on;
+  if (on) { demo.currentTime = 0; demo.play().catch((e) => console.warn('[demo] play failed', e)); }
+  soundBtn.textContent = on ? '\uD83D\uDD07 Sound off' : '\uD83D\uDD08 Tap for sound';
+  soundBtn.setAttribute('aria-pressed', String(on));
+});
+// December: the gift banner, until Christmas Eve.
+{ const d = new Date(); if (d.getMonth() === 11 && d.getDate() <= 24) document.getElementById('xmas').hidden = false; }
 // Arriving from the game's Unlock button (/#price): land on the price card, even after pictures above it load.
 if (location.hash === '#price') {
   const go = () => document.getElementById('price').scrollIntoView({ block: 'start' });
