@@ -3426,7 +3426,8 @@ $('setupForm').addEventListener('submit', (e) => {
 
 /* A name we hadn't recorded: ask for it to be recorded (only the first name is sent), then pick up the clip when it's ready.
    New clips are served straight from the voice store until the next version of the site includes them. */
-const NAME_STORE = 'https://raw.githubusercontent.com/leostudi-app/leo-tv/web/voice/clips/';
+// The voice preview (myplaystar-git-voice-eleven-…) records names on its own branch; everything else uses the live one.
+const NAME_STORE = `https://raw.githubusercontent.com/leostudi-app/leo-tv/${/-git-voice-eleven-/.test(location.hostname) ? 'voice-eleven' : 'web'}/voice/clips/`;
 const PENDING_KEY = 'myplaystar.pendingName';
 function requestName(name) {
   writeJson(PENDING_KEY, { name, since: Date.now() });
