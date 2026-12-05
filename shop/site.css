@@ -10,6 +10,7 @@ h3{font-size:22px;margin:.2em 0}
 a{color:var(--sky)}
 img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important} /* buttons and boxes set their own display; hidden must still win */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:800;font-size:21px;line-height:1;padding:16px 28px;border-radius:999px;background:var(--red);color:#fff;box-shadow:0 6px 0 #a3222d;transition:transform .1s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #a3222d}
 .btn.blue{background:var(--sky);box-shadow:0 6px 0 #1b56a0}
