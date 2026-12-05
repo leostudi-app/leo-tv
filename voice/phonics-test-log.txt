@@ -1,0 +1,56 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+phonemes sss -> [['ˌ', 'ɛ', 's', 'ˌ', 'ɛ', 's', 'ˈ', 'ɛ', 's']]
+phonemes a. -> [['ˈ', 'e', 'ɪ', '.']]
+phonemes t -> [['t', 'ˈ', 'i', 'ː']]
+phonemes p -> [['p', 'ˈ', 'i', 'ː']]
+phonemes ih -> [['ˈ', 'a', 'ɪ']]
+phonemes nnn -> [['ˌ', 'ɛ', 'n', 'ˌ', 'ɛ', 'n', 'ˈ', 'ɛ', 'n']]
+phonemes mmm -> [['ˌ', 'ɛ', 'm', 'ˌ', 'ɛ', 'm', 'ˈ', 'ɛ', 'm']]
+phonemes d -> [['d', 'ˈ', 'i', 'ː']]
+phonemes g -> [['d', 'ʒ', 'ˈ', 'i', 'ː']]
+phonemes o. -> [['ˈ', 'ə', 'ʊ', '.']]
+phonemes k -> [['k', 'ˈ', 'e', 'ɪ']]
+phonemes eh -> [['ˈ', 'e', 'ɪ']]
+phonemes uh -> [['ˈ', 'ʌ']]
+phonemes rrr -> [['ˌ', 'ɑ', 'ː', 'ɹ', 'ˌ', 'ɑ', 'ː', 'ɹ', 'ˈ', 'ɑ', 'ː']]
+phonemes h -> [['ˈ', 'e', 'ɪ', 't', 'ʃ']]
+phonemes b -> [['b', 'ˈ', 'i', 'ː']]
+phonemes fff -> [['ˌ', 'ɛ', 'f', 'ˌ', 'ɛ', 'f', 'ˈ', 'ɛ', 'f']]
+phonemes lll -> [['ˌ', 'ɛ', 'l', 'ˌ', 'ɛ', 'l', 'ˈ', 'ɛ', 'l']]
+phonemes j -> [['d', 'ʒ', 'ˈ', 'e', 'ɪ']]
+phonemes vvv -> [['v', 'ˌ', 'i', 'ː', 'v', 'ˌ', 'i', 'ː', 'v', 'ˈ', 'i', 'ː']]
+phonemes w -> [['d', 'ˈ', 'ʌ', 'b', 'ə', 'l', 'j', 'ˌ', 'u', 'ː']]
+phonemes ks -> [['k', 'ˌ', 'e', 'ɪ', 'ˈ', 'ɛ', 's']]
+phonemes y -> [['w', 'ˈ', 'a', 'ɪ']]
+phonemes zzz -> [['z', 'ˌ', 'ɛ', 'd', 'z', 'ˌ', 'ɛ', 'd', 'z', 'ˈ', 'ɛ', 'd']]
+phonemes kw -> [['k', 'ˌ', 'e', 'ɪ', 'd', 'ˈ', 'ʌ', 'b', 'ə', 'l', 'j', 'ˌ', 'u', 'ː']]
+phonemes ch -> [['s', 'ˌ', 'i', 'ː', 'ˈ', 'e', 'ɪ', 't', 'ʃ']]
+phonemes shh -> [['ˌ', 'ɛ', 's', 'ˌ', 'e', 'ɪ', 't', 'ʃ', 'ˈ', 'e', 'ɪ', 't', 'ʃ']]
+phonemes thth -> [['t', 'ˌ', 'i', 'ː', 'ˌ', 'e', 'ɪ', 't', 'ʃ', 't', 'ˌ', 'i', 'ː', 'ˈ', 'e', 'ɪ', 't', 'ʃ']]
+phonemes ng -> [['ˌ', 'ɛ', 'n', 'd', 'ʒ', 'ˈ', 'i', 'ː']]
+phonemes ay -> [['ˈ', 'a', 'ɪ']]
+phonemes ee -> [['ˈ', 'i', 'ː']]
+phonemes eye -> [['ˈ', 'a', 'ɪ']]
+phonemes oh -> [['ˈ', 'ə', 'ʊ']]
+phonemes oo -> [['ˈ', 'u', 'ː']]
+phonemes u -> [['j', 'ˈ', 'u', 'ː']]
+phonemes ah -> [['ˈ', 'ɑ', 'ː']]
+phonemes or -> [['ɔ', 'ː']]
+phonemes er -> [['ˈ', 'ɜ', 'ː']]
+phonemes ow -> [['ˈ', 'ə', 'ʊ']]
+phonemes oy -> [['ˈ', 'ɔ', 'ɪ']]
+phonemes ear -> [['ˈ', 'i', 'ə']]
+phonemes air -> [['ˈ', 'e', 'ə']]
+done 42 sounds 4 blends

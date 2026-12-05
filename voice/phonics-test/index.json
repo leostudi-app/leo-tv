@@ -1,0 +1,316 @@
+{
+ "sounds": [
+  {
+   "id": "s",
+   "grapheme": "s",
+   "word": "sun",
+   "A": "s-A.mp3",
+   "B": "s-B.mp3"
+  },
+  {
+   "id": "a",
+   "grapheme": "a",
+   "word": "apple",
+   "A": "a-A.mp3",
+   "B": "a-B.mp3"
+  },
+  {
+   "id": "t",
+   "grapheme": "t",
+   "word": "tap",
+   "A": "t-A.mp3",
+   "B": "t-B.mp3"
+  },
+  {
+   "id": "p",
+   "grapheme": "p",
+   "word": "pig",
+   "A": "p-A.mp3",
+   "B": "p-B.mp3"
+  },
+  {
+   "id": "i",
+   "grapheme": "i",
+   "word": "insect",
+   "A": "i-A.mp3",
+   "B": "i-B.mp3"
+  },
+  {
+   "id": "n",
+   "grapheme": "n",
+   "word": "net",
+   "A": "n-A.mp3",
+   "B": "n-B.mp3"
+  },
+  {
+   "id": "m",
+   "grapheme": "m",
+   "word": "mum",
+   "A": "m-A.mp3",
+   "B": "m-B.mp3"
+  },
+  {
+   "id": "d",
+   "grapheme": "d",
+   "word": "dog",
+   "A": "d-A.mp3",
+   "B": "d-B.mp3"
+  },
+  {
+   "id": "g",
+   "grapheme": "g",
+   "word": "goat",
+   "A": "g-A.mp3",
+   "B": "g-B.mp3"
+  },
+  {
+   "id": "o",
+   "grapheme": "o",
+   "word": "orange",
+   "A": "o-A.mp3",
+   "B": "o-B.mp3"
+  },
+  {
+   "id": "c",
+   "grapheme": "c / k",
+   "word": "cat",
+   "A": "c-A.mp3",
+   "B": "c-B.mp3"
+  },
+  {
+   "id": "e",
+   "grapheme": "e",
+   "word": "egg",
+   "A": "e-A.mp3",
+   "B": "e-B.mp3"
+  },
+  {
+   "id": "u",
+   "grapheme": "u",
+   "word": "umbrella",
+   "A": "u-A.mp3",
+   "B": "u-B.mp3"
+  },
+  {
+   "id": "r",
+   "grapheme": "r",
+   "word": "rabbit",
+   "A": "r-A.mp3",
+   "B": "r-B.mp3"
+  },
+  {
+   "id": "h",
+   "grapheme": "h",
+   "word": "hat",
+   "A": "h-A.mp3",
+   "B": "h-B.mp3"
+  },
+  {
+   "id": "b",
+   "grapheme": "b",
+   "word": "bat",
+   "A": "b-A.mp3",
+   "B": "b-B.mp3"
+  },
+  {
+   "id": "f",
+   "grapheme": "f",
+   "word": "fish",
+   "A": "f-A.mp3",
+   "B": "f-B.mp3"
+  },
+  {
+   "id": "l",
+   "grapheme": "l",
+   "word": "leg",
+   "A": "l-A.mp3",
+   "B": "l-B.mp3"
+  },
+  {
+   "id": "j",
+   "grapheme": "j",
+   "word": "jam",
+   "A": "j-A.mp3",
+   "B": "j-B.mp3"
+  },
+  {
+   "id": "v",
+   "grapheme": "v",
+   "word": "van",
+   "A": "v-A.mp3",
+   "B": "v-B.mp3"
+  },
+  {
+   "id": "w",
+   "grapheme": "w",
+   "word": "web",
+   "A": "w-A.mp3",
+   "B": "w-B.mp3"
+  },
+  {
+   "id": "x",
+   "grapheme": "x",
+   "word": "box",
+   "A": "x-A.mp3",
+   "B": "x-B.mp3"
+  },
+  {
+   "id": "y",
+   "grapheme": "y",
+   "word": "yo-yo",
+   "A": "y-A.mp3",
+   "B": "y-B.mp3"
+  },
+  {
+   "id": "z",
+   "grapheme": "z",
+   "word": "zip",
+   "A": "z-A.mp3",
+   "B": "z-B.mp3"
+  },
+  {
+   "id": "qu",
+   "grapheme": "qu",
+   "word": "queen",
+   "A": "qu-A.mp3",
+   "B": "qu-B.mp3"
+  },
+  {
+   "id": "ch",
+   "grapheme": "ch",
+   "word": "chair",
+   "A": "ch-A.mp3",
+   "B": "ch-B.mp3"
+  },
+  {
+   "id": "sh",
+   "grapheme": "sh",
+   "word": "ship",
+   "A": "sh-A.mp3",
+   "B": "sh-B.mp3"
+  },
+  {
+   "id": "th",
+   "grapheme": "th",
+   "word": "thumb",
+   "A": "th-A.mp3",
+   "B": "th-B.mp3"
+  },
+  {
+   "id": "ng",
+   "grapheme": "ng",
+   "word": "ring",
+   "A": "ng-A.mp3",
+   "B": "ng-B.mp3"
+  },
+  {
+   "id": "ai",
+   "grapheme": "ai",
+   "word": "rain",
+   "A": "ai-A.mp3",
+   "B": "ai-B.mp3"
+  },
+  {
+   "id": "ee",
+   "grapheme": "ee",
+   "word": "tree",
+   "A": "ee-A.mp3",
+   "B": "ee-B.mp3"
+  },
+  {
+   "id": "igh",
+   "grapheme": "igh",
+   "word": "night",
+   "A": "igh-A.mp3",
+   "B": "igh-B.mp3"
+  },
+  {
+   "id": "oa",
+   "grapheme": "oa",
+   "word": "boat",
+   "A": "oa-A.mp3",
+   "B": "oa-B.mp3"
+  },
+  {
+   "id": "oo",
+   "grapheme": "oo",
+   "word": "moon",
+   "A": "oo-A.mp3",
+   "B": "oo-B.mp3"
+  },
+  {
+   "id": "oo2",
+   "grapheme": "oo",
+   "word": "book",
+   "A": "oo2-A.mp3",
+   "B": "oo2-B.mp3"
+  },
+  {
+   "id": "ar",
+   "grapheme": "ar",
+   "word": "star",
+   "A": "ar-A.mp3",
+   "B": "ar-B.mp3"
+  },
+  {
+   "id": "or",
+   "grapheme": "or",
+   "word": "fork",
+   "A": "or-A.mp3",
+   "B": "or-B.mp3"
+  },
+  {
+   "id": "ur",
+   "grapheme": "ur",
+   "word": "turn",
+   "A": "ur-A.mp3",
+   "B": "ur-B.mp3"
+  },
+  {
+   "id": "ow",
+   "grapheme": "ow",
+   "word": "cow",
+   "A": "ow-A.mp3",
+   "B": "ow-B.mp3"
+  },
+  {
+   "id": "oi",
+   "grapheme": "oi",
+   "word": "coin",
+   "A": "oi-A.mp3",
+   "B": "oi-B.mp3"
+  },
+  {
+   "id": "ear",
+   "grapheme": "ear",
+   "word": "ear",
+   "A": "ear-A.mp3",
+   "B": "ear-B.mp3"
+  },
+  {
+   "id": "air",
+   "grapheme": "air",
+   "word": "hair",
+   "A": "air-A.mp3",
+   "B": "air-B.mp3"
+  }
+ ],
+ "blends": [
+  {
+   "word": "cat",
+   "file": "blend-cat.mp3"
+  },
+  {
+   "word": "sun",
+   "file": "blend-sun.mp3"
+  },
+  {
+   "word": "ship",
+   "file": "blend-ship.mp3"
+  },
+  {
+   "word": "pig",
+   "file": "blend-pig.mp3"
+  }
+ ]
+}
