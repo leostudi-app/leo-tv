@@ -80,7 +80,7 @@ for (const lv of [1, 2, 3]) for (const w of C.SPELL_WORDS[lv]) add(`Let's spell 
 for (const lv of [1, 2, 3]) for (const x of C.SPACE_QUIZ[lv]) add(x.q);
 for (const p of C.SPACE) add(`That's ${p.name}.`, `Yes! ${p.fact}`);
 // Reward wheel and treats
-add(...C.TREATS.map((t) => t.say), 'Spin the wheel!', 'Watch me moonwalk!', 'Watch me skate!', 'Watch me stomp!', 'Watch me twirl!',
+add(...C.TREATS.map((t) => t.say), 'Spin the wheel!', 'Give the piñata a big whack!', 'Nearly there!', 'Here comes another one!',
   'Pick a toy!', 'Pick what to wear!', 'Looking good!', 'Look at this!', 'A new piece for your world!', 'Your world is complete!',
   'Dance with me, one, two, three!', 'Clap your hands and spin around!');
 for (const w of C.WARDROBE) add(`You won a ${w.name}!`);

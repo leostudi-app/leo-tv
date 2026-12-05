@@ -352,7 +352,7 @@ test('kids: each web address opens the right child, with birthdays only on the d
 });
 
 test('reward wheel: slices, no repeats, dress up and world progress', () => {
-  assert.deepEqual(C.wheelSlices().map((t) => t.id), ['celebrate', 'toybox', 'dressup', 'dance', 'world']);
+  assert.deepEqual(C.wheelSlices().map((t) => t.id), ['pinata', 'toybox', 'dressup', 'dance', 'world']);
   const all = C.wheelSlices({ hasClips: true, hasVideo: true });
   assert.equal(all.length, 7);
   for (let k = 0; k < 100; k++) assert.notEqual(all[C.pickTreat(all, 'dance')].id, 'dance');

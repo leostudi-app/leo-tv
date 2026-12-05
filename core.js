@@ -745,7 +745,7 @@
    * 'video' needs a grown-up's prize video, so those slices only appear when they can play.
    */
   const TREATS = [
-    { id: 'celebrate', name: 'Celebration', say: "It's a celebration!" },
+    { id: 'pinata', name: 'Piñata', say: "It's a piñata party!" },
     { id: 'toybox', name: 'Toy box', say: "It's toy time!" },
     { id: 'dressup', name: 'Dress up', say: "It's dress up time!" },
     { id: 'clip', name: 'Funny clip', say: "It's a funny clip!" },

@@ -402,6 +402,29 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
 @keyframes twinkle{50%{transform:scale(1.8) rotate(45deg);opacity:.3}}
 /* Celebrations */
 .cel{background:radial-gradient(circle at 50% 20%,#8a5cf6,#2b1d5c)}
+/* Piñata party */
+.pinparty{background:radial-gradient(circle at 50% 18%,#ffd6ec,#ff9ccc 35%,#8a5cf6 100%);touch-action:manipulation;user-select:none}
+.prope{position:absolute;top:0;left:calc(50% - 3px);width:6px;height:9%;background:repeating-linear-gradient(45deg,#7a4a24 0 6px,#b8864e 6px 12px);border-radius:3px}
+.pinata{--pw:min(44vh,62vw,520px);position:absolute;top:8%;left:calc(50% - var(--pw) / 2);width:var(--pw);height:var(--pw);min-height:0;aspect-ratio:auto;border:0;background:none;padding:0;cursor:pointer;transform-origin:50% 0;-webkit-tap-highlight-color:transparent}
+.pinata svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 0 #0003)}
+.pinata:focus,.pinata:focus-visible,.pinata.focus{outline:none;box-shadow:none;transform:none}.pinata:focus-visible svg,.pinata.focus svg{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ffc93c) drop-shadow(0 8px 0 #0003)}
+.pinata .crk path{opacity:0;transition:opacity .2s}
+.pinata[data-c="1"] .c1,.pinata[data-c="2"] .c1,.pinata[data-c="2"] .c2,.pinata[data-c="3"] .crk path{opacity:1}
+.pinata.hit{animation:pswing .9s ease-out}
+.pinata.drop{animation:pdrop .7s cubic-bezier(.3,1.5,.5,1)}
+.pinata.burst{animation:pburst .45s ease-out forwards;pointer-events:none}
+@keyframes pswing{0%{transform:rotate(0)}12%{transform:rotate(var(--a)) scale(.96)}34%{transform:rotate(calc(var(--a) * -.6))}56%{transform:rotate(calc(var(--a) * .3))}78%{transform:rotate(calc(var(--a) * -.12))}100%{transform:rotate(0)}}
+@keyframes pdrop{from{transform:translateY(-110%)}to{transform:none}}
+@keyframes pburst{50%{transform:scale(1.25);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.psweets{position:absolute;inset:0;pointer-events:none}
+.sweet{position:absolute;display:block;animation:sfall 1.1s cubic-bezier(.25,.6,.5,1) forwards}
+.sweet svg{width:100%;height:auto;display:block}
+@keyframes sfall{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(calc(var(--dx) * .45),var(--up)) rotate(calc(var(--rot) * .4))}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+.phost{position:absolute;left:3%;bottom:4%;width:min(20vh,22vw);animation:phop .7s ease-in-out infinite alternate;pointer-events:none}
+.phost svg{width:100%;height:auto;display:block}
+@keyframes phop{to{transform:translateY(-8%) rotate(-4deg)}}
+.phint{position:absolute;right:3%;bottom:4%;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;font-size:clamp(14px,2.2vh,20px);pointer-events:none;box-shadow:0 4px 0 #0002}
+@media (prefers-reduced-motion:reduce){.pinata.hit,.phost{animation:none}}
 .cel-skate{background:linear-gradient(#cfe8ff,#eaf6ff 55%,#bfe0ff)}.cel-stomp{background:linear-gradient(#9fd8ff,#bfe8a8 60%,#7ccf5a)}.cel-twirl{background:radial-gradient(circle at 50% 30%,#ffe3f1,#ffb3d1)}
 .celfloor{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(90deg,#ffffff22 0 60px,#ffffff08 60px 120px)}
 .cel-skate .celfloor{height:44%;left:6%;right:6%;bottom:6%;border-radius:50%;background:radial-gradient(#fff,#d6ecff);box-shadow:inset 0 0 0 6px #fff}
@@ -2597,7 +2620,7 @@ $('tvSkip').addEventListener('click', finishTv);
 /* ---------- Reward wheel: spin for one of six treats (plus the grown-ups' video, when set) ---------- */
 const TREAT_COLOURS = ['#e63946', '#2a7de1', '#ffc93c', '#2fbf71', '#8a5cf6', '#ff9a3c', '#ff7eb6'];
 const TREAT_ICON = {
-  celebrate: '<path d="M-14 12 0-18 14 12z" fill="#fff"/><circle cx="0" cy="-22" r="5" fill="#fff"/>',
+  pinata: '<path d="M0-26V-14" stroke="#fff" stroke-width="3"/><polygon points="0,-16 5,-4 18,-4 8,4 12,17 0,9 -12,17 -8,4 -18,-4 -5,-4" fill="#fff"/>',
   toybox: '<rect x="-16" y="-6" width="32" height="20" rx="3" fill="#fff"/><path d="M-18-6h36l-4-8h-28z" fill="#fff"/>',
   dressup: '<path d="M-16 8h32l-4-18q-12-10-24 0z" fill="#fff"/><rect x="-20" y="6" width="40" height="6" rx="3" fill="#fff"/>',
   clip: '<rect x="-16" y="-12" width="32" height="24" rx="4" fill="#fff"/><path d="M-5-6v12l10-6z" fill="#2b2118"/>',
@@ -2673,6 +2696,7 @@ async function spinWheel(dir = 1, turns = 5) {
   if (!wheel || wheel.spun) return;
   wheel.spun = true;
   const w = wheel, n = w.slices.length, pick = C.pickTreat(w.slices, state.lastTreat), seg = 360 / n;
+  if (w.slices[pick].id === 'clip') primeClip(); // still inside the child's tap: phones only let a video start from a tap
   // Land with the picked slice under the pointer, after `turns` turns in the direction it was flicked.
   const base = -(pick + 0.5) * seg + (Math.random() - 0.5) * seg * 0.6;
   const land = dir > 0 ? base + 360 * Math.ceil((w.rot + turns * 360 - base) / 360) : base + 360 * Math.floor((w.rot - turns * 360 - base) / 360);
@@ -2703,7 +2727,7 @@ function startTreat(id) {
   show('treat');
   $('treatStage').className = 'treatstage'; $('treatStage').innerHTML = '';
   $('treatTime').textContent = ''; $('treatTitle').textContent = '';
-  ({ celebrate: celebrateTreat, toybox: toyboxTreat, dressup: dressupTreat, clip: clipTreat, dance: danceTreat, world: worldTreat })[id]();
+  ({ pinata: pinataTreat, toybox: toyboxTreat, dressup: dressupTreat, clip: clipTreat, dance: danceTreat, world: worldTreat })[id]();
   if (usingPad) $('treatStage').querySelector('[data-nav]')?.focus() || $('treatSkip').focus();
 }
 function treatCountdown(seconds, onEnd) {
@@ -2738,21 +2762,82 @@ function finishTreat() {
 $('treatSkip').addEventListener('click', finishTreat);
 const hostSvg = (cls = '') => `<svg class="${cls}" viewBox="0 -16 200 246" aria-hidden="true"><use href="#leo"/></svg>`;
 
-/* 1. Celebration: the host's own move for 30 seconds */
-const CELEBRATE = {
-  lion: { move: 'moonwalk', say: 'Watch me moonwalk!', title: 'Moonwalk!' },
-  penguin: { move: 'skate', say: 'Watch me skate!', title: 'Ice skating!' },
-  dino: { move: 'stomp', say: 'Watch me stomp!', title: 'Dino stomp!' },
-  princess: { move: 'twirl', say: 'Watch me twirl!', title: 'Twirl time!' }
+/* 1. Piñata party: tap (or press OK) to whack the piñata until it bursts; the sweets pile up and another one drops in */
+const PINATAS = [
+  { shape: 'star', cols: ['#ff4d8d', '#ffc93c', '#2fbf71'] },
+  { shape: 'heart', cols: ['#e63946', '#ff8fab', '#ffd6e0'] },
+  { shape: 'fish', cols: ['#2a7de1', '#5fb0ff', '#ffc93c'] },
+  { shape: 'star', cols: ['#8a5cf6', '#ff7eb6', '#5fb0ff'] }
+];
+const PINATA_PATH = {
+  star: `<polygon points="${starPts(100, 104, 92, 40)}" stroke-linejoin="round"/>`,
+  heart: '<path d="M100 186C40 140 10 104 14 68 18 34 56 20 80 40 90 48 96 56 100 64 104 56 110 48 120 40 144 20 182 34 186 68 190 104 160 140 100 186Z"/>',
+  fish: '<path d="M24 104C50 50 128 40 156 96L192 62V146L156 112C128 168 50 158 24 104Z"/><circle cx="62" cy="94" r="9" fill="#2b2118"/>'
 };
-function celebrateTreat() {
-  const c = CELEBRATE[K.host] || CELEBRATE.lion;
-  $('treatTitle').textContent = c.title;
-  $('treatStage').classList.add('cel', `cel-${c.move}`);
-  $('treatStage').innerHTML = `<div class="celfloor"></div><div class="lights"><i></i><i></i><i></i><i></i></div><div class="mover"><div class="bob">${hostSvg()}</div></div><div class="sparkles"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+const SWEETS = [
+  (c) => `<svg viewBox="0 0 40 24"><path d="M2 4 12 12 2 20zM38 4 28 12 38 20z" fill="${c}"/><circle cx="20" cy="12" r="10" fill="${c}"/><path d="M13 8q7 6 14 0" stroke="#fff8" stroke-width="2.5" fill="none"/></svg>`,
+  (c) => `<svg viewBox="0 0 30 40"><rect x="13.5" y="18" width="3" height="21" rx="1.5" fill="#fff"/><circle cx="15" cy="13" r="12" fill="${c}"/><path d="M15 13m-7 0a7 7 0 1 1 7 7" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
+  () => `<svg viewBox="0 0 40 40"><polygon points="${starPts(20, 21, 19, 8)}" fill="#ffc93c" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/></svg>`
+];
+function pinataTreat() {
+  const t = treat, need = [6, 7, 8][LV() - 1] || 7;
+  let n = 0, hits = 0, busy = false, pile = 0, nearlySaid = false;
+  $('treatTitle').textContent = 'Piñata party!';
+  $('treatStage').classList.add('pinparty');
+  $('treatStage').innerHTML = `<div class="prope" id="prope"></div><button class="pinata" data-nav id="pinata" aria-label="Hit the piñata"></button>
+    <div class="phost">${hostSvg()}</div><div class="psweets" id="psweets"></div><div class="phint">Tap the piñata!</div>`;
+  const stage = $('treatStage'), pin = $('pinata'), sweets = $('psweets');
+  const draw = () => {
+    const p = PINATAS[n % PINATAS.length], id = `pz${n}`;
+    const stripes = p.cols.map((c, i) => `<rect y="${i * 12}" width="200" height="12" fill="${c}"/><path d="M0 ${i * 12 + 12}${Array.from({ length: 20 }, (_, k) => `l5 ${k % 2 ? -5 : 5}`).join('')}" fill="${c}"/>`).join('');
+    pin.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><pattern id="${id}" width="200" height="36" patternUnits="userSpaceOnUse">${stripes}</pattern></defs>
+      <g fill="url(#${id})" stroke="#2b2118" stroke-width="5">${PINATA_PATH[p.shape]}</g>
+      <g class="crk" stroke="#2b2118" stroke-width="4" fill="none" stroke-linecap="round"><path class="c1" d="M96 70l-10 18 14 10-8 16"/><path class="c2" d="M130 110l-14 6 4 16-12 8"/><path class="c3" d="M60 120l14 4-2 14 12 6"/></g></svg>`;
+    pin.dataset.c = '0'; pin.className = 'pinata drop'; hits = 0; nearlySaid = false; busy = false;
+  };
+  const fling = (count, fromBurst) => {
+    const sr = stage.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+    const ox = pr.left + pr.width / 2 - sr.left, oy = pr.top + pr.height * 0.55 - sr.top;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('i'), size = sr.height * (0.06 + Math.random() * 0.03);
+      el.className = 'sweet';
+      el.innerHTML = SWEETS[Math.floor(Math.random() * SWEETS.length)](TREAT_COLOURS[Math.floor(Math.random() * TREAT_COLOURS.length)]);
+      const tx = sr.width * (0.06 + Math.random() * 0.88), ty = sr.height * (0.84 + Math.random() * 0.1) - size;
+      el.style.cssText = `width:${size}px;left:${ox - size / 2}px;top:${oy - size / 2}px;--dx:${tx - ox}px;--dy:${ty - oy}px;--up:${-(fromBurst ? 0.12 + Math.random() * 0.25 : 0.06) * sr.height}px;--rot:${Math.round(Math.random() * 720 - 360)}deg;animation-delay:${fromBurst ? (Math.random() * 0.15).toFixed(2) : 0}s`;
+      sweets.appendChild(el);
+      if (++pile > 140) sweets.firstElementChild?.remove(); // keep the pile from growing forever
+    }
+  };
+  const hit = () => {
+    if (busy || treat !== t) return;
+    hits++;
+    pin.style.setProperty('--a', `${(Math.random() < 0.5 ? -1 : 1) * (14 + Math.random() * 10)}deg`);
+    pin.classList.remove('hit', 'drop'); void pin.offsetWidth; pin.classList.add('hit');
+    tone(95, 0, 0.14, 'sine', 0.6); noiseBurst(0.08, 0.35, 900);
+    pin.dataset.c = String(Math.min(3, Math.floor((hits / need) * 4)));
+    if (Math.random() < 0.6) fling(1, false);
+    if (hits >= need) { burst(); return; }
+    if (!nearlySaid && hits >= need - 2) { nearlySaid = true; say('Nearly there!'); }
+  };
+  const burst = async () => {
+    busy = true;
+    pin.classList.add('burst');
+    sfx.fanfare(); confetti(); fling(26, true);
+    await say(`You did it, ${N}!`);
+    if (treat !== t) return;
+    t.timers.push(setTimeout(() => {
+      if (treat !== t) return;
+      n++; draw();
+      say('Here comes another one!');
+    }, 900));
+  };
+  pin.addEventListener('click', (e) => { e.stopPropagation(); hit(); });
+  stage.addEventListener('pointerdown', (e) => { if (e.target === stage || e.target.closest('.psweets,.phost,.prope')) hit(); }); // a near miss still counts
+  draw();
   treatMusic([523, 659, 784, 659, 587, 698, 880, 698], 0.28, 'triangle', true);
-  treatCountdown(30);
-  say(c.say);
+  treatCountdown(45);
+  say('Give the piñata a big whack!');
+  if (usingPad) pin.focus();
 }
 
 /* 2. Toy box: two minutes with a bubble machine, fireworks or a piano */
@@ -3023,22 +3108,39 @@ function renderWardrobe(newItem) {
 }
 
 /* 4. Funny clip: a short, silly animal video with music; the countdown matches the clip */
+/* Phones (and iPhones in Low Power Mode) only start a video from a tap. The spin is a tap, so the clip is
+   created and started then, paused straight away, and handed to the clip reward when the wheel stops. */
+let primedClip = null;
+function makeClipVideo() {
+  const v = document.createElement('video');
+  v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+  v.preload = 'auto';
+  // TV WebViews draw a grey "play" picture over a video with no poster: use a see-through one.
+  v.poster = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  return v;
+}
+function primeClip() {
+  if (!clipList.length) return;
+  const c = clipList[Math.floor(Math.random() * clipList.length)], v = makeClipVideo();
+  v.src = `clips/${c.id}.mp4`;
+  primedClip = { c, v };
+  try { const p = v.play(); if (p && p.then) p.then(() => { if (primedClip && primedClip.v === v && !v.isConnected) v.pause(); }).catch((e) => console.warn('[LEO] clip prime', e)); } catch (e) { console.warn('[LEO] clip prime', e); }
+}
 function clipTreat() {
   const pool = clipList.slice(), t = treat;
   $('treatStage').classList.add('clip');
   const play = () => {
     if (treat !== t) return;
     if (!pool.length) { $('treatStage').className = 'treatstage'; $('treatStage').innerHTML = ''; danceTreat(); return; }
-    const c = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    const primed = primedClip && pool.indexOf(pool.find((x) => x.id === primedClip.c.id));
+    const c = primed != null && primed >= 0 ? pool.splice(primed, 1)[0] : pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
     $('treatTitle').textContent = c.title;
     $('treatStage').innerHTML = '<button class="big clipplay" data-nav id="clipPlay" hidden>&#9654; Play</button>';
-    // Set up the way phones allow a video to start by itself: muted, inline, and set before it loads.
-    const v = document.createElement('video');
-    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.preload = 'auto';
-    // TV WebViews draw a grey "play" picture over a video with no poster: use a see-through one.
-    v.poster = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    // The clip started from the spin tap if there is one; otherwise set up the way phones allow a video to start by itself.
+    const v = primedClip && primedClip.c.id === c.id ? primedClip.v : makeClipVideo();
+    primedClip = null;
+    if (v.currentTime > 0) { try { v.currentTime = 0; } catch (e) { console.warn('[LEO] clip rewind', e); } }
     v.addEventListener('error', play, { once: true }); // missing or broken: try another
     v.addEventListener('ended', finishTreat);
     let started = false;
@@ -3048,7 +3150,7 @@ function clipTreat() {
       started = true;
       treatCountdown(Math.max(1, Math.ceil((v.duration || 20) - v.currentTime)), finishTreat);
     });
-    v.src = `clips/${c.id}.mp4`;
+    if (!v.src) v.src = `clips/${c.id}.mp4`;
     $('treatStage').prepend(v);
     const tryPlay = () => v.play().catch(() => { if (treat === t && !started) { $('clipPlay').hidden = false; if (usingPad) $('clipPlay').focus(); } });
     tryPlay();
