@@ -41,6 +41,7 @@
       <p class="unlockednote" id="unlockedNote" hidden>&#11088; My Play Star is unlocked on this device.</p>
       <div class="ctas"><a class="btn" href="/play" id="heroPlay">Try it free</a><a class="btn blue" href="#price" id="heroBuy">Buy for £19.99</a></div>
       <p class="small-print">Pay once. No subscription, no adverts, no YouTube, no chat.</p>
+      <p class="small-print" id="haveCode">Already bought? <a href="/play?have=1">Enter your code</a></p>
     </div>
     <div class="hero-media">
       <div class="tv">
@@ -323,6 +324,7 @@ document.getElementById('lostForm').addEventListener('submit', async (e) => {
   document.getElementById('heroPlay').textContent = '\u25B6 Play now';
   const buy = document.getElementById('heroBuy'); buy.textContent = 'Buy as a gift'; buy.href = '#gift';
   document.getElementById('unlockedNote').hidden = false;
+  document.getElementById('haveCode').hidden = true;
 })();
 </script>
 </body>

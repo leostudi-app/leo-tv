@@ -3895,6 +3895,7 @@ if (SHOP) {
   else adoptLicCookie().then((ok) => { if (ok) { renderMenu(); renderShopBits(); } });
   const q = /[?&]code=([A-Za-z0-9-]+)/.exec(location.search); // "Play now" link from the thanks page
   if (q && !unlocked()) { history.replaceState(null, '', location.pathname); show('unlock'); $('codeForm').hidden = false; $('codeInput').value = q[1]; redeem(q[1]); }
+  else if (/[?&]have=1/.test(location.search) && !unlocked()) { history.replaceState(null, '', location.pathname); showUnlock(null); $('codeForm').hidden = false; } // "Already bought?" link on the sales page
   else if (K.needsSetup) { renderSetup(); show('setup'); }
   else if (/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname); // just picked: "Let's play, Sam!"
   else renderWho();
