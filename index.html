@@ -943,6 +943,7 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
   <div class="panel unlockp">
     <div class="unlockhead"><svg class="leo-mini wave" aria-hidden="true"><use href="#leo"/></svg><h2 id="unlockTitle">That's the end of the free taste!</h2></div>
     <p id="unlockText">Unlock all the games, every level and the prize wheel for £19.99. Pay once, no subscription, no adverts.</p>
+    <p class="note loud" id="unlockHint" hidden>Bought already? Open <b>My Play Star</b> from your home screen, or tap <b>I have a code</b>.</p>
     <p class="note" id="unlockWhere">Buying on a phone is easiest: go to <b>myplaystar.com</b>, then type your code in here.</p>
     <div class="row"><button class="big" id="unlockBuy" data-nav data-start>Unlock for £19.99</button><button class="big blue" id="unlockHave" data-nav>I have a code</button></div>
     <div class="pairqr" id="pairBox" hidden>
@@ -3648,6 +3649,9 @@ function showUnlock(gameId, addChild = false) {
   $('unlockBuy').textContent = addChild ? 'Add a child for £4.99' : 'Unlock for £19.99';
   $('codeMsg').textContent = '';
   $('unlockWhere').classList.toggle('loud', usingPad || onTvApp);
+  // In a browser tab (often a private one that forgot the unlock), point buyers back to the home-screen app.
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  $('unlockHint').hidden = !(SHOP && !addChild && !standalone && !isTv && !usingPad && (navigator.maxTouchPoints || 0) > 0);
   show('unlock');
   startPairing(addChild);
   if (g) say('That was a taste! Ask a grown-up to unlock all the games.');
