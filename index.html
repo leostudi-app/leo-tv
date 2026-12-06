@@ -3597,6 +3597,33 @@ const extraCodes = () => (Array.isArray(readJson(MORE_KEY, [])) ? readJson(MORE_
 const childSlots = () => (licence() ? licence().children : 1) + extraCodes().reduce((n, x) => n + (x.children || 0), 0);
 const unlocked = () => !SHOP || !!licence();
 const inTrial = () => SHOP && !unlocked();
+/* iPhone keeps a home-screen app's storage apart from Safari's, but copies Safari's cookies when the icon is added.
+   So the unlock (and this device's id) also lives in a first-party cookie, and the home-screen app picks it up. */
+const LIC_COOKIE = 'mps_lic';
+function saveLicCookie() {
+  const l = licence(); if (!SHOP || !l) return;
+  const v = encodeURIComponent(JSON.stringify({ c: l.code, d: deviceId() }));
+  document.cookie = `${LIC_COOKIE}=${v}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+}
+function clearLicCookie() { document.cookie = `${LIC_COOKIE}=; Max-Age=0; Path=/`; }
+function readLicCookie() {
+  const m = new RegExp(`(?:^|; )${LIC_COOKIE}=([^;]*)`).exec(document.cookie);
+  if (!m) return null;
+  try { const v = JSON.parse(decodeURIComponent(m[1])); return v && typeof v.c === 'string' ? v : null; } catch (e) { return null; }
+}
+/** Home-screen app opened for the first time after Safari was unlocked: unlock it too, as the same device. */
+async function adoptLicCookie() {
+  const v = readLicCookie();
+  if (!SHOP || licence() || !v) return false;
+  try {
+    if (v.d && /^[A-Za-z0-9-]{8,64}$/.test(v.d)) localStorage.setItem(DEVICE_KEY, v.d); // same phone, same device place
+    const r = await fetch('/api/redeem', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: v.c, device: deviceId() }) });
+    const d = await r.json().catch(() => ({}));
+    if (!d.ok || d.kind !== 'main') { console.warn('[star] cookie unlock refused', d.error); return false; }
+    writeJson(LICENCE_KEY, { code: d.code, children: d.children });
+    return true;
+  } catch (e) { console.warn('[star] cookie unlock failed', e); return false; }
+}
 let trial = readJson(TRIAL_KEY, null);
 if (!trial || !Array.isArray(trial.tried)) trial = { tried: [], spun: false };
 
@@ -3680,7 +3707,7 @@ async function redeem(raw) {
       if (addingChild) { await wait(1200); if (current === 'unlock') startAddChild(); }
       return;
     }
-    writeJson(LICENCE_KEY, { code: d.code, children: d.children });
+    writeJson(LICENCE_KEY, { code: d.code, children: d.children }); saveLicCookie();
     $('codeMsg').textContent = `Unlocked for ${d.children} ${d.children === 1 ? 'child' : 'children'}! Every game is yours.`;
     renderMenu(); renderShopBits(); confetti(); sfx.fanfare();
     await say('Hooray! All the games are unlocked!');
@@ -3854,11 +3881,14 @@ $('shopRemove').addEventListener('click', async () => {
     await Promise.all(codes.map((code) => fetch('/api/release', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device: deviceId() }) })));
   } catch (e) { console.warn('[star] release failed', e); }
   try { localStorage.removeItem(LICENCE_KEY); localStorage.removeItem(MORE_KEY); } catch (e) { console.warn('[star] licence clear', e); }
+  clearLicCookie();
   renderMenu(); renderShopBits();
 });
 if (SHOP) {
   $('shopRows').hidden = false; $('videoRow').hidden = true;
   renderShopBits();
+  if (licence()) saveLicCookie(); // keeps the cookie fresh (and fills it in for phones unlocked before it existed)
+  else adoptLicCookie().then((ok) => { if (ok) { renderMenu(); renderShopBits(); } });
   const q = /[?&]code=([A-Za-z0-9-]+)/.exec(location.search); // "Play now" link from the thanks page
   if (q && !unlocked()) { history.replaceState(null, '', location.pathname); show('unlock'); $('codeForm').hidden = false; $('codeInput').value = q[1]; redeem(q[1]); }
   else if (K.needsSetup) { renderSetup(); show('setup'); }
