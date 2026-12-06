@@ -1,6 +1,6 @@
 {
   "name": "My Play Star",
-  "short_name": "Play Star",
+  "short_name": "My Play Star",
   "start_url": "/play",
   "display": "standalone",
   "background_color": "#ffc93c",
