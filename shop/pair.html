@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unlock your TV – My Play Star</title>
+<link rel="icon" href="/kids/shop/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop/site.css">
+<style>
+  .pairbox input{font:800 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:1px;padding:12px;border-radius:14px;border:3px solid #e0d6c8;width:100%;max-width:360px;text-transform:uppercase}
+  .pairbox .msg{font-weight:700;min-height:1.5em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 6 30-27-15-27 15 6-30L7 37l30-4z" fill="#ffc93c" stroke="#e0a400" stroke-width="4" stroke-linejoin="round"/></svg>My Play Star</a></div></header>
+<main class="page pairbox">
+  <h1>Unlock your TV &#11088;</h1>
+  <div id="bad" hidden><p>This link has expired or isn't complete. On the TV, go back to the unlock screen and scan the new code.</p></div>
+  <div id="have" hidden>
+    <p>This phone is unlocked. Tap the button and the TV will unlock in a few seconds.</p>
+    <p><button class="btn" type="button" id="sendSaved">Unlock the TV</button></p>
+    <p class="muted"><a href="#" id="useOther">Use a different code</a></p>
+  </div>
+  <form id="typeForm" hidden autocomplete="off">
+    <p>Type the unlock code from your email or gift card (it starts with STAR-).</p>
+    <p><input id="codeIn" placeholder="STAR-XXXXXX-XXXXXX" maxlength="24" autocapitalize="characters" spellcheck="false" aria-label="Unlock code" required></p>
+    <p><button class="btn" type="submit">Unlock the TV</button></p>
+    <p class="muted">Lost it? Use <a href="/#lost">I've lost my unlock code</a> and we'll email it to you.</p>
+  </form>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div id="done" hidden><p>Done! Look at the TV: it unlocks in a few seconds. It uses one of your code's 5 device places.</p><p><a class="btn blue" href="/play">Play on this phone</a></p></div>
+</main>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const id = (new URLSearchParams(location.search).get('t') || '').toUpperCase();
+  if (!/^[A-Z2-9]{12}$/.test(id)) { $('bad').hidden = false; return; }
+  let saved = '';
+  try { const l = JSON.parse(localStorage.getItem('myplaystar.licence') || 'null'); if (l && l.code) saved = l.code; } catch (e) { /* private mode */ }
+  if (saved) $('have').hidden = false; else $('typeForm').hidden = false;
+
+  async function send(code) {
+    $('msg').textContent = 'Sending to the TV…';
+    try {
+      const r = await fetch('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, code }) });
+      const d = await r.json().catch(() => ({}));
+      if (!d.ok) { $('msg').textContent = d.error || 'That did not work. Try again.'; return; }
+      $('msg').textContent = ''; $('have').hidden = true; $('typeForm').hidden = true; $('done').hidden = false;
+    } catch (e) {
+      console.warn('[pair] send failed', e);
+      $('msg').textContent = "Couldn't connect. Is the internet on?";
+    }
+  }
+  $('sendSaved').addEventListener('click', () => send(saved));
+  $('useOther').addEventListener('click', (e) => { e.preventDefault(); $('have').hidden = true; $('typeForm').hidden = false; $('codeIn').focus(); });
+  $('typeForm').addEventListener('submit', (e) => { e.preventDefault(); send($('codeIn').value.trim()); });
+})();
+</script>
+</body>
+</html>

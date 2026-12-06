@@ -27,7 +27,7 @@
       <a class="plain" href="#tv">Set up on your TV</a>
       <a class="plain" href="#price">Price</a>
       <a class="plain" href="#faq">Questions</a>
-      <a class="btn small" href="/play">Try it free</a>
+      <a class="btn small" href="/play" id="navPlay">Try it free</a>
     </nav>
   </div>
 </header>
@@ -38,7 +38,8 @@
     <div class="hero-copy">
       <h1>Your child's own learning game. Starring them.</h1>
       <p class="lead">24 learning games for ages 3 to 9, hosted by a character your child picks, who cheers them on by name. Play on the TV with the remote, or on a tablet or phone.</p>
-      <div class="ctas"><a class="btn" href="/play">Try it free</a><a class="btn blue" href="#price">Buy for £19.99</a></div>
+      <p class="unlockednote" id="unlockedNote" hidden>&#11088; My Play Star is unlocked on this device.</p>
+      <div class="ctas"><a class="btn" href="/play" id="heroPlay">Try it free</a><a class="btn blue" href="#price" id="heroBuy">Buy for £19.99</a></div>
       <p class="small-print">Pay once. No subscription, no adverts, no YouTube, no chat.</p>
     </div>
     <div class="hero-media">
@@ -309,6 +310,18 @@ document.getElementById('lostForm').addEventListener('submit', async (e) => {
     msg.textContent = d.message || d.error || 'Something went wrong. Please email hello@myplaystar.com.';
   } catch (err) { msg.textContent = 'Something went wrong. Please email hello@myplaystar.com.'; }
 });
+</script>
+<script>
+/* Already bought on this device? Make the way back into the game obvious. */
+(function () {
+  let l = null;
+  try { l = JSON.parse(localStorage.getItem('myplaystar.licence') || 'null'); } catch (e) { /* private mode */ }
+  if (!l || !l.code) return;
+  document.getElementById('navPlay').textContent = 'Play now';
+  document.getElementById('heroPlay').textContent = '\u25B6 Play now';
+  const buy = document.getElementById('heroBuy'); buy.textContent = 'Buy as a gift'; buy.href = '#gift';
+  document.getElementById('unlockedNote').hidden = false;
+})();
 </script>
 </body>
 </html>

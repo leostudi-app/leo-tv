@@ -173,3 +173,5 @@ img[width][height]{height:auto}
 .mhosts{display:grid;gap:4px}.mhosts svg{width:100%;height:auto}
 @media (max-width:560px){.subj{padding:14px;font-size:15px;line-height:1.45}.subj b{font-size:19px;line-height:1.15;margin-bottom:4px}.subjects{gap:10px}}
 #tv .shot{background:linear-gradient(#5fb0ff,#2a7de1)}#tv .shot figcaption{background:#fff}
+
+.unlockednote{display:inline-block;background:#fff4c2;border-radius:999px;padding:6px 14px;font-weight:800;margin:0 0 10px}

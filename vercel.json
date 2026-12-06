@@ -166,6 +166,16 @@
       "dest": "/shop/thanks.html"
     },
     {
+      "src": "/pair",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?myplaystar(\\.com|\\.co\\.uk|-[a-z0-9-]+\\.vercel\\.app|\\.vercel\\.app)"
+        }
+      ],
+      "dest": "/shop/pair.html"
+    },
+    {
       "src": "/privacy",
       "has": [
         {

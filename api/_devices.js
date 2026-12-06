@@ -46,4 +46,4 @@ async function releaseDevices(key, device) {
   return rpc('release_device', { p_code: key, p_device: device || null });
 }
 
-module.exports = { DEVICE_LIMIT, codeKey, resetToken, registerDevice, releaseDevices, validDevice };
+module.exports = { DEVICE_LIMIT, codeKey, resetToken, registerDevice, releaseDevices, validDevice, rpc };

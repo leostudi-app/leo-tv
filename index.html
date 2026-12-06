@@ -148,6 +148,9 @@ h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,5vw,44px)}
 .card{background:#fff;border-radius:24px;padding:10px;text-align:center;box-shadow:0 6px 0 #0001}
 .card svg{width:100%;height:auto}
 .card.locked svg{filter:brightness(0) opacity(.12)}
+.pairqr{display:flex;gap:18px;align-items:center;justify-content:center;background:#fff;border-radius:22px;padding:14px 18px;margin:10px auto;max-width:640px;text-align:left}
+.pairqr img{width:clamp(120px,22vh,180px);height:auto;aspect-ratio:1;border-radius:10px;flex:none}
+.pairqr h3{margin:0 0 4px}
 /* Parent */
 #parent{background:var(--paper);overflow:auto;font-size:17px}
 .pin{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
@@ -942,6 +945,10 @@ body.xmas #home::before{content:"";position:fixed;inset:0;pointer-events:none;ba
     <p id="unlockText">Unlock all the games, every level and the prize wheel for £19.99. Pay once, no subscription, no adverts.</p>
     <p class="note" id="unlockWhere">Buying on a phone is easiest: go to <b>myplaystar.com</b>, then type your code in here.</p>
     <div class="row"><button class="big" id="unlockBuy" data-nav data-start>Unlock for £19.99</button><button class="big blue" id="unlockHave" data-nav>I have a code</button></div>
+    <div class="pairqr" id="pairBox" hidden>
+      <img id="pairImg" alt="QR code to unlock this TV from your phone" width="180" height="180">
+      <div><h3>Quickest: scan with your phone</h3><p class="note">Point your phone's camera at the code, open the link, then tap <b>Unlock the TV</b>. Or choose <b>I have a code</b> to type it with the remote.</p></div>
+    </div>
     <form id="codeForm" class="codeform" hidden autocomplete="off">
       <input id="codeInput" data-nav placeholder="STAR-XXXXXX-XXXXXX" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="Unlock code">
       <button class="big" type="submit" data-nav>Unlock</button>
@@ -3615,7 +3622,35 @@ function showUnlock(gameId, addChild = false) {
   $('codeMsg').textContent = '';
   $('unlockWhere').classList.toggle('loud', usingPad || onTvApp);
   show('unlock');
+  startPairing(addChild);
   if (g) say('That was a taste! Ask a grown-up to unlock all the games.');
+}
+/* TV unlock by QR: the TV shows a code for myplaystar.com/pair?t=<id>; the phone sends its unlock code there,
+   and the TV picks it up by polling, then redeems it like a typed code (so the 5-device limit still applies). */
+let pairRun = 0;
+function startPairing(addChild) {
+  const run = ++pairRun;
+  const want = SHOP && !addChild && (isTv || usingPad || !((navigator.maxTouchPoints || 0) > 0));
+  $('pairBox').hidden = !want;
+  if (!want) return;
+  const ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const bytes = new Uint8Array(12); crypto.getRandomValues(bytes);
+  const id = Array.from(bytes, (b) => ABC[b % 32]).join('');
+  $('pairImg').src = `/api/qr?t=${id}`;
+  const until = Date.now() + 14 * 60 * 1000;
+  (async function poll() {
+    while (run === pairRun && current === 'unlock' && Date.now() < until && !unlocked()) {
+      await wait(3000);
+      if (run !== pairRun || current !== 'unlock') return;
+      try {
+        const r = await fetch(`/api/pair?id=${id}`, { cache: 'no-store' });
+        const d = await r.json().catch(() => ({}));
+        if (d.ok && d.code) { $('pairBox').hidden = true; $('codeForm').hidden = false; $('codeInput').value = d.code; await redeem(d.code); return; }
+        if (r.status === 503) { $('pairBox').hidden = true; return; } // pairing not set up: typing still works
+      } catch (e) { console.warn('[star] pairing poll', e); }
+    }
+    if (run === pairRun && current === 'unlock' && Date.now() >= until) startPairing(false); // fresh code after 14 minutes
+  })();
 }
 /* Each device gets a random id (kept on the device), so a code can be limited to 5 devices. No personal data. */
 const DEVICE_KEY = 'myplaystar.device';
