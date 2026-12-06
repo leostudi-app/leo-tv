@@ -316,7 +316,8 @@ document.getElementById('lostForm').addEventListener('submit', async (e) => {
 (function () {
   let l = null;
   try { l = JSON.parse(localStorage.getItem('myplaystar.licence') || 'null'); } catch (e) { /* private mode */ }
-  if (!l || !l.code) return;
+  const fromCookie = /(?:^|; )mps_lic=/.test(document.cookie); // set by the game when it's unlocked
+  if ((!l || !l.code) && !fromCookie) return;
   document.getElementById('navPlay').textContent = 'Play now';
   document.getElementById('heroPlay').textContent = '\u25B6 Play now';
   const buy = document.getElementById('heroBuy'); buy.textContent = 'Buy as a gift'; buy.href = '#gift';
